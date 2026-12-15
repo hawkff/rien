@@ -156,7 +156,9 @@ export const retryBlocked =
   ): typeof window.fetch =>
   async (input, init) => {
     const target = apiUrl(input instanceof Request ? input.url : input);
-    if (!target) return fetch(input, init);
+    if (!target || !readOnly.has(target.pathname.slice(api.length))) {
+      return fetch(input, init);
+    }
     const player = target.pathname === `${api}player`;
     // The mark comes with an address, as the page's XMLHttpRequest sends it;
     // a whole Request goes on as it is
@@ -164,7 +166,6 @@ export const retryBlocked =
       !(input instanceof Request) && target.searchParams.has(apiServerRead);
     if (own) target.searchParams.delete(apiServerRead);
     const request = new Request(own ? target.href : input, init);
-    const reads = readOnly.has(target.pathname.slice(api.length));
     const turn = {};
     if (!own) latest.set(target.pathname, turn);
     const current = () => own || latest.get(target.pathname) === turn;
@@ -181,14 +182,12 @@ export const retryBlocked =
     const attempt = async () => {
       for (let failures = 1; ; failures++) {
         try {
-          return reads
-            ? await sendTwice(fetch, request, copyAfter, current)
-            : await fetch(request.clone());
+          return await sendTwice(fetch, request, copyAfter, current);
         } catch (error) {
           // Aborted by the page, or a newer request of the kind went out:
           // this one fails as it came
           const over = () => request.signal.aborted || !current();
-          if (!reads || failures >= 3 || over()) throw error;
+          if (failures >= 3 || over()) throw error;
           await pauseFor(failures * 1000);
           if (over()) throw error;
         }
@@ -205,6 +204,7 @@ export const retryBlocked =
       const checked =
         !refused && player && current() && (await botCheck(response));
       if (!refused && !checked) break;
+      if (refused && tries >= attempts) break;
       if (refused) refusals++;
       // Only the latest request of its kind moves Rien's exit; Rien bounds
       // the moves, and this bounds a request
@@ -218,10 +218,7 @@ export const retryBlocked =
       }
       // A bot check with no exit to move to reaches the page
       if (checked && !moved) break;
-      if (refused) {
-        if (tries >= attempts) break;
-        await pauseFor(tries * 300);
-      }
+      if (refused && !moved) await pauseFor(tries * 300);
       if (!current()) return first;
       response = await attempt();
       tries++;

@@ -130,6 +130,7 @@ pub fn exit_change(value: &Value) -> String {
     let why = match value["reason"].as_str() {
         Some("bot-check") => "YouTube asked the last one to confirm it isn't a bot",
         Some("refused") => "YouTube kept refusing the last one",
+        Some("region") => "Music isn't available in the previous exit's region",
         _ => "switched in Rien",
     };
     format!(

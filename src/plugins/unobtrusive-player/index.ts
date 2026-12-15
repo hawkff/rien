@@ -1,11 +1,12 @@
 import { t } from '@/i18n';
 import { appStore, newerBar } from '@/providers/player-bar';
+import { IconType, type MenuItemRenderer } from '@/types/datahost-get-state';
 import { createPlugin } from '@/utils';
 
 import style from './style.css?inline';
 
 const handlePlay = (e: MouseEvent) => {
-  if (!(e.target instanceof HTMLElement)) return;
+  if (!(e.target instanceof Element)) return;
 
   // Player bar handler
   if (
@@ -26,18 +27,10 @@ const handlePlay = (e: MouseEvent) => {
   }
 
   // Shuffle play menu item handler
-  const shuffleIconPathData = (
-    document.querySelector('iron-iconset-svg[name="yt-sys-icons"] #shuffle')
-      ?.firstChild as SVGElement | null
-  )
-    ?.getAttribute('d')
-    ?.substring(0, 15);
-
-  if (
-    e.target.closest(
-      `ytmusic-menu-navigation-item-renderer:has(yt-icon path[d^="${shuffleIconPathData}"])`,
-    )
-  ) {
+  const item = e.target.closest<HTMLElement & { data?: MenuItemRenderer }>(
+    'ytmusic-menu-navigation-item-renderer',
+  );
+  if (item?.data?.icon?.iconType === IconType.MusicShuffle) {
     document.body.classList.add('unobtrusive-player--did-play');
     return;
   }

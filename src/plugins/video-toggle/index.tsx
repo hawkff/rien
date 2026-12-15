@@ -165,7 +165,7 @@ export default createPlugin({
         : () => {};
 
       const player = document.querySelector<
-        HTMLElement & { videoMode_: boolean }
+        HTMLElement & { videoMode: boolean }
       >('ytmusic-player');
       const video = document.querySelector<HTMLVideoElement>('video');
 
@@ -234,10 +234,9 @@ export default createPlugin({
       };
 
       const videoStarted = () => {
-        if (
-          api.getPlayerResponse().videoDetails.musicVideoType ===
-          'MUSIC_VIDEO_TYPE_ATV'
-        ) {
+        const details = api.getPlayerResponse()?.videoDetails;
+        if (!details) return;
+        if (details.musicVideoType === 'MUSIC_VIDEO_TYPE_ATV') {
           // Video doesn't exist -> switch to song mode
           setVideoState(false);
           // Hide toggle button
@@ -291,7 +290,7 @@ export default createPlugin({
 
       const observeThumbnail = () => {
         const playbackModeObserver = new MutationObserver((mutations) => {
-          if (!player?.videoMode_) {
+          if (!player?.videoMode) {
             return;
           }
 
@@ -306,10 +305,11 @@ export default createPlugin({
             }
           }
         });
-        playbackModeObserver.observe(
-          document.querySelector('#song-image #img.style-scope.yt-img-shadow')!,
-          { attributeFilter: ['src'] },
+        const image = document.querySelector(
+          '#song-image #img.style-scope.yt-img-shadow',
         );
+        if (image)
+          playbackModeObserver.observe(image, { attributeFilter: ['src'] });
       };
 
       if (config.mode !== 'native' && config.mode != 'disabled') {

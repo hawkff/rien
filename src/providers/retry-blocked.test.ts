@@ -66,6 +66,14 @@ test('other answers and other requests go through once', async () => {
   expect(answer.status).toBe(403);
   expect(player.calls).toHaveLength(1);
 
+  const like = answers(blocked, passes);
+  const refused = await retryBlocked(like.fetch, wait)(`${api}/like/like`, {
+    method: 'POST',
+    body: '{}',
+  });
+  expect(refused.status).toBe(403);
+  expect(like.calls).toHaveLength(1);
+
   const other = answers(blocked, passes);
   const lyrics = await retryBlocked(
     other.fetch,
@@ -224,6 +232,7 @@ test('a player request refused twice moves once; other requests never move', asy
     moves.push(reason);
     return Promise.resolve(true);
   };
+  waits.length = 0;
   const player = answers(blocked, blocked, blocked, plays);
   await retryBlocked(
     player.fetch,
@@ -235,6 +244,13 @@ test('a player request refused twice moves once; other requests never move', asy
   });
   expect(player.calls).toHaveLength(4);
   expect(moves).toEqual(['refused']);
+  expect(waits).toEqual([300, 900]);
+
+  moves.length = 0;
+  const stuck = answers(...Array<() => Response>(8).fill(blocked));
+  await retryBlocked(stuck.fetch, wait, nextExit)(`${api}/player`);
+  expect(stuck.calls).toHaveLength(8);
+  expect(moves).toHaveLength(3);
 
   moves.length = 0;
   const next = answers(blocked, blocked, blocked, botCheck);

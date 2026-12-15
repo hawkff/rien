@@ -291,6 +291,7 @@ export const setupSongInfo = (api: MusicPlayer) => {
 
   function sendSongInfo(videoData: VideoDataChangeValue) {
     const data = api.getPlayerResponse();
+    if (!data?.videoDetails) return;
 
     let playerOverlay: PlayerOverlays | undefined;
 

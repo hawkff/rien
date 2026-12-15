@@ -73,12 +73,10 @@ export const onPlayerApiReady = async (
       setupVideoPlayerOnwheel();
       if (!(await window.mainConfig.plugins.isEnabled('video-toggle'))) {
         // Video-toggle handles hud positioning on its own
-        const videoMode = () =>
-          api.getPlayerResponse().videoDetails?.musicVideoType !==
-          'MUSIC_VIDEO_TYPE_ATV';
-        $('video')?.addEventListener('peard:src-changed', () =>
-          moveVolumeHud(videoMode()),
-        );
+        $('video')?.addEventListener('peard:src-changed', () => {
+          const type = api.getPlayerResponse()?.videoDetails?.musicVideoType;
+          if (type) moveVolumeHud(type !== 'MUSIC_VIDEO_TYPE_ATV');
+        });
       }
     }
   }
@@ -253,7 +251,7 @@ export const onPlayerApiReady = async (
   // Set new volume as tooltip for volume slider and icon + expanding slider (appears when window size is small)
   const tooltipTargets = [
     '#volume-slider',
-    'tp-yt-paper-icon-button.volume',
+    'yt-icon-button.volume, tp-yt-paper-icon-button.volume',
     '#expand-volume-slider',
     '#expand-volume',
     `${newerBar} [client-ve-type="28662"]`,

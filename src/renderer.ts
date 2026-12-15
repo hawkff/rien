@@ -47,7 +47,6 @@ setTheme('dark');
 
 let api: (Element & MusicPlayer) | null = null;
 let isPluginLoaded = false;
-let isApiLoaded = false;
 let firstDataLoaded = false;
 
 registerWindowDefaultTrustedTypePolicy();
@@ -74,17 +73,6 @@ const onPlayerApiReady = async (
 
 // The order in which the repeat button goes through the modes
 const repeatModes: RepeatMode[] = ['NONE', 'ALL', 'ONE'];
-
-async function listenForApiLoad() {
-  if (!isApiLoaded) {
-    api = document.querySelector('#movie_player');
-    if (api) {
-      await onApiLoaded();
-
-      return;
-    }
-  }
-}
 
 async function onApiLoaded() {
   // Workaround for macOS traffic lights
@@ -517,8 +505,8 @@ const main = async () => {
     },
   );
 
-  // Wait for complete load of the api
-  await listenForApiLoad();
+  // Whichever finishes last, plugins or player, starts playback hooks once.
+  if (api) await onApiLoaded();
 
   // Blocks the "Are You Still There?" popup by setting the last active time to Date.now every 15min
   setInterval(() => (window._lact = Date.now()), 900_000);
@@ -531,7 +519,7 @@ const main = async () => {
   }
 };
 
-const initObserver = async () => {
+const init = async () => {
   // check document.documentElement is ready
   await new Promise<void>((resolve) => {
     if (document.readyState === 'loading') {
@@ -543,7 +531,22 @@ const initObserver = async () => {
     }
   });
 
-  const observer = new MutationObserver(() => {
+  // The regional block is an HTTP 200 page with no player. The title and
+  // message match in every language, including on a saved song's URL.
+  if (location.origin === window.mainConfig.defaultConfig.url) {
+    const message = document.querySelector(
+      'body > .content > img.logo[src$="/img/on_platform_logo_dark.svg"] + .message',
+    );
+    if (message?.textContent && message.textContent === document.title) {
+      const moved = await window.ipcRenderer
+        .invoke('peard:next-exit', 'region')
+        .then(Boolean, () => false);
+      if (moved) location.reload();
+      return;
+    }
+  }
+
+  const attachPlayer = () => {
     const playerApi = document.querySelector<Element & MusicPlayer>(
       '#movie_player',
     );
@@ -560,19 +563,20 @@ const initObserver = async () => {
       };
       playerApi.addEventListener('videodatachange', dataLoadedListener);
 
-      if (isPluginLoaded && !isApiLoaded) {
-        api = playerApi;
-        isApiLoaded = true;
-
-        onApiLoaded();
-      }
+      api = playerApi;
+      if (isPluginLoaded) onApiLoaded();
     }
-  });
+  };
 
+  const observer = new MutationObserver(attachPlayer);
   observer.observe(document.documentElement, {
     childList: true,
     subtree: true,
   });
+  attachPlayer();
+
+  await preload();
+  await main();
 };
 
 // The site builds one of two player bars, by an experiment flag that it gives
@@ -594,4 +598,4 @@ if (window.mainConfig.get('options.newerPlayerBar')) {
   observer.observe(document, { childList: true, subtree: true });
 }
 
-initObserver().then(preload).then(main);
+init();

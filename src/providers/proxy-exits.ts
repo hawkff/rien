@@ -28,7 +28,7 @@ import { socksRelay } from '@/utils/socks-relay';
 
 import type { AddressInfo, Server } from 'node:net';
 
-export type ExitReason = 'bot-check' | 'refused' | 'manual';
+export type ExitReason = 'bot-check' | 'refused' | 'region' | 'manual';
 export type ExitChange = {
   exit: number;
   of: number;
@@ -38,12 +38,11 @@ export type ExitChange = {
 
 // The exits that are on; the ones switched off keep their place in the list
 const exits = () => activeExits(config.get('options.proxyExits') ?? []);
-const position = () => {
-  const count = exits().length;
+const position = (count: number) => {
   const at = config.get('options.proxyExit') ?? 0;
   return count ? ((at % count) + count) % count : 0;
 };
-const inUse = () => exits()[position()];
+const inUse = (list = exits()) => list[position(list.length)];
 
 // Exits with a login, each through a relay of its own on this computer
 const relays = new Map<string, { server: Server; port: number }>();
@@ -57,14 +56,17 @@ const startRelay = (exit: string) =>
   });
 /** The exits as Chromium's proxy rules name them: an exit with a login by its relay */
 const ruleExits = async (list: string[]) => {
+  const active = new Set(list);
   for (const [exit, relay] of relays) {
-    if (!list.includes(exit)) {
+    if (!active.has(exit)) {
       relay.server.close();
       relays.delete(exit);
     }
   }
-  for (const exit of list.filter(hasLogin)) {
-    if (!relays.has(exit)) relays.set(exit, await startRelay(exit));
+  for (const exit of active) {
+    if (hasLogin(exit) && !relays.has(exit)) {
+      relays.set(exit, await startRelay(exit));
+    }
   }
   return list.map((exit) => {
     const relay = relays.get(exit);
@@ -74,8 +76,9 @@ const ruleExits = async (list: string[]) => {
 
 /** The proxy rules Rien starts with: its exits from the one in use, or its one proxy */
 export const startupProxy = async () => {
-  if (exits().length > 0)
-    return exitRules(await ruleExits(exits()), position());
+  const list = exits();
+  if (list.length)
+    return exitRules(await ruleExits(list), position(list.length));
   const proxy = config.get('options.proxy');
   if (!proxy) return '';
   if (await config.plugins.isEnabled('auth-proxy-adapter')) {
@@ -89,8 +92,7 @@ export const startupProxy = async () => {
   return proxy;
 };
 
-const useExit = async (at: number, reason?: ExitReason) => {
-  const list = exits();
+const useExit = async (list: string[], at: number, reason?: ExitReason) => {
   config.set('options.proxyExit', at);
   // New requests go through it; the sockets of the exit before stay in a
   // pool of their own
@@ -114,9 +116,12 @@ const allow = pacer(10 * 60 * 1000);
 
 /** Moves to the next exit; false when there is none to move to */
 export const nextExit = async (reason: ExitReason) => {
-  const count = exits().length;
-  if (count < 2 || (reason !== 'manual' && !allow(count))) return false;
-  await useExit((position() + 1) % count, reason);
+  const list = exits();
+  const count = list.length;
+  // The regional block is a whole page. Don't reload the first blocked exit.
+  const limit = reason === 'region' ? count - 1 : count;
+  if (count < 2 || (reason !== 'manual' && !allow(limit))) return false;
+  await useExit(list, (position(count) + 1) % count, reason);
   return true;
 };
 
@@ -128,7 +133,7 @@ export const nextExit = async (reason: ExitReason) => {
 const saveExits = async (list: string[], use?: string) => {
   const before = inUse();
   config.set('options.proxyExits', list);
-  const active = exits();
+  const active = activeExits(list);
   if (active.length === 0) {
     config.set('options.proxyExit', 0);
     await ruleExits([]);
@@ -145,6 +150,7 @@ const saveExits = async (list: string[], use?: string) => {
         ? before
         : active[0];
   await useExit(
+    active,
     active.indexOf(target),
     target === before ? undefined : 'manual',
   );
@@ -192,9 +198,16 @@ export const openExitsEditor = (parent: BrowserWindow) => {
 
 export const setupProxyExits = () => {
   // The page asks when YouTube distrusts the exit, never to move by hand
-  ipcMain.handle('peard:next-exit', (_, reason: unknown) =>
-    nextExit(reason === 'refused' ? 'refused' : 'bot-check'),
-  );
+  ipcMain.handle('peard:next-exit', (event, reason: unknown) => {
+    if (
+      event.senderFrame !== event.sender.mainFrame ||
+      event.senderFrame.origin !== config.defaultConfig.url ||
+      (reason !== 'region' && reason !== 'refused' && reason !== 'bot-check')
+    ) {
+      return false;
+    }
+    return nextExit(reason);
+  });
   ipcMain.handle('peard:exits-load', (event) => {
     if (!fromEditor(event)) throw new Error('Not the exits editor');
     return {

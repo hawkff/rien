@@ -98,8 +98,10 @@ const audioCanPlayHandler = ({
 const ensureAudioContextLoad = (playerApi: MusicPlayer) => {
   if (playerApi.getPlayerState() !== 1 || storage.lastContext) return;
 
+  const videoId = playerApi.getPlayerResponse()?.videoDetails?.videoId;
+  if (!videoId) return;
   playerApi.loadVideoById(
-    playerApi.getPlayerResponse().videoDetails.videoId,
+    videoId,
     playerApi.getCurrentTime(),
     playerApi.getUserPlaybackQualityPreference(),
   );
