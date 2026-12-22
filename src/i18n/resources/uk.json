@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Меню приховано, використовуйте \"Alt\", щоб показати його (або \"Escape\", якщо ви використовуєте меню в додатку)",
         "message": "Приховане меню увімкнено",
         "title": "Увімкнути Приховане Меню"
       },
@@ -66,16 +65,6 @@
         "detail": "Перепрошуємо за незручності! Будь ласка, оберіть, що робити:",
         "message": "Програма не відповідає",
         "title": "Вікно не відповідає"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Вимкнути оновлення",
-          "download": "Завантажити",
-          "ok": "Так"
-        },
-        "detail": "Доступна нова версія, яку можна завантажити за посиланням {{downloadLink}}",
-        "message": "Доступна нова версія",
-        "title": "Доступне оновлення"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Завжди зверху",
-          "auto-update": "Автооновлення",
           "hide-menu": {
             "dialog": {
               "message": "Меню буде приховано при наступному запуску, використовуйте [Alt], щоб показати його (або клавішу [`], якщо ви використовуєте вбудоване меню)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "При програванні реклами звук вимикається і встановлюється швидкість відтворення 16х",
-      "name": "Пришвидшення реклами"
-    },
     "album-actions": {
       "description": "Додати андізлайк, дізлайк, лайк та анлайк кнопки щоб застосувати це до всіх пісень в плейлисті або альбомі",
       "name": "Дії з альбомами"
@@ -379,10 +363,6 @@
       "description": "Робить панель навігації прозорою та розмитою",
       "name": "Розмиття панелі навігації"
     },
-    "bypass-age-restrictions": {
-      "description": "Обхід перевірки віку на Music Player",
-      "name": "Обхід вікових обмежень"
-    },
     "captions-selector": {
       "description": "Вибір субтитрів для аудіодоріжок {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Годинник"
-    },
-    "compact-sidebar": {
-      "description": "Бічна панель завжди в компактному режимі",
-      "name": "Компактна бічна панель"
     },
     "crossfade": {
       "description": "Плавний перехід між піснями",
@@ -521,7 +497,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Конвертація: {{percent}}%",
           "converting": "Конвертація…",
           "done": "Готово: {{filePath}}",
           "download-info": "Завантаження {{artist}} - {{title}} [{{videoId}}]",
@@ -532,12 +507,10 @@
           "error-while-downloading": "Помилка завантаження \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Папка {{playlistFolder}} вже існує",
           "getting-playlist-info": "Отримання інформації про плейлист…",
-          "loading": "Завантаження…",
           "playlist-has-only-one-song": "Плейлист має лише один елемент, завантаження якого відбувається безпосередньо",
           "playlist-id-not-found": "Ідентифікатор плейлиста не знайдено",
           "playlist-is-empty": "Плейлист порожній",
           "playlist-is-mix-or-private": "Помилка при отриманні інформації про плейлист: переконайтеся, що це не приватний плейлист або плейлист \"Мікс для вас\"\n\n{{error}}",
-          "preparing-file": "Готуємо файл…",
           "saving": "Збереження…",
           "trying-to-get-playlist-id": "Спроба отримати ідентифікатора плейлиста: {{playlistId}}",
           "video-id-not-found": "Відео не знайдено",
@@ -567,9 +540,6 @@
         "skip-existing": "Пропустити наявні файли"
       },
       "name": "Завантажувач",
-      "renderer": {
-        "can-not-update-progress": "Неможливо оновити прогрес"
-      },
       "templates": {
         "button": "Завантажити"
       }
@@ -643,7 +613,6 @@
       },
       "name": "Music Together [Бета]",
       "toast": {
-        "add-song-failed": "Не вдалося додати пісню",
         "closed": "Music Together закритий",
         "disconnected": "Music Together відключено",
         "host-failed": "Не вдалося увімкнути Music Together",
@@ -652,7 +621,6 @@
         "join-failed": "Не вдалося приєднатися до Music Together",
         "joined": "Приєднано до Music Together",
         "permission-changed": "Дозвіл Music Together змінено на \"{{permission}}\"",
-        "remove-song-failed": "Не вдалося видалити пісню",
         "user-connected": "{{name}} приєднався до Music Together",
         "user-disconnected": "{{name}} вийшов з Music Together"
       }
@@ -668,10 +636,6 @@
           "title": "Перейти на наступну сторінку"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Видалити кнопки та посилання для входу через Google з інтерфейсу",
-      "name": "Без входу в Google"
     },
     "notifications": {
       "description": "Відображати сповіщення, коли пісня починає грати (інтерактивні сповіщення доступні в Windows)",

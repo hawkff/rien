@@ -5,7 +5,6 @@ declare module 'virtual:plugins' {
 
   export const mainPlugins: () => Promise<Record<string, Plugin>>;
   export const preloadPlugins: () => Promise<Record<string, Plugin>>;
-  export const rendererPlugins: () => Promise<Record<string, Plugin>>;
   // The page imports one plugin at a time
   export const rendererPlugin: (id: string) => Promise<Plugin | undefined>;
   export const rendererPluginIds: string[];
@@ -21,10 +20,9 @@ declare module 'virtual:plugins' {
 }
 
 declare module 'virtual:i18n' {
-  import type { LanguageResources } from '@/i18n/resources/@types';
-
-  export const languageResources: () => Promise<LanguageResources>;
+  // By code, as the language menu shows them
+  export const languageNames: Record<string, string>;
   export const languageResource: (
     name: string,
-  ) => Promise<LanguageResources[string]['translation'] | undefined>;
+  ) => Promise<Record<string, unknown> | undefined>;
 }

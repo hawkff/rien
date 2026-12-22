@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "మెనూ దాచబడింది, దాన్ని చూపించడానికి 'Alt' ఉపయోగించండి (లేదా ఒకవేళ In-App Menu ఉపయోగిస్తుంటే 'Escape' ఉపయోగించండి)",
         "message": "Hide Menu ఎనేబుల్ చేయబడింది",
         "title": "Hide Menu ఎనేబుల్ అయిపోయింది"
       },
@@ -59,12 +58,6 @@
       "unresponsive": {
         "buttons": {
           "wait": "వేచి ఉండండి"
-        }
-      },
-      "update-available": {
-        "buttons": {
-          "download": "డౌన్లోడ్",
-          "ok": "ఓకే"
         }
       }
     },
@@ -93,7 +86,6 @@
             }
           },
           "always-on-top": "ఎప్పుడూ పైభాగంలో ఉంచండి",
-          "auto-update": "ఆటో అప్డేట్",
           "start-at-login": "లాగిన్ అప్పుడు ప్రారంభించండి",
           "starting-page": {
             "unset": "అన్‌సెట్ చేయండి"

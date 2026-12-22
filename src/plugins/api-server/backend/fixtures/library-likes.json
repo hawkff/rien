@@ -16,65 +16,37 @@
                             {
                               "title": "Text 106",
                               "selected": false,
-                              "navigationEndpoint": {
-                                "executeEntityCommand": {
-                                  "commandEntityKey": "Text 107"
-                                }
-                              }
+                              "navigationEndpoint": {}
                             },
                             {
                               "title": "Text 108",
                               "selected": true,
-                              "navigationEndpoint": {
-                                "executeEntityCommand": {
-                                  "commandEntityKey": "Text 109"
-                                }
-                              }
+                              "navigationEndpoint": {}
                             },
                             {
                               "title": "Text 110",
                               "selected": false,
-                              "navigationEndpoint": {
-                                "executeEntityCommand": {
-                                  "commandEntityKey": "Text 111"
-                                }
-                              }
+                              "navigationEndpoint": {}
                             },
                             {
                               "title": "Text 112",
                               "selected": false,
-                              "navigationEndpoint": {
-                                "executeEntityCommand": {
-                                  "commandEntityKey": "Text 113"
-                                }
-                              }
+                              "navigationEndpoint": {}
                             },
                             {
                               "title": "Title",
                               "selected": false,
-                              "navigationEndpoint": {
-                                "executeEntityCommand": {
-                                  "commandEntityKey": "Text 114"
-                                }
-                              }
+                              "navigationEndpoint": {}
                             },
                             {
                               "title": "Artist",
                               "selected": false,
-                              "navigationEndpoint": {
-                                "executeEntityCommand": {
-                                  "commandEntityKey": "Text 115"
-                                }
-                              }
+                              "navigationEndpoint": {}
                             },
                             {
                               "title": "Album",
                               "selected": false,
-                              "navigationEndpoint": {
-                                "executeEntityCommand": {
-                                  "commandEntityKey": "Text 116"
-                                }
-                              }
+                              "navigationEndpoint": {}
                             }
                           ],
                           "title": "Sort",
@@ -94,14 +66,10 @@
                           "thumbnail": {
                             "thumbnails": [
                               {
-                                "url": "https://example.invalid/image-1.jpg",
-                                "width": 120,
-                                "height": 120
+                                "url": "https://example.invalid/image-1.jpg"
                               }
                             ]
-                          },
-                          "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_UNSPECIFIED",
-                          "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_ASPECT_FIT"
+                          }
                         }
                       },
                       "overlay": {
@@ -112,7 +80,6 @@
                                 "watchEndpoint": {
                                   "videoId": "yfhe1RH4WNX",
                                   "playlistId": "LM",
-                                  "playerParams": "Text 117",
                                   "playlistSetVideoId": "FnjYa03SIA6XyXAD",
                                   "watchEndpointMusicSupportedConfigs": {
                                     "watchEndpointMusicConfig": {
@@ -127,21 +94,11 @@
                               "pauseIcon": {
                                 "iconType": "PAUSE"
                               },
-                              "iconColor": 4294967295,
-                              "backgroundColor": 0,
-                              "activeBackgroundColor": 0,
-                              "loadingIndicatorColor": 14745645,
                               "playingIcon": {
                                 "iconType": "VOLUME_UP"
-                              },
-                              "iconLoadingColor": 0,
-                              "activeScaleFactor": 1,
-                              "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_SMALL",
-                              "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+                              }
                             }
-                          },
-                          "contentPosition": "MUSIC_ITEM_THUMBNAIL_OVERLAY_CONTENT_POSITION_CENTERED",
-                          "displayStyle": "MUSIC_ITEM_THUMBNAIL_OVERLAY_DISPLAY_STYLE_PERSISTENT"
+                          }
                         }
                       },
                       "flexColumns": [
@@ -164,8 +121,7 @@
                                   }
                                 }
                               ]
-                            },
-                            "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                            }
                           }
                         },
                         {
@@ -186,8 +142,7 @@
                                   }
                                 }
                               ]
-                            },
-                            "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                            }
                           }
                         },
                         {
@@ -208,8 +163,7 @@
                                   }
                                 }
                               ]
-                            },
-                            "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_MEDIUM"
+                            }
                           }
                         }
                       ],
@@ -222,9 +176,7 @@
                                   "text": "2:51"
                                 }
                               ]
-                            },
-                            "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH",
-                            "size": "MUSIC_RESPONSIVE_LIST_ITEM_FIXED_COLUMN_SIZE_SMALL"
+                            }
                           }
                         }
                       ],
@@ -280,17 +232,9 @@
                                 },
                                 "serviceEndpoint": {
                                   "likeEndpoint": {
-                                    "status": "INDIFFERENT",
                                     "target": {
                                       "videoId": "yfhe1RH4WNX"
-                                    },
-                                    "actions": [
-                                      {
-                                        "hideEnclosingAction": {
-                                          "hack": true
-                                        }
-                                      }
-                                    ]
+                                    }
                                   }
                                 }
                               }
@@ -337,27 +281,9 @@
                                   "videoId": "yfhe1RH4WNX"
                                 },
                                 "likeStatus": "LIKE",
-                                "likesAllowed": true,
                                 "serviceEndpoints": [
                                   {
                                     "likeEndpoint": {
-                                      "status": "LIKE",
-                                      "target": {
-                                        "videoId": "yfhe1RH4WNX"
-                                      },
-                                      "actions": [
-                                        {
-                                          "musicLibraryStatusUpdateCommand": {
-                                            "libraryStatus": "MUSIC_LIBRARY_STATUS_IN_LIBRARY",
-                                            "addToLibraryFeedbackToken": "Text 118"
-                                          }
-                                        }
-                                      ]
-                                    }
-                                  },
-                                  {
-                                    "likeEndpoint": {
-                                      "status": "DISLIKE",
                                       "target": {
                                         "videoId": "yfhe1RH4WNX"
                                       }
@@ -365,7 +291,13 @@
                                   },
                                   {
                                     "likeEndpoint": {
-                                      "status": "INDIFFERENT",
+                                      "target": {
+                                        "videoId": "yfhe1RH4WNX"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "likeEndpoint": {
                                       "target": {
                                         "videoId": "yfhe1RH4WNX"
                                       }
@@ -379,19 +311,7 @@
                       },
                       "playlistItemData": {
                         "playlistSetVideoId": "FnjYa03SIA6XyXAD",
-                        "videoId": "yfhe1RH4WNX",
-                        "voteSortValue": 1794155889
-                      },
-                      "multiSelectCheckbox": {
-                        "checkboxRenderer": {
-                          "onSelectionChangeCommand": {
-                            "updateMultiSelectStateCommand": {
-                              "multiSelectParams": "Text 119",
-                              "multiSelectItem": "token-111"
-                            }
-                          },
-                          "checkedState": "CHECKBOX_CHECKED_STATE_UNCHECKED"
-                        }
+                        "videoId": "yfhe1RH4WNX"
                       }
                     }
                   },
@@ -402,14 +322,10 @@
                           "thumbnail": {
                             "thumbnails": [
                               {
-                                "url": "https://example.invalid/image-25.jpg",
-                                "width": 120,
-                                "height": 120
+                                "url": "https://example.invalid/image-25.jpg"
                               }
                             ]
-                          },
-                          "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_UNSPECIFIED",
-                          "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_ASPECT_FIT"
+                          }
                         }
                       },
                       "overlay": {
@@ -420,8 +336,6 @@
                                 "watchEndpoint": {
                                   "videoId": "J30EFecfGSS",
                                   "playlistId": "LM",
-                                  "params": "token-112",
-                                  "playerParams": "Text 120",
                                   "playlistSetVideoId": "PVPo3G3xyI_GEUSH",
                                   "watchEndpointMusicSupportedConfigs": {
                                     "watchEndpointMusicConfig": {
@@ -436,21 +350,11 @@
                               "pauseIcon": {
                                 "iconType": "PAUSE"
                               },
-                              "iconColor": 4294967295,
-                              "backgroundColor": 0,
-                              "activeBackgroundColor": 0,
-                              "loadingIndicatorColor": 14745645,
                               "playingIcon": {
                                 "iconType": "VOLUME_UP"
-                              },
-                              "iconLoadingColor": 0,
-                              "activeScaleFactor": 1,
-                              "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_SMALL",
-                              "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+                              }
                             }
-                          },
-                          "contentPosition": "MUSIC_ITEM_THUMBNAIL_OVERLAY_CONTENT_POSITION_CENTERED",
-                          "displayStyle": "MUSIC_ITEM_THUMBNAIL_OVERLAY_DISPLAY_STYLE_PERSISTENT"
+                          }
                         }
                       },
                       "flexColumns": [
@@ -464,7 +368,6 @@
                                     "watchEndpoint": {
                                       "videoId": "J30EFecfGSS",
                                       "playlistId": "LM",
-                                      "params": "token-112",
                                       "watchEndpointMusicSupportedConfigs": {
                                         "watchEndpointMusicConfig": {
                                           "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
@@ -474,8 +377,7 @@
                                   }
                                 }
                               ]
-                            },
-                            "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                            }
                           }
                         },
                         {
@@ -496,8 +398,7 @@
                                   }
                                 }
                               ]
-                            },
-                            "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                            }
                           }
                         },
                         {
@@ -518,8 +419,7 @@
                                   }
                                 }
                               ]
-                            },
-                            "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_MEDIUM"
+                            }
                           }
                         }
                       ],
@@ -532,9 +432,7 @@
                                   "text": "5:54"
                                 }
                               ]
-                            },
-                            "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH",
-                            "size": "MUSIC_RESPONSIVE_LIST_ITEM_FIXED_COLUMN_SIZE_SMALL"
+                            }
                           }
                         }
                       ],
@@ -590,17 +488,9 @@
                                 },
                                 "serviceEndpoint": {
                                   "likeEndpoint": {
-                                    "status": "INDIFFERENT",
                                     "target": {
                                       "videoId": "2C0Ia7pWBV1"
-                                    },
-                                    "actions": [
-                                      {
-                                        "hideEnclosingAction": {
-                                          "hack": true
-                                        }
-                                      }
-                                    ]
+                                    }
                                   }
                                 }
                               }
@@ -647,27 +537,9 @@
                                   "videoId": "2C0Ia7pWBV1"
                                 },
                                 "likeStatus": "LIKE",
-                                "likesAllowed": true,
                                 "serviceEndpoints": [
                                   {
                                     "likeEndpoint": {
-                                      "status": "LIKE",
-                                      "target": {
-                                        "videoId": "2C0Ia7pWBV1"
-                                      },
-                                      "actions": [
-                                        {
-                                          "musicLibraryStatusUpdateCommand": {
-                                            "libraryStatus": "MUSIC_LIBRARY_STATUS_IN_LIBRARY",
-                                            "addToLibraryFeedbackToken": "Text 124"
-                                          }
-                                        }
-                                      ]
-                                    }
-                                  },
-                                  {
-                                    "likeEndpoint": {
-                                      "status": "DISLIKE",
                                       "target": {
                                         "videoId": "2C0Ia7pWBV1"
                                       }
@@ -675,7 +547,13 @@
                                   },
                                   {
                                     "likeEndpoint": {
-                                      "status": "INDIFFERENT",
+                                      "target": {
+                                        "videoId": "2C0Ia7pWBV1"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "likeEndpoint": {
                                       "target": {
                                         "videoId": "2C0Ia7pWBV1"
                                       }
@@ -689,19 +567,7 @@
                       },
                       "playlistItemData": {
                         "playlistSetVideoId": "PVPo3G3xyI_GEUSH",
-                        "videoId": "J30EFecfGSS",
-                        "voteSortValue": 1794151134
-                      },
-                      "multiSelectCheckbox": {
-                        "checkboxRenderer": {
-                          "onSelectionChangeCommand": {
-                            "updateMultiSelectStateCommand": {
-                              "multiSelectParams": "Text 119",
-                              "multiSelectItem": "token-117"
-                            }
-                          },
-                          "checkedState": "CHECKBOX_CHECKED_STATE_UNCHECKED"
-                        }
+                        "videoId": "J30EFecfGSS"
                       }
                     }
                   },
@@ -712,14 +578,10 @@
                           "thumbnail": {
                             "thumbnails": [
                               {
-                                "url": "https://example.invalid/image-2.jpg",
-                                "width": 120,
-                                "height": 120
+                                "url": "https://example.invalid/image-2.jpg"
                               }
                             ]
-                          },
-                          "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_UNSPECIFIED",
-                          "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_ASPECT_FIT"
+                          }
                         }
                       },
                       "overlay": {
@@ -730,7 +592,6 @@
                                 "watchEndpoint": {
                                   "videoId": "L0NsO85TBJJ",
                                   "playlistId": "LM",
-                                  "playerParams": "Text 125",
                                   "playlistSetVideoId": "M6g1ujDvKcGL1Pcc",
                                   "watchEndpointMusicSupportedConfigs": {
                                     "watchEndpointMusicConfig": {
@@ -745,21 +606,11 @@
                               "pauseIcon": {
                                 "iconType": "PAUSE"
                               },
-                              "iconColor": 4294967295,
-                              "backgroundColor": 0,
-                              "activeBackgroundColor": 0,
-                              "loadingIndicatorColor": 14745645,
                               "playingIcon": {
                                 "iconType": "VOLUME_UP"
-                              },
-                              "iconLoadingColor": 0,
-                              "activeScaleFactor": 1,
-                              "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_SMALL",
-                              "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+                              }
                             }
-                          },
-                          "contentPosition": "MUSIC_ITEM_THUMBNAIL_OVERLAY_CONTENT_POSITION_CENTERED",
-                          "displayStyle": "MUSIC_ITEM_THUMBNAIL_OVERLAY_DISPLAY_STYLE_PERSISTENT"
+                          }
                         }
                       },
                       "flexColumns": [
@@ -782,8 +633,7 @@
                                   }
                                 }
                               ]
-                            },
-                            "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                            }
                           }
                         },
                         {
@@ -804,8 +654,7 @@
                                   }
                                 }
                               ]
-                            },
-                            "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                            }
                           }
                         },
                         {
@@ -826,8 +675,7 @@
                                   }
                                 }
                               ]
-                            },
-                            "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_MEDIUM"
+                            }
                           }
                         }
                       ],
@@ -840,9 +688,7 @@
                                   "text": "6:15"
                                 }
                               ]
-                            },
-                            "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH",
-                            "size": "MUSIC_RESPONSIVE_LIST_ITEM_FIXED_COLUMN_SIZE_SMALL"
+                            }
                           }
                         }
                       ],
@@ -898,17 +744,9 @@
                                 },
                                 "serviceEndpoint": {
                                   "likeEndpoint": {
-                                    "status": "INDIFFERENT",
                                     "target": {
                                       "videoId": "L0NsO85TBJJ"
-                                    },
-                                    "actions": [
-                                      {
-                                        "hideEnclosingAction": {
-                                          "hack": true
-                                        }
-                                      }
-                                    ]
+                                    }
                                   }
                                 }
                               }
@@ -955,27 +793,9 @@
                                   "videoId": "L0NsO85TBJJ"
                                 },
                                 "likeStatus": "LIKE",
-                                "likesAllowed": true,
                                 "serviceEndpoints": [
                                   {
                                     "likeEndpoint": {
-                                      "status": "LIKE",
-                                      "target": {
-                                        "videoId": "L0NsO85TBJJ"
-                                      },
-                                      "actions": [
-                                        {
-                                          "musicLibraryStatusUpdateCommand": {
-                                            "libraryStatus": "MUSIC_LIBRARY_STATUS_IN_LIBRARY",
-                                            "addToLibraryFeedbackToken": "Text 126"
-                                          }
-                                        }
-                                      ]
-                                    }
-                                  },
-                                  {
-                                    "likeEndpoint": {
-                                      "status": "DISLIKE",
                                       "target": {
                                         "videoId": "L0NsO85TBJJ"
                                       }
@@ -983,7 +803,13 @@
                                   },
                                   {
                                     "likeEndpoint": {
-                                      "status": "INDIFFERENT",
+                                      "target": {
+                                        "videoId": "L0NsO85TBJJ"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "likeEndpoint": {
                                       "target": {
                                         "videoId": "L0NsO85TBJJ"
                                       }
@@ -997,26 +823,11 @@
                       },
                       "playlistItemData": {
                         "playlistSetVideoId": "M6g1ujDvKcGL1Pcc",
-                        "videoId": "L0NsO85TBJJ",
-                        "voteSortValue": 1794077223
-                      },
-                      "multiSelectCheckbox": {
-                        "checkboxRenderer": {
-                          "onSelectionChangeCommand": {
-                            "updateMultiSelectStateCommand": {
-                              "multiSelectParams": "Text 119",
-                              "multiSelectItem": "token-122"
-                            }
-                          },
-                          "checkedState": "CHECKBOX_CHECKED_STATE_UNCHECKED"
-                        }
+                        "videoId": "L0NsO85TBJJ"
                       }
                     }
                   }
-                ],
-                "collapsedItemCount": 70,
-                "contentsMultiSelectable": true,
-                "targetId": "token-123"
+                ]
               }
             }
           ],
@@ -1036,24 +847,20 @@
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-124",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-124"
                           }
                         }
                       }
                     },
-                    "isSelected": false,
                     "onDeselectedCommand": {
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-125",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-125"
                           }
                         }
                       }
-                    },
-                    "uniqueId": "Text 127"
+                    }
                   }
                 },
                 {
@@ -1069,24 +876,20 @@
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-126",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-126"
                           }
                         }
                       }
                     },
-                    "isSelected": false,
                     "onDeselectedCommand": {
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-125",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-125"
                           }
                         }
                       }
-                    },
-                    "uniqueId": "Text 128"
+                    }
                   }
                 },
                 {
@@ -1102,24 +905,20 @@
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-127",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-127"
                           }
                         }
                       }
                     },
-                    "isSelected": false,
                     "onDeselectedCommand": {
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-125",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-125"
                           }
                         }
                       }
-                    },
-                    "uniqueId": "Text 129"
+                    }
                   }
                 },
                 {
@@ -1135,24 +934,20 @@
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-128",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-128"
                           }
                         }
                       }
                     },
-                    "isSelected": false,
                     "onDeselectedCommand": {
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-125",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-125"
                           }
                         }
                       }
-                    },
-                    "uniqueId": "Text 130"
+                    }
                   }
                 },
                 {
@@ -1168,24 +963,20 @@
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-129",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-129"
                           }
                         }
                       }
                     },
-                    "isSelected": false,
                     "onDeselectedCommand": {
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-125",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-125"
                           }
                         }
                       }
-                    },
-                    "uniqueId": "Text 131"
+                    }
                   }
                 },
                 {
@@ -1201,24 +992,20 @@
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-130",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-130"
                           }
                         }
                       }
                     },
-                    "isSelected": false,
                     "onDeselectedCommand": {
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-125",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-125"
                           }
                         }
                       }
-                    },
-                    "uniqueId": "Text 132"
+                    }
                   }
                 },
                 {
@@ -1234,24 +1021,20 @@
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-131",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-131"
                           }
                         }
                       }
                     },
-                    "isSelected": false,
                     "onDeselectedCommand": {
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-125",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-125"
                           }
                         }
                       }
-                    },
-                    "uniqueId": "Text 133"
+                    }
                   }
                 },
                 {
@@ -1267,24 +1050,20 @@
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-132",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-132"
                           }
                         }
                       }
                     },
-                    "isSelected": false,
                     "onDeselectedCommand": {
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-125",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-125"
                           }
                         }
                       }
-                    },
-                    "uniqueId": "Text 134"
+                    }
                   }
                 },
                 {
@@ -1300,24 +1079,20 @@
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-133",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-133"
                           }
                         }
                       }
                     },
-                    "isSelected": false,
                     "onDeselectedCommand": {
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-125",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-125"
                           }
                         }
                       }
-                    },
-                    "uniqueId": "Text 135"
+                    }
                   }
                 },
                 {
@@ -1333,24 +1108,20 @@
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-134",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-134"
                           }
                         }
                       }
                     },
-                    "isSelected": false,
                     "onDeselectedCommand": {
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-125",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-125"
                           }
                         }
                       }
-                    },
-                    "uniqueId": "Text 136"
+                    }
                   }
                 },
                 {
@@ -1366,24 +1137,20 @@
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-135",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-135"
                           }
                         }
                       }
                     },
-                    "isSelected": false,
                     "onDeselectedCommand": {
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-125",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-125"
                           }
                         }
                       }
-                    },
-                    "uniqueId": "Text 137"
+                    }
                   }
                 },
                 {
@@ -1399,24 +1166,20 @@
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-136",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-136"
                           }
                         }
                       }
                     },
-                    "isSelected": false,
                     "onDeselectedCommand": {
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-125",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-125"
                           }
                         }
                       }
-                    },
-                    "uniqueId": "Text 138"
+                    }
                   }
                 },
                 {
@@ -1432,24 +1195,20 @@
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-137",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-137"
                           }
                         }
                       }
                     },
-                    "isSelected": false,
                     "onDeselectedCommand": {
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-125",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-125"
                           }
                         }
                       }
-                    },
-                    "uniqueId": "Text 139"
+                    }
                   }
                 },
                 {
@@ -1465,24 +1224,20 @@
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-138",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-138"
                           }
                         }
                       }
                     },
-                    "isSelected": false,
                     "onDeselectedCommand": {
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-125",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-125"
                           }
                         }
                       }
-                    },
-                    "uniqueId": "Text 140"
+                    }
                   }
                 },
                 {
@@ -1498,30 +1253,25 @@
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-139",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-139"
                           }
                         }
                       }
                     },
-                    "isSelected": false,
                     "onDeselectedCommand": {
                       "browseSectionListReloadEndpoint": {
                         "continuation": {
                           "reloadContinuationData": {
-                            "continuation": "token-125",
-                            "showSpinnerOverlay": true
+                            "continuation": "token-125"
                           }
                         }
                       }
-                    },
-                    "uniqueId": "Text 141"
+                    }
                   }
                 }
               ]
             }
-          },
-          "targetId": "token-140"
+          }
         }
       },
       "tabs": [
@@ -1537,34 +1287,22 @@
                           "thumbnail": {
                             "thumbnails": [
                               {
-                                "url": "https://example.invalid/image-26.jpg",
-                                "width": 1200,
-                                "height": 1200
+                                "url": "https://example.invalid/image-26.jpg"
                               }
                             ]
-                          },
-                          "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_UNSPECIFIED",
-                          "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_UNSPECIFIED"
+                          }
                         }
                       },
                       "buttons": [
                         {
                           "downloadButtonRenderer": {
-                            "style": "STYLE_DEFAULT",
-                            "targetId": "token-141",
                             "command": {
                               "offlinePlaylistEndpoint": {
                                 "playlistId": "LM",
                                 "action": "ACTION_ADD",
-                                "offlineability": {
-                                  "offlineabilityRenderer": {
-                                    "offlineable": true
-                                  }
-                                },
                                 "onAddCommand": {
                                   "getDownloadActionCommand": {
-                                    "playlistId": "LM",
-                                    "params": "token-70"
+                                    "playlistId": "LM"
                                   }
                                 }
                               }
@@ -1579,16 +1317,9 @@
                             "pauseIcon": {
                               "iconType": "PAUSE"
                             },
-                            "iconColor": 4278387459,
-                            "backgroundColor": 0,
-                            "activeBackgroundColor": 0,
-                            "loadingIndicatorColor": 14745645,
                             "playingIcon": {
                               "iconType": "PAUSE"
-                            },
-                            "iconLoadingColor": 0,
-                            "activeScaleFactor": 1,
-                            "onTapCommandEntityKey": "Text 142"
+                            }
                           }
                         },
                         {
@@ -1664,7 +1395,6 @@
                           "moreButton": {
                             "toggleButtonRenderer": {
                               "isToggled": false,
-                              "isDisabled": false,
                               "defaultIcon": {
                                 "iconType": "EXPAND"
                               },
@@ -1686,8 +1416,7 @@
                                 ]
                               }
                             }
-                          },
-                          "shelfStyle": "MUSIC_SHELF_STYLE_OPEN_DIALOG_ON_CLICK"
+                          }
                         }
                       },
                       "secondSubtitle": {
@@ -1713,24 +1442,13 @@
                                     {
                                       "url": "https://example.invalid/image-27.jpg"
                                     }
-                                  ],
-                                  "processor": {
-                                    "borderImageProcessor": {
-                                      "circular": true
-                                    }
-                                  }
-                                },
-                                "avatarImageSize": "AVATAR_SIZE_XS"
+                                  ]
+                                }
                               }
                             }
                           ],
-                          "text": {
-                            "content": "Text 80"
-                          },
+                          "text": {},
                           "rendererContext": {
-                            "accessibilityContext": {
-                              "label": "Text 80"
-                            },
                             "commandContext": {
                               "onTap": {
                                 "innertubeCommand": {
@@ -1750,8 +1468,7 @@
                       }
                     }
                   }
-                ],
-                "targetId": "token-144"
+                ]
               }
             }
           }

@@ -10,7 +10,7 @@ import {
 } from 'electron';
 import is from 'electron-is';
 import { satisfies } from 'semver';
-import { languageResources } from 'virtual:i18n';
+import { languageNames } from 'virtual:i18n';
 import { allPlugins } from 'virtual:plugins';
 
 import { APPLICATION_NAME, setLanguage, t } from '@/i18n';
@@ -39,30 +39,15 @@ export type MenuTemplate = Electron.MenuItemConstructorOptions[];
 // True only if in-app-menu was loaded on launch
 const inAppMenuActive = await config.plugins.isEnabled('in-app-menu');
 
-const pluginEnabledMenu = async (
-  plugin: string,
-  label = '',
-  description?: string,
-  isNew = false,
-  hasSubmenu = false,
-  refreshMenu?: () => void,
-): Promise<Electron.MenuItemConstructorOptions> => ({
-  label: label || plugin,
-  sublabel: isNew ? t('main.menu.plugins.new') : undefined,
-  toolTip: description,
+// A checkbox that turns an option on and off
+const optionItem = (
+  label: string,
+  option: Parameters<typeof config.get>[0],
+): Electron.MenuItemConstructorOptions => ({
+  label: t(label),
   type: 'checkbox',
-  checked: await config.plugins.isEnabled(plugin),
-  click(item: Electron.MenuItem) {
-    if (item.checked) {
-      config.plugins.enable(plugin);
-    } else {
-      config.plugins.disable(plugin);
-    }
-
-    if (hasSubmenu) {
-      refreshMenu?.();
-    }
-  },
+  checked: Boolean(config.get(option)),
+  click: ({ checked }) => config.setMenuOption(option, checked),
 });
 
 export const refreshMenu = async (win: BrowserWindow) => {
@@ -81,79 +66,43 @@ export const mainMenuTemplate = async (
 
   const allPluginsStubs = await allPlugins();
 
-  const menuResult = await Promise.all(
-    Object.entries(getAllMenuTemplate()).map(async ([id, template]) => {
-      const plugin = allPluginsStubs[id];
-      const pluginLabel = plugin?.name?.() ?? id;
-      const pluginDescription = plugin?.description?.() ?? undefined;
-      const isNew = plugin?.addedVersion
-        ? satisfies(packageJson.version, plugin.addedVersion)
-        : false;
-
-      if (!(await config.plugins.isEnabled(id))) {
-        return [
-          id,
-          await pluginEnabledMenu(
-            id,
-            pluginLabel,
-            pluginDescription,
-            isNew,
-            true,
-            innerRefreshMenu,
-          ),
-        ] as const;
-      }
-
-      return [
-        id,
-        {
-          label: pluginLabel,
-          sublabel: isNew ? t('main.menu.plugins.new') : undefined,
-          toolTip: pluginDescription,
-          submenu: [
-            await pluginEnabledMenu(
-              id,
-              t('main.menu.plugins.enabled'),
-              undefined,
-              false,
-              true,
-              innerRefreshMenu,
-            ),
-            { type: 'separator' },
-            ...template,
-          ],
-        } satisfies Electron.MenuItemConstructorOptions,
-      ] as const;
-    }),
+  const labelOf = (id: string) => allPluginsStubs[id].name?.() ?? id;
+  const availablePlugins = Object.keys(allPluginsStubs).sort((a, b) =>
+    labelOf(a).localeCompare(labelOf(b)),
   );
-
-  const availablePlugins = Object.keys(await allPlugins()).sort((a, b) => {
-    const aPluginLabel = allPluginsStubs[a]?.name?.() ?? a;
-    const bPluginLabel = allPluginsStubs[b]?.name?.() ?? b;
-
-    return aPluginLabel.localeCompare(bPluginLabel);
-  });
+  const templates = getAllMenuTemplate();
   const pluginMenus = await Promise.all(
-    availablePlugins.map(async (id) => {
-      const predefinedTemplate = menuResult.find((it) => it[0] === id);
-      if (predefinedTemplate) return predefinedTemplate[1];
-
-      const plugin = allPluginsStubs[id];
-      const pluginLabel = plugin?.name?.() ?? id;
-      const pluginDescription = plugin?.description?.() ?? undefined;
-      const isNew = plugin?.addedVersion
-        ? satisfies(packageJson.version, plugin.addedVersion)
-        : false;
-
-      return pluginEnabledMenu(
-        id,
-        pluginLabel,
-        pluginDescription,
-        isNew,
-        true,
-        innerRefreshMenu,
-      );
-    }),
+    availablePlugins.map(
+      async (id): Promise<Electron.MenuItemConstructorOptions> => {
+        const { description, addedVersion } = allPluginsStubs[id];
+        const isNew =
+          !!addedVersion && satisfies(packageJson.version, addedVersion);
+        const enabled = await config.plugins.isEnabled(id);
+        const item = {
+          label: labelOf(id),
+          sublabel: isNew ? t('main.menu.plugins.new') : undefined,
+          toolTip: description?.(),
+        };
+        const toggle: Electron.MenuItemConstructorOptions = {
+          type: 'checkbox',
+          checked: enabled,
+          click({ checked }) {
+            if (checked) config.plugins.enable(id);
+            else config.plugins.disable(id);
+            innerRefreshMenu();
+          },
+        };
+        if (!enabled || !templates[id]) return { ...item, ...toggle };
+        return {
+          ...item,
+          submenu: [
+            { ...toggle, label: t('main.menu.plugins.enabled') },
+            { type: 'separator' },
+            ...templates[id],
+          ],
+        };
+      },
+    ),
   );
   // The plugins in sections, each under its title. Titles exist in macOS 14
   // and later; elsewhere a greyed item stands in.
@@ -170,9 +119,6 @@ export const mainMenuTemplate = async (
     return [{ type: 'separator' } as const, title, ...items];
   });
 
-  const langResources = await languageResources();
-  const availableLanguages = Object.keys(langResources);
-
   return [
     {
       label: t('main.menu.plugins.label'),
@@ -181,14 +127,10 @@ export const mainMenuTemplate = async (
     {
       label: t('main.menu.options.label'),
       submenu: [
-        {
-          label: t('main.menu.options.submenu.resume-on-start'),
-          type: 'checkbox',
-          checked: config.get('options.resumeOnStart'),
-          click(item: MenuItem) {
-            config.setMenuOption('options.resumeOnStart', item.checked);
-          },
-        },
+        optionItem(
+          'main.menu.options.submenu.resume-on-start',
+          'options.resumeOnStart',
+        ),
         {
           label: t('main.menu.options.submenu.starting-page.label'),
           submenu: (() => {
@@ -215,19 +157,10 @@ export const mainMenuTemplate = async (
         {
           label: t('main.menu.options.submenu.visual-tweaks.label'),
           submenu: [
-            {
-              label: t(
-                'main.menu.options.submenu.visual-tweaks.submenu.remove-upgrade-button',
-              ),
-              type: 'checkbox',
-              checked: config.get('options.removeUpgradeButton'),
-              click(item: MenuItem) {
-                config.setMenuOption(
-                  'options.removeUpgradeButton',
-                  item.checked,
-                );
-              },
-            },
+            optionItem(
+              'main.menu.options.submenu.visual-tweaks.submenu.remove-upgrade-button',
+              'options.removeUpgradeButton',
+            ),
             {
               label: t(
                 'main.menu.options.submenu.visual-tweaks.submenu.newer-player-bar.label',
@@ -312,19 +245,10 @@ export const mainMenuTemplate = async (
                     config.set('options.likeButtons', 'hide');
                   },
                 },
-                {
-                  label: t(
-                    'main.menu.options.submenu.visual-tweaks.submenu.like-buttons.swap',
-                  ),
-                  type: 'checkbox',
-                  checked: config.get('options.swapLikeButtonsOrder'),
-                  click(item: MenuItem) {
-                    config.setMenuOption(
-                      'options.swapLikeButtonsOrder',
-                      item.checked,
-                    );
-                  },
-                },
+                optionItem(
+                  'main.menu.options.submenu.visual-tweaks.submenu.like-buttons.swap',
+                  'options.swapLikeButtonsOrder',
+                ),
               ],
             },
             {
@@ -448,14 +372,10 @@ export const mainMenuTemplate = async (
           ? // Only works on Win/Mac
             // https://www.electronjs.org/docs/api/app#appsetloginitemsettingssettings-macos-windows
             [
-              {
-                label: t('main.menu.options.submenu.start-at-login'),
-                type: 'checkbox',
-                checked: config.get('options.startAtLogin'),
-                click(item) {
-                  config.setMenuOption('options.startAtLogin', item.checked);
-                },
-              },
+              optionItem(
+                'main.menu.options.submenu.start-at-login',
+                'options.startAtLogin',
+              ),
             ]
           : []) satisfies Electron.MenuItemConstructorOptions[]),
         {
@@ -495,19 +415,10 @@ export const mainMenuTemplate = async (
               },
             },
             { type: 'separator' },
-            {
-              label: t(
-                'main.menu.options.submenu.tray.submenu.play-pause-on-click',
-              ),
-              type: 'checkbox',
-              checked: config.get('options.trayClickPlayPause'),
-              click(item: MenuItem) {
-                config.setMenuOption(
-                  'options.trayClickPlayPause',
-                  item.checked,
-                );
-              },
-            },
+            optionItem(
+              'main.menu.options.submenu.tray.submenu.play-pause-on-click',
+              'options.trayClickPlayPause',
+            ),
           ],
         },
         {
@@ -524,9 +435,9 @@ export const mainMenuTemplate = async (
               },
             } as Electron.MenuItemConstructorOptions,
           ].concat(
-            availableLanguages
-              .map((lang): Electron.MenuItemConstructorOptions => ({
-                label: `${langResources[lang].translation.language?.name ?? 'Unknown'} (${langResources[lang].translation.language?.['local-name'] ?? 'Unknown'})`,
+            Object.entries(languageNames)
+              .map(([lang, label]): Electron.MenuItemConstructorOptions => ({
+                label,
                 type: 'checkbox',
                 checked: (config.get('options.language') ?? 'en') === lang,
                 click() {
@@ -583,52 +494,22 @@ export const mainMenuTemplate = async (
                 }
               },
             },
-            {
-              label: t(
-                'main.menu.options.submenu.advanced-options.submenu.override-user-agent',
-              ),
-              type: 'checkbox',
-              checked: config.get('options.overrideUserAgent'),
-              click(item: MenuItem) {
-                config.setMenuOption('options.overrideUserAgent', item.checked);
-              },
-            },
-            {
-              label: t(
-                'main.menu.options.submenu.advanced-options.submenu.disable-hardware-acceleration',
-              ),
-              type: 'checkbox',
-              checked: config.get('options.disableHardwareAcceleration'),
-              click(item: MenuItem) {
-                config.setMenuOption(
-                  'options.disableHardwareAcceleration',
-                  item.checked,
-                );
-              },
-            },
-            {
-              label: t(
-                'main.menu.options.submenu.advanced-options.submenu.restart-on-config-changes',
-              ),
-              type: 'checkbox',
-              checked: config.get('options.restartOnConfigChanges'),
-              click(item: MenuItem) {
-                config.setMenuOption(
-                  'options.restartOnConfigChanges',
-                  item.checked,
-                );
-              },
-            },
-            {
-              label: t(
-                'main.menu.options.submenu.advanced-options.submenu.auto-reset-app-cache',
-              ),
-              type: 'checkbox',
-              checked: config.get('options.autoResetAppCache'),
-              click(item: MenuItem) {
-                config.setMenuOption('options.autoResetAppCache', item.checked);
-              },
-            },
+            optionItem(
+              'main.menu.options.submenu.advanced-options.submenu.override-user-agent',
+              'options.overrideUserAgent',
+            ),
+            optionItem(
+              'main.menu.options.submenu.advanced-options.submenu.disable-hardware-acceleration',
+              'options.disableHardwareAcceleration',
+            ),
+            optionItem(
+              'main.menu.options.submenu.advanced-options.submenu.restart-on-config-changes',
+              'options.restartOnConfigChanges',
+            ),
+            optionItem(
+              'main.menu.options.submenu.advanced-options.submenu.auto-reset-app-cache',
+              'options.autoResetAppCache',
+            ),
             { type: 'separator' },
             is.macOS()
               ? {

@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Menu tersembunyi, gunakan 'Alt' untuk menampilkannya (atau 'Escape' jika menggunakan Menu Dalam Aplikasi)",
         "message": "Sembunyikan Menu diaktifkan",
         "title": "Sembunyikan Menu Diaktifkan"
       },
@@ -66,16 +65,6 @@
         "detail": "Kami mohon maaf atas ketidaknyamanan ini. silakan pilih apa yang harus dilakukan:",
         "message": "Aplikasi Tidak Responsif",
         "title": "Jendela Tidak Responsif"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Nonaktifkan Pembaruan",
-          "download": "Unduh",
-          "ok": "OK"
-        },
-        "detail": "Versi baru tersedia dan dapat diunduh di {{downloadLink}}",
-        "message": "Versi baru tersedia",
-        "title": "Pembaruan Tersedia"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Selalu di atas",
-          "auto-update": "Pembaruan Otomatis",
           "hide-menu": {
             "dialog": {
               "message": "Menu akan disembunyikan pada peluncuran berikutnya, gunakan [Alt] untuk menampilkannya (atau centang [`] jika menggunakan menu dalam aplikasi)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Jika iklan diputar, audio akan dimatikan dan kecepatan pemutaran akan diatur ke 16x",
-      "name": "Percepatan Iklan"
-    },
     "album-actions": {
       "description": "Tambah tombol Suka, Batal Suka, Tidak Suka dan Batal Tidak Suka untuk diterapkan ke semua lagu dalam daftar putar atau album",
       "name": "Tindakan Album"
@@ -379,10 +363,6 @@
       "description": "Jadikan bar navigasi blur dan transparan",
       "name": "Buramkan Bar Navigasi"
     },
-    "bypass-age-restrictions": {
-      "description": "Lewati verifikasi umur dari Music Player",
-      "name": "Lewati batasan umur"
-    },
     "captions-selector": {
       "description": "Pemilih caption untuk trek audio {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Jam"
-    },
-    "compact-sidebar": {
-      "description": "Selalu atur sidebar dalam mode kompak",
-      "name": "Sidebar Ringkas"
     },
     "crossfade": {
       "description": "Crossfade antar lagu",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Konversi: {{percent}}%",
           "converting": "Mengkonversi…",
           "done": "Selesai: {{filePath}}",
           "download-info": "Mengunduh {{artist}} - {{title}} {{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Gagal dalam mengunduh \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Folder {{playlistFolder}} sudah ada",
           "getting-playlist-info": "Mendapatkan informasi playlist…",
-          "loading": "Memuat…",
           "playlist-has-only-one-song": "Daftar putar hanya memiliki satu item, mengunduhnya secara langsung",
           "playlist-id-not-found": "ID playlist tidak ditemukan",
           "playlist-is-empty": "Playlist kosong",
           "playlist-is-mix-or-private": "Kesalahan mendapatkan info playlist: pastikan bukan playlist pribadi atau \"Campuran untuk Anda\"\n\n{{error}}",
-          "preparing-file": "Menyiapkan file…",
           "saving": "Menyimpan…",
           "trying-to-get-playlist-id": "Mencoba mendapatkan ID playlist: {{playlistId}}",
           "video-id-not-found": "Video tidak ditemukan",
@@ -570,9 +543,6 @@
         "skip-existing": "Lewati berkas yang sudah ada"
       },
       "name": "Pengunduh",
-      "renderer": {
-        "can-not-update-progress": "Tidak dapat memperbarui proses"
-      },
       "templates": {
         "button": "Unduh"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Musik Bersama [Beta]",
       "toast": {
-        "add-song-failed": "Gagal untuk menambahkan lagu",
         "closed": "Musik Bersama ditutup",
         "disconnected": "Musik Bersama terputus",
         "host-failed": "Gagal untuk memulai Musik Bersama",
@@ -655,7 +624,6 @@
         "join-failed": "Gagal untuk bergabung ke Musik Bersama",
         "joined": "Bergabung ke Musik Bersama",
         "permission-changed": "Perizinan Musik Bersama diubah ke \"{{permission}}\"",
-        "remove-song-failed": "Gagal menghapus lagu",
         "user-connected": "{{name}} bergabung ke Musik Bersama",
         "user-disconnected": "{{name}} meninggalkan Musik Bersama"
       }
@@ -671,10 +639,6 @@
           "title": "pergi ke halaman berikutnya"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Hapus tombol dan tautan masuk Google dari antarmuka",
-      "name": "Tanpa Google Login"
     },
     "notifications": {
       "description": "Tampilkan pemberitahuan saat lagu dimainkan (pemberitahuan interaktif tersedia di Windows)",

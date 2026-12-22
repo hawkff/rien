@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "O menu está oculto, use 'Alt' para mostrá-lo (ou 'Esc' ao usar o menu dentro do aplicativo)",
         "message": "Ocultar Menu está ativado",
         "title": "Ocultar Menu ativado"
       },
@@ -66,16 +65,6 @@
         "detail": "Lamentamos o inconveniente! Por favor, escolha o que fazer:",
         "message": "O aplicativo não está respondendo",
         "title": "Janela não responde"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Desativar atualizações",
-          "download": "Baixar",
-          "ok": "OK"
-        },
-        "detail": "Uma versão mais recente está disponível em {{downloadLink}}",
-        "message": "Nova versão disponível",
-        "title": "Atualização disponível"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Sempre no topo",
-          "auto-update": "Atualização automática",
           "hide-menu": {
             "dialog": {
               "message": "O menu ficará oculto na próxima inicialização, use [Alt] para exibi-lo (ou a tecla de crase [`] se estiver usando o menu do aplicativo)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Se um anúncio for reproduzido, ele silencia o áudio e define a velocidade de reprodução para 16x",
-      "name": "Acelerador de Anúncios"
-    },
     "album-actions": {
       "description": "Adiciona botões Remover Não curtir, Não curtir, Curtir e Remover Curtir para aplicar em todas as músicas em uma lista ou álbum",
       "name": "Ações do álbum"
@@ -379,10 +363,6 @@
       "description": "Torna a barra de navegação transparente e desfocada",
       "name": "Desfocar barra de navegação"
     },
-    "bypass-age-restrictions": {
-      "description": "Pular a verificação de idade do Music Player",
-      "name": "Ignorar restrições de idade"
-    },
     "captions-selector": {
       "description": "Seletor de legendas para faixas de áudio do {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Relógio"
-    },
-    "compact-sidebar": {
-      "description": "Sempre definir a barra lateral no modo compacto",
-      "name": "Barra lateral compacta"
     },
     "crossfade": {
       "description": "Crossfade entre músicas",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Convertendo: {{percent}}%",
           "converting": "Convertendo…",
           "done": "Concluído: {{filePath}}",
           "download-info": "Baixando {{artist}} - {{title}} [{{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Erro ao baixar \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "A pasta {{playlistFolder}} já existe",
           "getting-playlist-info": "Obtendo informações da playlist…",
-          "loading": "Carregando…",
           "playlist-has-only-one-song": "Playlist possui apenas um item, baixando diretamente",
           "playlist-id-not-found": "Nenhum playlist ID encontrado",
           "playlist-is-empty": "Playlist está vazia",
           "playlist-is-mix-or-private": "Erro ao obter informações da playlist: verifique se não é uma playlist privada ou “”Mixada para você”\n\n{{error}}",
-          "preparing-file": "Preparando arquivo…",
           "saving": "Salvando…",
           "trying-to-get-playlist-id": "Tentando obter playlist ID: {{playlistId}}",
           "video-id-not-found": "Vídeo não encontrado",
@@ -570,9 +543,6 @@
         "skip-existing": "Pular arquivos existentes"
       },
       "name": "Downloader",
-      "renderer": {
-        "can-not-update-progress": "Não é possível atualizar o progresso"
-      },
       "templates": {
         "button": "Baixar"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Falha ao adicionar música",
         "closed": "Music Together fechado",
         "disconnected": "Music Together desconectado",
         "host-failed": "Falha ao hospedar o Music Together",
@@ -655,7 +624,6 @@
         "join-failed": "Falha ao ingressar no Music Together",
         "joined": "Entrou no Music Together",
         "permission-changed": "A permissão do Music Together foi alterada para \"{{permission}}\"",
-        "remove-song-failed": "Falha ao remover música",
         "user-connected": "{{name}} juntou-se ao Music Together",
         "user-disconnected": "{{name}} saiu do Music Together"
       }
@@ -671,10 +639,6 @@
           "title": "Ir para a próxima página"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Remova os botões e links de login do Google da interface",
-      "name": "Sem login do Google"
     },
     "notifications": {
       "description": "Exibir uma notificação quando uma música começar a tocar (notificações interativas estão disponíveis no Windows)",

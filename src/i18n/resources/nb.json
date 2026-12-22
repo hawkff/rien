@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Menyen er skjult, bruk 'Alt' for å vise den (eller 'Escape' for å bruke menyen i programmet)",
         "message": "Meny skjult",
         "title": "Meny vist"
       },
@@ -66,16 +65,6 @@
         "detail": "Velg blandt følgende:",
         "message": "Programmet svarer ikke",
         "title": "Vinduet svarer ikke"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Skru av oppgraderinger",
-          "download": "Last ned",
-          "ok": "OK"
-        },
-        "detail": "En ny versjon er tilgjengelig og kan lastes ned fra {{downloadLink}}",
-        "message": "En ny versjon er tilgjengelig",
-        "title": "Oppgradering tilgjengelig"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Alltid på toppen",
-          "auto-update": "Auto-oppdatering",
           "hide-menu": {
             "dialog": {
               "message": "Menyen vil bli skjult ved neste programstart. Bruk [Alt] for å vise den, eller gravistegn [`] hvis du bruker menyen i programmet).",
@@ -249,10 +237,6 @@
       "description": "Gjør navigeringsbjelken gjennomsiktig og tilslørt",
       "name": "Tilslør navigasjonsfelt"
     },
-    "bypass-age-restrictions": {
-      "description": "Omgå Music Player sin aldersgrenser",
-      "name": "Omgå aldersgrense"
-    },
     "captions-selector": {
       "description": "Undertekstverktøy for lydspor i {{applicationName}}",
       "menu": {
@@ -270,10 +254,6 @@
       "templates": {
         "title": "Åpne undertekstvelger"
       }
-    },
-    "compact-sidebar": {
-      "description": "Alltid sett sidefeltet i kompakt modus",
-      "name": "Kompakt sidefelt"
     },
     "crossfade": {
       "description": "Overgang mellom spor",
@@ -350,7 +330,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Konvertering: {{percent}}%",
           "converting": "Konverterer …",
           "done": "Ferdig: {{filePath}}",
           "download-info": "Laster ned {{artist}} — {{title}} [{{videoId}} …",
@@ -361,12 +340,10 @@
           "error-while-downloading": "Kunne ikke laste ned «{{author}} — {{title}}»: {{error}}",
           "folder-already-exists": "{{playlistFolder}}-mappen finnes allerede",
           "getting-playlist-info": "Henter spillelisteinfo …",
-          "loading": "Laster inn …",
           "playlist-has-only-one-song": "Spillelisten har kun ett element. Laster ned direkte.",
           "playlist-id-not-found": "Fant ingen spilleliste-ID",
           "playlist-is-empty": "Tom spilleliste",
           "playlist-is-mix-or-private": "Kunne ikke hente spillelisteinfo. Forsikre deg om at den ikke er privat eller «Mikset for deg».\n\n{{error}}",
-          "preparing-file": "Forbereder fil …",
           "saving": "Lagrer …",
           "trying-to-get-playlist-id": "Prøver å hente spilleliste-ID: {{playlistId}}",
           "video-id-not-found": "Fant ikke videoen",
@@ -381,9 +358,6 @@
         "skip-existing": "Hopp over eksisterende filer"
       },
       "name": "Nedlaster",
-      "renderer": {
-        "can-not-update-progress": "Kan ikke oppdatere framdrift"
-      },
       "templates": {
         "button": "Last ned"
       }
@@ -416,10 +390,6 @@
     "navigation": {
       "description": "Direkte integrering av neste/tilbake-navigasjonspilene i grensesnittet, som din favorittnettleser",
       "name": "Navigasjon"
-    },
-    "no-google-login": {
-      "description": "Fjern Google-innloggingsknapper og lenker fra grensesnittet",
-      "name": "Ingen Google-innlogging"
     },
     "notifications": {
       "description": "Vis en merknad når et spor starter avspilling (interaktive merknader er tilgjengelig på Windows)",

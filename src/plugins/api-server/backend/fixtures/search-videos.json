@@ -26,9 +26,7 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://i.ytimg.com/vi/ZvXjl20nB6Q/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3mf88VYs3el_pyvKPgi6",
-                                      "width": 400,
-                                      "height": 225
+                                      "url": "https://i.ytimg.com/vi/ZvXjl20nB6Q/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3mf88VYs3el_pyvKPgi6"
                                     }
                                   ]
                                 }
@@ -120,9 +118,7 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://i.ytimg.com/vi/ONMeMvLFxnM/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3lDcQEvOZz4F2ydPEBFg",
-                                      "width": 400,
-                                      "height": 225
+                                      "url": "https://i.ytimg.com/vi/ONMeMvLFxnM/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3lDcQEvOZz4F2ydPEBFg"
                                     }
                                   ]
                                 }
@@ -214,9 +210,7 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://i.ytimg.com/vi/kXYiU_JCYtU/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3kBG_tyBsi_5z7yqJLGZ",
-                                      "width": 400,
-                                      "height": 225
+                                      "url": "https://i.ytimg.com/vi/kXYiU_JCYtU/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3kBG_tyBsi_5z7yqJLGZ"
                                     }
                                   ]
                                 }
@@ -314,8 +308,7 @@
                 ],
                 "header": {}
               }
-            },
-            "tabIdentifier": "music_search_catalog"
+            }
           }
         }
       ]

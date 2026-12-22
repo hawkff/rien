@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Il menu è nascosto, utilizza 'Alt' per visualizzarlo (o 'Escape' se si utilizza il Menu In-App)\"",
         "message": "'Nascondi menu' è attivo",
         "title": "'Nascondi menu' attivo"
       },
@@ -66,16 +65,6 @@
         "detail": "Ci dispiace per l'inconveniente! Scegli cosa fare:",
         "message": "L'applicazione non risponde",
         "title": "La finestra non risponde"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Disattiva gli aggiornamenti",
-          "download": "Download",
-          "ok": "OK"
-        },
-        "detail": "È disponibile una nuova versione scaricabile all'indirizzo {{downloadLink}}",
-        "message": "È disponibile una nuova versione",
-        "title": "Aggiornamento disponibile"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Sempre in cima",
-          "auto-update": "Aggiornamento automatico",
           "hide-menu": {
             "dialog": {
               "message": "Il menu verrà nascosto al prossimo avvio. Utilizzare [Alt] per mostrarlo (o backtick [`] se si utilizza il Menu In-App)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Se viene riprodotto un annuncio, l'audio viene disattivato e viene impostata la velocità di riproduzione su 16x",
-      "name": "Accelerazione ad"
-    },
     "album-actions": {
       "description": "Aggiunge i pulsanti Undislike, Dislike, Like e Unlike a tutti i brani di una playlist o di un album",
       "name": "Azioni album"
@@ -379,10 +363,6 @@
       "description": "Rende la barra di navigazione trasparente e sfuocata",
       "name": "Barra di navigazione trasparente"
     },
-    "bypass-age-restrictions": {
-      "description": "Bypassa la verifica dell'età di Music Player",
-      "name": "Aggira i limiti d'età"
-    },
     "captions-selector": {
       "description": "Selettore sottotitolo per le tracce audio di {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Orologio"
-    },
-    "compact-sidebar": {
-      "description": "Imposta sempre la barra laterale in modalità compatta",
-      "name": "Barra laterale compatta"
     },
     "crossfade": {
       "description": "Crossfade tra i brani",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Conversione: {{percent}}%",
           "converting": "Sto convertendo…",
           "done": "Fatto: {{filePath}}",
           "download-info": "Sto scaricando {{artist}} - {{title}} [{{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Errore di download \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "La cartella {{playlistFolder}} è già esistente",
           "getting-playlist-info": "Sto ottenendo le info sulla playlist…",
-          "loading": "Caricamento…",
           "playlist-has-only-one-song": "La playlist ha un solo elemento, lo sto scaricando direttamente",
           "playlist-id-not-found": "Nessun ID playlist trovato",
           "playlist-is-empty": "La playlist è vuota",
           "playlist-is-mix-or-private": "Errore nell'ottenere info sulla playlist: assicurati che non sia una playlist privata o un \"Mixtape per te\"\n\n{{error}}",
-          "preparing-file": "Sto preparando il file…",
           "saving": "Sto salvando…",
           "trying-to-get-playlist-id": "Sto cercando di ottenere l'ID della playlist: {{playlistId}}",
           "video-id-not-found": "Video non trovato",
@@ -570,9 +543,6 @@
         "skip-existing": "Salta i file esistenti"
       },
       "name": "Downloader",
-      "renderer": {
-        "can-not-update-progress": "Impossibile aggiornare l'avanzamento"
-      },
       "templates": {
         "button": "Scarica"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Impossibile aggiungere il brano",
         "closed": "Music Together chiuso",
         "disconnected": "Music Together disconnesso",
         "host-failed": "Impossibile ospitare Music Together",
@@ -655,7 +624,6 @@
         "join-failed": "Impossibile unirsi a Music Together",
         "joined": "Unito a Music Together",
         "permission-changed": "L'autorizzazione di Music Together è cambiata in {{permission}}",
-        "remove-song-failed": "Impossibile rimuovere il brano",
         "user-connected": "{{name}} si è unito a Music Together",
         "user-disconnected": "{{name}} ha lasciato Music Together"
       }
@@ -671,10 +639,6 @@
           "title": "Vai alla pagina successiva"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Rimuovi i pulsanti di accesso e i link di Google dall'interfaccia",
-      "name": "Nessun login di Google"
     },
     "notifications": {
       "description": "Mostra una notifica quando viene riprodotto un brano (le notifiche interattive sono disponibili su Windows)",

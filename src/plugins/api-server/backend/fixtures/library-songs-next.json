@@ -9,14 +9,10 @@
                 "thumbnail": {
                   "thumbnails": [
                     {
-                      "url": "https://example.invalid/image-3.jpg",
-                      "width": 120,
-                      "height": 120
+                      "url": "https://example.invalid/image-3.jpg"
                     }
                   ]
-                },
-                "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_UNSPECIFIED",
-                "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_ASPECT_FIT"
+                }
               }
             },
             "overlay": {
@@ -41,21 +37,11 @@
                     "pauseIcon": {
                       "iconType": "PAUSE"
                     },
-                    "iconColor": 4294967295,
-                    "backgroundColor": 0,
-                    "activeBackgroundColor": 0,
-                    "loadingIndicatorColor": 14745645,
                     "playingIcon": {
                       "iconType": "VOLUME_UP"
-                    },
-                    "iconLoadingColor": 0,
-                    "activeScaleFactor": 1,
-                    "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_SMALL",
-                    "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+                    }
                   }
-                },
-                "contentPosition": "MUSIC_ITEM_THUMBNAIL_OVERLAY_CONTENT_POSITION_CENTERED",
-                "displayStyle": "MUSIC_ITEM_THUMBNAIL_OVERLAY_DISPLAY_STYLE_PERSISTENT"
+                }
               }
             },
             "flexColumns": [
@@ -69,7 +55,6 @@
                           "watchEndpoint": {
                             "videoId": "WyWcruTnq01",
                             "playlistId": "syUu",
-                            "playerParams": "Text 19",
                             "watchEndpointMusicSupportedConfigs": {
                               "watchEndpointMusicConfig": {
                                 "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
@@ -79,8 +64,7 @@
                         }
                       }
                     ]
-                  },
-                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                  }
                 }
               },
               {
@@ -101,8 +85,7 @@
                         }
                       }
                     ]
-                  },
-                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                  }
                 }
               },
               {
@@ -123,8 +106,7 @@
                         }
                       }
                     ]
-                  },
-                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_MEDIUM"
+                  }
                 }
               }
             ],
@@ -137,9 +119,7 @@
                         "text": "6:21"
                       }
                     ]
-                  },
-                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH",
-                  "size": "MUSIC_RESPONSIVE_LIST_ITEM_FIXED_COLUMN_SIZE_SMALL"
+                  }
                 }
               }
             ],
@@ -175,14 +155,7 @@
                       },
                       "toggledServiceEndpoint": {
                         "feedbackEndpoint": {
-                          "feedbackToken": "token-19",
-                          "actions": [
-                            {
-                              "hideEnclosingAction": {
-                                "hack": true
-                              }
-                            }
-                          ]
+                          "feedbackToken": "token-19"
                         }
                       },
                       "isToggled": true
@@ -230,27 +203,9 @@
                         "videoId": "WyWcruTnq01"
                       },
                       "likeStatus": "LIKE",
-                      "likesAllowed": true,
                       "serviceEndpoints": [
                         {
                           "likeEndpoint": {
-                            "status": "LIKE",
-                            "target": {
-                              "videoId": "WyWcruTnq01"
-                            },
-                            "actions": [
-                              {
-                                "musicLibraryStatusUpdateCommand": {
-                                  "libraryStatus": "MUSIC_LIBRARY_STATUS_IN_LIBRARY",
-                                  "addToLibraryFeedbackToken": "Text 22"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "likeEndpoint": {
-                            "status": "DISLIKE",
                             "target": {
                               "videoId": "WyWcruTnq01"
                             }
@@ -258,7 +213,13 @@
                         },
                         {
                           "likeEndpoint": {
-                            "status": "INDIFFERENT",
+                            "target": {
+                              "videoId": "WyWcruTnq01"
+                            }
+                          }
+                        },
+                        {
+                          "likeEndpoint": {
                             "target": {
                               "videoId": "WyWcruTnq01"
                             }
@@ -281,17 +242,6 @@
             ],
             "playlistItemData": {
               "videoId": "WyWcruTnq01"
-            },
-            "multiSelectCheckbox": {
-              "checkboxRenderer": {
-                "onSelectionChangeCommand": {
-                  "updateMultiSelectStateCommand": {
-                    "multiSelectParams": "Text 5",
-                    "multiSelectItem": "token-22"
-                  }
-                },
-                "checkedState": "CHECKBOX_CHECKED_STATE_UNCHECKED"
-              }
             }
           }
         },
@@ -302,14 +252,10 @@
                 "thumbnail": {
                   "thumbnails": [
                     {
-                      "url": "https://example.invalid/image-4.jpg",
-                      "width": 120,
-                      "height": 120
+                      "url": "https://example.invalid/image-4.jpg"
                     }
                   ]
-                },
-                "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_UNSPECIFIED",
-                "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_ASPECT_FIT"
+                }
               }
             },
             "overlay": {
@@ -334,21 +280,11 @@
                     "pauseIcon": {
                       "iconType": "PAUSE"
                     },
-                    "iconColor": 4294967295,
-                    "backgroundColor": 0,
-                    "activeBackgroundColor": 0,
-                    "loadingIndicatorColor": 14745645,
                     "playingIcon": {
                       "iconType": "VOLUME_UP"
-                    },
-                    "iconLoadingColor": 0,
-                    "activeScaleFactor": 1,
-                    "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_SMALL",
-                    "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+                    }
                   }
-                },
-                "contentPosition": "MUSIC_ITEM_THUMBNAIL_OVERLAY_CONTENT_POSITION_CENTERED",
-                "displayStyle": "MUSIC_ITEM_THUMBNAIL_OVERLAY_DISPLAY_STYLE_PERSISTENT"
+                }
               }
             },
             "flexColumns": [
@@ -371,8 +307,7 @@
                         }
                       }
                     ]
-                  },
-                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                  }
                 }
               },
               {
@@ -393,8 +328,7 @@
                         }
                       }
                     ]
-                  },
-                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                  }
                 }
               },
               {
@@ -415,8 +349,7 @@
                         }
                       }
                     ]
-                  },
-                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_MEDIUM"
+                  }
                 }
               }
             ],
@@ -429,9 +362,7 @@
                         "text": "3:23"
                       }
                     ]
-                  },
-                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH",
-                  "size": "MUSIC_RESPONSIVE_LIST_ITEM_FIXED_COLUMN_SIZE_SMALL"
+                  }
                 }
               }
             ],
@@ -467,14 +398,7 @@
                       },
                       "toggledServiceEndpoint": {
                         "feedbackEndpoint": {
-                          "feedbackToken": "token-24",
-                          "actions": [
-                            {
-                              "hideEnclosingAction": {
-                                "hack": true
-                              }
-                            }
-                          ]
+                          "feedbackToken": "token-24"
                         }
                       },
                       "isToggled": true
@@ -522,27 +446,9 @@
                         "videoId": "mrmdKpk66Jb"
                       },
                       "likeStatus": "LIKE",
-                      "likesAllowed": true,
                       "serviceEndpoints": [
                         {
                           "likeEndpoint": {
-                            "status": "LIKE",
-                            "target": {
-                              "videoId": "mrmdKpk66Jb"
-                            },
-                            "actions": [
-                              {
-                                "musicLibraryStatusUpdateCommand": {
-                                  "libraryStatus": "MUSIC_LIBRARY_STATUS_IN_LIBRARY",
-                                  "addToLibraryFeedbackToken": "Text 26"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "likeEndpoint": {
-                            "status": "DISLIKE",
                             "target": {
                               "videoId": "mrmdKpk66Jb"
                             }
@@ -550,7 +456,13 @@
                         },
                         {
                           "likeEndpoint": {
-                            "status": "INDIFFERENT",
+                            "target": {
+                              "videoId": "mrmdKpk66Jb"
+                            }
+                          }
+                        },
+                        {
+                          "likeEndpoint": {
                             "target": {
                               "videoId": "mrmdKpk66Jb"
                             }
@@ -564,17 +476,6 @@
             },
             "playlistItemData": {
               "videoId": "mrmdKpk66Jb"
-            },
-            "multiSelectCheckbox": {
-              "checkboxRenderer": {
-                "onSelectionChangeCommand": {
-                  "updateMultiSelectStateCommand": {
-                    "multiSelectParams": "Text 5",
-                    "multiSelectItem": "token-27"
-                  }
-                },
-                "checkedState": "CHECKBOX_CHECKED_STATE_UNCHECKED"
-              }
             }
           }
         },
@@ -585,14 +486,10 @@
                 "thumbnail": {
                   "thumbnails": [
                     {
-                      "url": "https://example.invalid/image-5.jpg",
-                      "width": 120,
-                      "height": 120
+                      "url": "https://example.invalid/image-5.jpg"
                     }
                   ]
-                },
-                "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_UNSPECIFIED",
-                "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_ASPECT_FIT"
+                }
               }
             },
             "overlay": {
@@ -604,7 +501,6 @@
                         "videoId": "wty2xWnHD8B",
                         "playlistId": "syUu",
                         "index": 2,
-                        "playerParams": "Text 27",
                         "watchEndpointMusicSupportedConfigs": {
                           "watchEndpointMusicConfig": {
                             "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
@@ -618,21 +514,11 @@
                     "pauseIcon": {
                       "iconType": "PAUSE"
                     },
-                    "iconColor": 4294967295,
-                    "backgroundColor": 0,
-                    "activeBackgroundColor": 0,
-                    "loadingIndicatorColor": 14745645,
                     "playingIcon": {
                       "iconType": "VOLUME_UP"
-                    },
-                    "iconLoadingColor": 0,
-                    "activeScaleFactor": 1,
-                    "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_SMALL",
-                    "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+                    }
                   }
-                },
-                "contentPosition": "MUSIC_ITEM_THUMBNAIL_OVERLAY_CONTENT_POSITION_CENTERED",
-                "displayStyle": "MUSIC_ITEM_THUMBNAIL_OVERLAY_DISPLAY_STYLE_PERSISTENT"
+                }
               }
             },
             "flexColumns": [
@@ -655,8 +541,7 @@
                         }
                       }
                     ]
-                  },
-                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                  }
                 }
               },
               {
@@ -677,8 +562,7 @@
                         }
                       }
                     ]
-                  },
-                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                  }
                 }
               },
               {
@@ -699,8 +583,7 @@
                         }
                       }
                     ]
-                  },
-                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_MEDIUM"
+                  }
                 }
               }
             ],
@@ -713,9 +596,7 @@
                         "text": "5:50"
                       }
                     ]
-                  },
-                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH",
-                  "size": "MUSIC_RESPONSIVE_LIST_ITEM_FIXED_COLUMN_SIZE_SMALL"
+                  }
                 }
               }
             ],
@@ -751,14 +632,7 @@
                       },
                       "toggledServiceEndpoint": {
                         "feedbackEndpoint": {
-                          "feedbackToken": "token-29",
-                          "actions": [
-                            {
-                              "hideEnclosingAction": {
-                                "hack": true
-                              }
-                            }
-                          ]
+                          "feedbackToken": "token-29"
                         }
                       },
                       "isToggled": true
@@ -806,27 +680,9 @@
                         "videoId": "wty2xWnHD8B"
                       },
                       "likeStatus": "LIKE",
-                      "likesAllowed": true,
                       "serviceEndpoints": [
                         {
                           "likeEndpoint": {
-                            "status": "LIKE",
-                            "target": {
-                              "videoId": "wty2xWnHD8B"
-                            },
-                            "actions": [
-                              {
-                                "musicLibraryStatusUpdateCommand": {
-                                  "libraryStatus": "MUSIC_LIBRARY_STATUS_IN_LIBRARY",
-                                  "addToLibraryFeedbackToken": "Text 31"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "likeEndpoint": {
-                            "status": "DISLIKE",
                             "target": {
                               "videoId": "wty2xWnHD8B"
                             }
@@ -834,7 +690,13 @@
                         },
                         {
                           "likeEndpoint": {
-                            "status": "INDIFFERENT",
+                            "target": {
+                              "videoId": "wty2xWnHD8B"
+                            }
+                          }
+                        },
+                        {
+                          "likeEndpoint": {
                             "target": {
                               "videoId": "wty2xWnHD8B"
                             }
@@ -857,17 +719,6 @@
             ],
             "playlistItemData": {
               "videoId": "wty2xWnHD8B"
-            },
-            "multiSelectCheckbox": {
-              "checkboxRenderer": {
-                "onSelectionChangeCommand": {
-                  "updateMultiSelectStateCommand": {
-                    "multiSelectParams": "Text 5",
-                    "multiSelectItem": "token-32"
-                  }
-                },
-                "checkedState": "CHECKBOX_CHECKED_STATE_UNCHECKED"
-              }
             }
           }
         }
@@ -878,14 +729,7 @@
             "continuation": "token-33"
           }
         }
-      ],
-      "shelfDivider": {
-        "musicShelfDividerRenderer": {
-          "hidden": true
-        }
-      },
-      "autoReloadWhenEmpty": false,
-      "contentsMultiSelectable": true
+      ]
     }
   }
 }

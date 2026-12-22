@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Menu jest ukryte, użyj przycisku [Alt] aby je pokazać (lub [Escape], jeśli używasz menu w aplikacji)",
         "message": "Ukrywanie menu jest włączone",
         "title": "Ukrywanie Menu Włączone"
       },
@@ -66,16 +65,6 @@
         "detail": "Przepraszamy za niedogodność! Proszę wybierz co zrobić:",
         "message": "Aplikacja nie reaguje",
         "title": "Okno nie reaguje"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Wyłącz aktualizacje",
-          "download": "Pobierz",
-          "ok": "OK"
-        },
-        "detail": "Nowa wersja jest dostępna i możesz ją pobrać tutaj {{downloadLink}}",
-        "message": "Nowa wersja jest dostępna",
-        "title": "Aktualizacja jest dostępna"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Zawsze na wierzchu",
-          "auto-update": "Automatyczne aktualizacje",
           "hide-menu": {
             "dialog": {
               "message": "Menu będzie ukryte po następnym uruchomieniu, użyj przycisku [Alt] aby je pokazać (lub [`], jeśli używasz menu w aplikacji)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Wycisza reklamę i przyśpiesza do 16x",
-      "name": "Przyśpieszacz reklam"
-    },
     "album-actions": {
       "description": "Dodaje przyciski łapek w górę i dół do wszystkich piosenek podczas w albumach lub listach odtwarzania",
       "name": "Akcje albumu"
@@ -379,10 +363,6 @@
       "description": "Sprawia, że pasek nawigacji jest przezroczysty i rozmazany",
       "name": "Rozmycie paska nawigacji"
     },
-    "bypass-age-restrictions": {
-      "description": "Pomija weryfikację wieku",
-      "name": "Omiń ograniczenia wiekowe"
-    },
     "captions-selector": {
       "description": "Selektor napisów dla ścieżek audio {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Zegar"
-    },
-    "compact-sidebar": {
-      "description": "Zawsze ustawiaj pasek boczny w trybie kompaktowym",
-      "name": "Kompaktowy pasek boczny"
     },
     "crossfade": {
       "description": "Pozwól odtwarzaczowi płynnie przechodzić między utworami",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Konwertowanie: {{percent}}%",
           "converting": "Konwertowanie…",
           "done": "Gotowe: {{filePath}}",
           "download-info": "Pobieranie {{artist}} - {{title}} {{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Błąd pobierania \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Folder {{playlistFolder}} już istnieje",
           "getting-playlist-info": "Pobieram informacje o playliście…",
-          "loading": "Ładowanie…",
           "playlist-has-only-one-song": "Playlista zawiera tylko jeden element, zostanie pobrany bezpośrednio",
           "playlist-id-not-found": "Nie znaleziono ID playlisty",
           "playlist-is-empty": "Playlista jest pusta",
           "playlist-is-mix-or-private": "Podczas pobierania informacji o playliście wystąpił błąd: upewnij się, że nie jest to playlista prywatna ani playlista „Składanki dla Ciebie”.\n\n{{error}}",
-          "preparing-file": "Przygotowuję plik…",
           "saving": "Zapisuję…",
           "trying-to-get-playlist-id": "Próbuję uzyskać ID playlisty: {{playlistId}}",
           "video-id-not-found": "Nie znaleziono filmu",
@@ -570,9 +543,6 @@
         "skip-existing": "Pomiń istniejące pliki"
       },
       "name": "Pobieranie",
-      "renderer": {
-        "can-not-update-progress": "Nie można zaktualizować postępu"
-      },
       "templates": {
         "button": "Pobierz"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Słuchanie razem [Beta]",
       "toast": {
-        "add-song-failed": "Wystąpił błąd z dodaniem muzyki",
         "closed": "Host słuchania razem został zamknięty pomyślnie",
         "disconnected": "Pomyślnie rozłączono z hosta słuchania razem",
         "host-failed": "Wystąpił błąd z hostem słuchania razem",
@@ -655,7 +624,6 @@
         "join-failed": "Wystąpił błąd z dołączeniem do hosta",
         "joined": "Dołączono pomyślnie do hosta słuchania razem",
         "permission-changed": "Permisja hosta została zmieniona na \"{{permission}}\"",
-        "remove-song-failed": "Wystąpił błąd z usunięciem utworu",
         "user-connected": "Do hosta dołączył {{name}}",
         "user-disconnected": "{{name}} właśnie wyszedł z hosta"
       }
@@ -671,10 +639,6 @@
           "title": "Przejdź do następnej strony"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Usuń przyciski i linki logowania Google z interfejsu",
-      "name": "Usuń logowanie do Google"
     },
     "notifications": {
       "description": "Wyświetl powiadomienie, gdy rozpocznie się odtwarzanie utworu (interaktywne powiadomienia są dostępne w systemie Windows)",

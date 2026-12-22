@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Nakatago ang menu, gamitin ang 'Alt' para makita ito (o 'Escape' kung gagamitin ang In-App na Menu)",
         "message": "Ang Pagtatago ng Menu ay napagana na",
         "title": "Napagana ang Pagtatago ng Menu"
       },
@@ -66,16 +65,6 @@
         "detail": "Ikinalulungkot namin ang abala! piliin kung ano ang gagawin:",
         "message": "Ang Application ay Hindi Tumutugon",
         "title": "Di tumutugon ang Window"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Di-paganahin ang mga Update",
-          "download": "I-download",
-          "ok": "OK"
-        },
-        "detail": "Ang isang bagong bersyon ay available at maaaring i-download sa {{downloadLink}}",
-        "message": "Mayroong bagong version ay available",
-        "title": "Available ang Update"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Laging nasa ibabaw",
-          "auto-update": "Awto Update",
           "hide-menu": {
             "dialog": {
               "message": "Ang menu ay itatago sa susunod na pag-launch, gamitin ang [Alt] upang ipakita ito (o backtick [`] kung gumagamit ng in-app-menu)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Pag mag-play ng ad, I-mute ang audio at i-set ang bilis ng playback ng 16x",
-      "name": "Pagbilis ng Ad"
-    },
     "album-actions": {
       "description": "Idadagdag ang Undislike, Dislike, Like, at Unlike na button para ilapat ito sa lahat ng kanta sa isang playlist o album",
       "name": "Mga aksyon sa Album"
@@ -375,10 +359,6 @@
       "description": "Gawing transparent at malabo ang bar ng nabigasyon",
       "name": "Palabuin ang Bar ng Nabigasyon"
     },
-    "bypass-age-restrictions": {
-      "description": "I-bypass ang pag-verify ng edad ng Music Player",
-      "name": "I-bypass ang Restriksyon sa Edad"
-    },
     "captions-selector": {
       "description": "Tagapili ng caption para sa mga audio track ng {{applicationName}}",
       "menu": {
@@ -412,10 +392,6 @@
         }
       },
       "name": "Orasan"
-    },
-    "compact-sidebar": {
-      "description": "Laging i-set ang sidebar sa compact mode",
-      "name": "Pinaliit na Sidebar"
     },
     "crossfade": {
       "description": "I-crossfade kada kanta",
@@ -513,7 +489,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Pag-convert: {{percent}}%",
           "converting": "Kino-convert…",
           "done": "Natapos na: {{filePath}}",
           "download-info": "Dina-download ang {{artist}} - {{title}} [{{videoId}}",
@@ -524,12 +499,10 @@
           "error-while-downloading": "Error sa pag-download \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Ang folder na {{playlistFolder}} ay umiiral na",
           "getting-playlist-info": "Kinukuha ang impo ng playlist…",
-          "loading": "Naglo-load…",
           "playlist-has-only-one-song": "May isang aytem lang ang playlist, direktang dina-download na",
           "playlist-id-not-found": "Walang playlist ID na nahanap",
           "playlist-is-empty": "Walang laman ang playlist",
           "playlist-is-mix-or-private": "Error sa pagkuha ng impo ng playlist: tiyaking hindi ito pribado o \"Mixed para sa iyo\" na playlist\n\n{{error}}",
-          "preparing-file": "Inihahanda ang file…",
           "saving": "Sine-save…",
           "trying-to-get-playlist-id": "Sinusubukang makuha ang playlist ID: {{playlistId}}",
           "video-id-not-found": "Hindi nahanap ang video",
@@ -558,9 +531,6 @@
         "skip-existing": "Laktawan ang mga kasalukuyang file"
       },
       "name": "Taga-download",
-      "renderer": {
-        "can-not-update-progress": "Hindi ma-update ang progress"
-      },
       "templates": {
         "button": "I-download"
       }
@@ -634,7 +604,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Nabigong magdagdag ng kanta",
         "closed": "Nakasara ang Music Together",
         "disconnected": "Nakadiskonekta ang Music Together",
         "host-failed": "Nabigong mag-host ng Music Together",
@@ -643,7 +612,6 @@
         "join-failed": "Nabigong sumali sa Music Together",
         "joined": "Nakasali sa Music Together",
         "permission-changed": "Ang permiso ng Music Together ay nabago sa \"{{permission}}\"",
-        "remove-song-failed": "Nabigong natanggal ang kanta",
         "user-connected": "{{name}} ay sumali sa Music Together",
         "user-disconnected": "{{name}} ay umalis sa Music Together"
       }
@@ -659,10 +627,6 @@
           "title": "Pumunta sa susunod na page"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Tanggalin ang mga Google login na button at mga link mula sa interface",
-      "name": "Walang Google na Login"
     },
     "notifications": {
       "description": "Magpakita ng notification kapag nagsimulang tumugtog ang kanta (magagamit ang mga interactive na notification sa Windows)",

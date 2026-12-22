@@ -52,10 +52,6 @@ class YTPlayer extends MprisPlayer {
     return this.playbackStatus === MprisPlayer.PLAYBACK_STATUS_PAUSED;
   }
 
-  isStopped(): boolean {
-    return this.playbackStatus === MprisPlayer.PLAYBACK_STATUS_STOPPED;
-  }
-
   setPlaybackStatus(status: PlayBackStatus) {
     this.playbackStatus = status;
   }

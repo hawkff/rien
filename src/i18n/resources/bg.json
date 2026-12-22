@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Менюто е скрито. Използвайте \"Alt\", за да го покажете, или \"Escape\", ако използвате менюто в приложението",
         "message": "\"Скриване на менюто\" е активирано",
         "title": "\"Скриване на менюто\" активирано"
       },
@@ -66,16 +65,6 @@
         "detail": "Съжаляваме за неудобството! Моля, изберете какво да направите:",
         "message": "Приложението не реагира",
         "title": "Прозорецът не реагира"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Деактивиране на актуализациите",
-          "download": "Изтегляне",
-          "ok": "Добре"
-        },
-        "detail": "Налична е нова версия, която можете да изтеглите от {{downloadLink}}",
-        "message": "Налична е нова версия",
-        "title": "Налична е актуализация"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Винаги отгоре",
-          "auto-update": "Автоматично актуализиране",
           "hide-menu": {
             "dialog": {
               "message": "Менюто ще бъде скрито при следващото стартиране, използвайте [Alt], за да го покажете, или задния бутон [`], ако използвате менюто в приложението",
@@ -214,10 +202,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Ако се пусне реклама, заглушава аудиото и задава скорост на възпроизвеждане 16x",
-      "name": "Ускоряване на рекламите"
-    },
     "album-actions": {
       "description": "Добавя бутони „Не харесвам“, „Харесвам“, „Харесано“ и „Премахване на харесване“, за да приложите това към всички песни в плейлист или албум",
       "name": "Действия за албум"
@@ -361,10 +345,6 @@
       "description": "Прави навигационната лента прозрачна и размазана",
       "name": "Размазанa навигационна лента"
     },
-    "bypass-age-restrictions": {
-      "description": "Избягване на възрастова верификация на Music Player",
-      "name": "Избягване на възрастови ограничения"
-    },
     "captions-selector": {
       "description": "Избор на надписи за аудио тракове в {{applicationName}}",
       "menu": {
@@ -387,10 +367,6 @@
         "caption-disabled": "Надписите са деактивирани",
         "no-captions": "Няма налични надписи за тази песен"
       }
-    },
-    "compact-sidebar": {
-      "description": "Винаги настройвай страничната лента в компактен режим",
-      "name": "Компактна странична лента"
     },
     "crossfade": {
       "description": "Плавно преминаване през песните",
@@ -488,7 +464,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Конвертиране: {{percent}}%",
           "converting": "Превръщане…",
           "done": "Готово: {{filePath}}",
           "download-info": "Изтегляне на {{artist}} - {{title}} [{{videoId}}",
@@ -499,12 +474,10 @@
           "error-while-downloading": "Грешка при изтегляне на \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Папката {{playlistFolder}} вече съществува",
           "getting-playlist-info": "Получаване на информация за плейлист…",
-          "loading": "Зареждане…",
           "playlist-has-only-one-song": "Плейлистът съдържа само един елемент, изтегля се директно",
           "playlist-id-not-found": "Не е намерен ID на плейлист",
           "playlist-is-empty": "Плейлистът е празен",
           "playlist-is-mix-or-private": "Грешка при получаване на информация за плейлист: уверете се, че не е частен или \"Смесено за вас\" плейлист\n\n{{error}}",
-          "preparing-file": "Подготвяне на файла…",
           "saving": "Записване…",
           "trying-to-get-playlist-id": "Опитвам се да получа ID на плейлист: {{playlistId}}",
           "video-id-not-found": "Видео не е намерено",
@@ -534,9 +507,6 @@
         "skip-existing": "Пропусни съществуващите файлове"
       },
       "name": "Изтегляч",
-      "renderer": {
-        "can-not-update-progress": "Не може да се актуализира напредъкът"
-      },
       "templates": {
         "button": "Изтегляне"
       }
@@ -610,7 +580,6 @@
       },
       "name": "Music Together [Бета]",
       "toast": {
-        "add-song-failed": "Неуспешно добавяне на песен",
         "closed": "Music Together е затворена",
         "disconnected": "Music Together е прекъсната",
         "host-failed": "Неуспешно хостване на Music Together",
@@ -619,7 +588,6 @@
         "join-failed": "Неуспешно присъединяване към Music Together",
         "joined": "Присъединен към Music Together",
         "permission-changed": "Разрешението за Music Together е променено на \"{{permission}}\"",
-        "remove-song-failed": "Неуспешно премахване на песен",
         "user-connected": "{{name}} се присъедини към Music Together",
         "user-disconnected": "{{name}} напусна Music Together"
       }
@@ -635,10 +603,6 @@
           "title": "Следваща страница"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Премахни бутоните за вход с Google и връзките от интерфейса",
-      "name": "Няма вход с Google"
     },
     "notifications": {
       "description": "Показване на известие при стартиране на песен (интерактивни известия са налични за Windows)",

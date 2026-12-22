@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "ເມນູຖືກເຊື່ອງໄວ້, ໃຊ້ 'Alt' ເພື່ອສະແດງ (ຫຼື 'Escape' ຖ້າໃຊ້ In-App Menu)",
         "message": "ເປີດໃຊ້ງານການເຊື່ອງເມນູແລ້ວ",
         "title": "ເປີດໃຊ້ການເຊື່ອງເມນູແລ້ວ"
       },
@@ -66,16 +65,6 @@
         "detail": "ຂໍອະໄພໃນຄວາມບໍ່ສະດວກ! ກະລຸນາເລືອກສິ່ງທີ່ທ່ານຕ້ອງການເຮັດ:",
         "message": "ແອັບພລິເຄຊັນບໍ່ຕອບສະໜອງ",
         "title": "ໜ້າຕ່າງບໍ່ຕອບສະໜອງ"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "ປິດການອັບເດດ",
-          "download": "ດາວໂຫລດ",
-          "ok": "ຕົກລົງ"
-        },
-        "detail": "ມີເວີຊັນໃໝ່ໃຫ້ບໍລິການແລ້ວ ແລະ ສາມາດດາວໂຫລດໄດ້ທີ່ {{downloadLink}}",
-        "message": "ມີເວີຊັນໃໝ່ໃຫ້ບໍລິການແລ້ວ",
-        "title": "ມີການອັບເດດໃໝ່"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "ຢູ່ເທິງສຸດສະເໝີ",
-          "auto-update": "ອັບເດດອັດຕະໂນມັດ",
           "hide-menu": {
             "dialog": {
               "message": "ເມນູຈະຖືກເຊື່ອງໄວ້ໃນການເປີດໃຊ້ຄັ້ງຕໍ່ໄປ, ໃຊ້ [Alt] ເພື່ອສະແດງ (ຫຼື backtick [`] ຖ້າໃຊ້ in-app-menu)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "ຖ້າຫາກມີໂຄສະນາຫຼິ້ນ ມັນຈະປິດສຽງ ແລະ ຕັ້ງຄ່າຄວາມໄວໃນການຫຼິ້ນເປັນ 16 ເທົ່າ",
-      "name": "ເລັ່ງໂຄສະນາ"
-    },
     "album-actions": {
       "description": "ເພີ່ມປຸ່ມ ຍົກເລີກການບໍ່ຖືກໃຈ, ບໍ່ຖືກໃຈ, ຖືກໃຈ ແລະ ຍົກເລີກການຖືກໃຈ ເພື່ອໃຊ້ກັບທຸກເພງໃນເພລຍ໌ລິດສ໌ ຫຼື ອັລບັ້ມ",
       "name": "ການຈັດການອັລບັ້ມ"
@@ -379,10 +363,6 @@
       "description": "ເຮັດໃຫ້ແຖບນຳທາງໂປ່ງໃສ ແລະ ມົວ",
       "name": "ແຖບນຳທາງແບບມົວ"
     },
-    "bypass-age-restrictions": {
-      "description": "ຂ້າມການຢືນຢັນອາຍຸຂອງເຄື່ອງຫຼິ້ນເພງ",
-      "name": "ຂ້າມການຈຳກັດອາຍຸ"
-    },
     "captions-selector": {
       "description": "ຕົວເລືອກຄຳບັນຍາຍສຳລັບແທຣັກສຽງຂອງ {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "ໂມງ"
-    },
-    "compact-sidebar": {
-      "description": "ຕັ້ງແຖບຂ້າງໃຫ້ເປັນໂໝດກະທັດຮັດສະເໝີ",
-      "name": "ແຖບຂ້າງແບບກະທັດຮັດ"
     },
     "crossfade": {
       "description": "ຫຼິ້ນສຽງເຊື່ອມຕໍ່ລະຫວ່າງເພງ",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "ການແປງໄຟລ໌: {{percent}}%",
           "converting": "ກຳລັງແປງໄຟລ໌…",
           "done": "ສຳເລັດ: {{filePath}}",
           "download-info": "ກຳລັງດາວໂຫລດ {{artist}} - {{title}} [{{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "ເກີດຂໍ້ຜິດພາດໃນການດາວໂຫລດ \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "ໂຟນເດີ {{playlistFolder}} ມີຢູ່ແລ້ວ",
           "getting-playlist-info": "ກຳລັງດຶງຂໍ້ມູນເພລຍ໌ລິດສ໌…",
-          "loading": "ກຳລັງໂຫລດ…",
           "playlist-has-only-one-song": "ເພລຍ໌ລິດສ໌ມີພຽງລາຍການດຽວ, ກຳລັງດາວໂຫລດໂດຍກົງ",
           "playlist-id-not-found": "ບໍ່ພົບ ID ເພລຍ໌ລິດສ໌",
           "playlist-is-empty": "ເພລຍ໌ລິດສ໌ວ່າງເປົ່າ",
           "playlist-is-mix-or-private": "ເກີດຂໍ້ຜິດພາດໃນການດຶງຂໍ້ມູນເພລຍ໌ລິດສ໌: ກະລຸນາກວດສອບວ່າ ມັນບໍ່ແມ່ນເພລຍ໌ລິດສ໌ສ່ວນຕົວ ຫຼື \"Mixed for you\"\n\n{{error}}",
-          "preparing-file": "ກຳລັງກຽມໄຟລ໌…",
           "saving": "ກຳລັງບັນທຶກ…",
           "trying-to-get-playlist-id": "ກຳລັງພະຍາຍາມດຶງ ID ເພລຍ໌ລິດສ໌: {{playlistId}}",
           "video-id-not-found": "ບໍ່ພົບວິດີໂອ",
@@ -570,9 +543,6 @@
         "skip-existing": "ຂ້າມໄຟລ໌ທີ່ມີຢູ່ແລ້ວ"
       },
       "name": "ຕົວດາວໂຫລດ",
-      "renderer": {
-        "can-not-update-progress": "ບໍ່ສາມາດອັບເດດຄວາມຄືບໜ້າໄດ້"
-      },
       "templates": {
         "button": "ດາວໂຫລດ"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "ເພີ່ມເພງບໍ່ສຳເລັດ",
         "closed": "ປິດ Music Together ແລ້ວ",
         "disconnected": "ຕັດການເຊື່ອມຕໍ່ Music Together ແລ້ວ",
         "host-failed": "ບໍ່ສາມາດສ້າງຫ້ອງ Music Together ໄດ້",
@@ -655,7 +624,6 @@
         "join-failed": "ເຂົ້າຮ່ວມ Music Together ບໍ່ສຳເລັດ",
         "joined": "ເຂົ້າຮ່ວມ Music Together ແລ້ວ",
         "permission-changed": "ປ່ຽນສິດ Music Together ເປັນ \"{{permission}}\" ແລ້ວ",
-        "remove-song-failed": "ເອົາເພງອອກບໍ່ສຳເລັດ",
         "user-connected": "{{name}} ເຂົ້າຮ່ວມ Music Together ແລ້ວ",
         "user-disconnected": "{{name}} ອອກຈາກ Music Together ແລ້ວ"
       }
@@ -671,10 +639,6 @@
           "title": "ໄປໜ້າຕໍ່ໄປ"
         }
       }
-    },
-    "no-google-login": {
-      "description": "ເອົາປຸ່ມ ແລະ ລິ້ງການເຂົ້າສູ່ລະບົບ Google ອອກຈາກໜ້າຕ່າງແອັບ",
-      "name": "ບໍ່ມີການເຂົ້າສູ່ລະບົບ Google"
     },
     "notifications": {
       "description": "ສະແດງການແຈ້ງເຕືອນເມື່ອເພງເລີ່ມຫຼິ້ນ (ການແຈ້ງເຕືອນແບບໂຕ້ຕອບມີໃຫ້ໃຊ້ໃນ Windows)",

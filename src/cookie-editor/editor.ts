@@ -1,19 +1,9 @@
 // The cookie editor: a list of the cookies Rien holds for the music site and
 // Google, without their values, and a text box to sign in with pasted cookies,
 // with live checks of the paste and Vim keys if wanted
-import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
-import { Compartment } from '@codemirror/state';
-import {
-  drawSelection,
-  EditorView,
-  highlightActiveLine,
-  highlightActiveLineGutter,
-  keymap,
-  lineNumbers,
-} from '@codemirror/view';
-import { Vim, vim } from '@replit/codemirror-vim';
+import { EditorView } from '@codemirror/view';
 
-import { editorTheme, get, h, wording } from '../utils/editor-window';
+import { get, h, textEditor, wording } from '../utils/editor-window';
 import { checkPastedCookies } from '../utils/pasted-cookies';
 
 import type { ListedCookie } from '../providers/cookie-editor';
@@ -51,7 +41,6 @@ const intro = get('intro', HTMLParagraphElement);
 const showList = get('show-list', HTMLButtonElement);
 const showText = get('show-text', HTMLButtonElement);
 const vimSwitch = get('vim-switch', HTMLLabelElement);
-const vimBox = get('vim', HTMLInputElement);
 const vimLabel = get('vim-label', HTMLSpanElement);
 const list = get('list', HTMLDivElement);
 const rows = get('rows', HTMLTableSectionElement);
@@ -78,7 +67,6 @@ let view = localStorage.getItem('cookies-view') === 'text' ? 'text' : 'list';
 let note = '';
 let bad = false;
 let editor: EditorView;
-const vimMode = new Compartment();
 
 const tell = (message: string, isBad = false) => {
   note = message;
@@ -245,17 +233,6 @@ const setView = (next: string) => {
   (next === 'text' ? editor : showList).focus();
 };
 
-const setVim = (on: boolean) => {
-  vimBox.checked = on;
-  localStorage.setItem('cookies-vim', on ? 'on' : '');
-  editor.dispatch({
-    effects: vimMode.reconfigure(on ? vim({ status: true }) : []),
-  });
-  help.textContent = on
-    ? `${say('text-help')} ${say('vim-help')}`
-    : say('text-help');
-};
-
 const signIn = async () => {
   if (view !== 'text' || signInButton.disabled || document.body.inert) return;
   // Nothing changes while Rien signs in: the window closes after it
@@ -285,12 +262,6 @@ const copy = async (format: 'json' | 'header') => {
   }, failed);
 };
 
-// The editor is a dialog: signing in closes it, as with the button
-Vim.defineEx('write', 'w', () => signIn());
-Vim.defineEx('wq', 'wq', () => signIn());
-Vim.defineEx('xit', 'x', () => signIn());
-Vim.defineEx('quit', 'q', () => window.cookies.close());
-
 const start = (loaded: Awaited<ReturnType<Window['cookies']['load']>>) => {
   say = wording(loaded.text);
   cookies = loaded.cookies;
@@ -310,47 +281,27 @@ const start = (loaded: Awaited<ReturnType<Window['cookies']['load']>>) => {
   confirmNo.textContent = say('cancel');
   signInButton.textContent = say('sign-in');
 
-  editor = new EditorView({
-    parent: textBox,
+  editor = textEditor({
+    name: 'cookies',
+    say,
+    submit: () => signIn(),
+    close: () => window.cookies.close(),
+    changed: () => {
+      note = '';
+      bad = false;
+      render();
+    },
     extensions: [
-      vimMode.of([]),
-      // Ahead of the default keys, where Mod-Enter adds a line
-      keymap.of([
-        {
-          key: 'Mod-Enter',
-          run: () => {
-            signIn();
-            return true;
-          },
-        },
-      ]),
-      lineNumbers(),
-      highlightActiveLineGutter(),
-      highlightActiveLine(),
-      history(),
-      drawSelection(),
-      keymap.of([...defaultKeymap, ...historyKeymap]),
       EditorView.lineWrapping,
       EditorView.contentAttributes.of({
         'aria-label': say('text'),
         'spellcheck': 'false',
       }),
-      EditorView.updateListener.of((update) => {
-        if (!update.docChanged) return;
-        note = '';
-        bad = false;
-        render();
-      }),
-      editorTheme,
     ],
   });
 
   showList.addEventListener('click', () => setView('list'));
   showText.addEventListener('click', () => setView('text'));
-  vimBox.addEventListener('change', () => {
-    setVim(vimBox.checked);
-    editor.focus();
-  });
   copyJson.addEventListener('click', () => copy('json'));
   copyHeader.addEventListener('click', () => copy('header'));
   removeAll.addEventListener('click', async () => {
@@ -377,7 +328,6 @@ const start = (loaded: Awaited<ReturnType<Window['cookies']['load']>>) => {
     }
   });
 
-  setVim(localStorage.getItem('cookies-vim') === 'on');
   render();
   (view === 'text' ? editor : showList).focus();
 };

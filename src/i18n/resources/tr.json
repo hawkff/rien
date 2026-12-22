@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Menü gizli, göstermek için 'Alt' tuşunu kullanın (veya Uygulama İçi Menüyü kullanıyorsanız 'Escape' tuşunu kullanın)",
         "message": "Menüyü gizle etkinleştirildi",
         "title": "Menüyü gizle etkinleştirildi"
       },
@@ -66,16 +65,6 @@
         "detail": "Rahatsızlık için özür dileriz! Lütfen ne yapacağınızı seçin:",
         "message": "Uygulama yanıt vermiyor",
         "title": "Pencere yanıt vermiyor"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Güncellemeleri devre dışı bırak",
-          "download": "İndir",
-          "ok": "Tamam"
-        },
-        "detail": "Yeni bir sürüm mevcut. {{downloadLink}} adresi üzerinden indirebilirsin",
-        "message": "Yeni bir sürüm mevcut",
-        "title": "Güncelleme Mevcut"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Her zaman üstte",
-          "auto-update": "Otomatik Güncelleme",
           "hide-menu": {
             "dialog": {
               "message": "Menü bir sonraki açılışta gizlenecektir, göstermek için [Alt] tuşunu kullanın (veya uygulama-içi-menü kullanıyorsanız [`] tuşuna geri basın)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Bir reklam oynatılırsa sesi kapatır ve oynatma hızını 16x olarak ayarlar",
-      "name": "Reklam Hızlandırma"
-    },
     "album-actions": {
       "description": "Çalma listesindeki veya albümdeki tüm şarkılara Beğendim ve Beğenmedim düğmeleri ekler",
       "name": "Albüm Eylemleri"
@@ -379,10 +363,6 @@
       "description": "Gezinme çubuğunu şeffaf ve bulanık yapar",
       "name": "Navigasyon barını bulanıklaştır"
     },
-    "bypass-age-restrictions": {
-      "description": "Music Player yaş doğrulamasını atla",
-      "name": "Yaş doğrulamasını atla"
-    },
     "captions-selector": {
       "description": "{{applicationName}} için altyazı seçici",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Saat"
-    },
-    "compact-sidebar": {
-      "description": "Her zaman kompakt kenar çubugu",
-      "name": "Kompakt Kenar Çubuğu"
     },
     "crossfade": {
       "description": "Şarkılar arasında Çapraz Geçiş",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Dönüştürme : {{percent}}%",
           "converting": "Dönüştürülüyor…",
           "done": "Tamamlandı: {{filePath}}",
           "download-info": "{{artist}} - {{title}} [{{videoId}} indiriliyor",
@@ -535,12 +510,10 @@
           "error-while-downloading": "\"{{author}} - {{title}}\" indirilirken hata oluştu: {{error}}",
           "folder-already-exists": "{{playlistFolder}} klasörü zaten mevcut",
           "getting-playlist-info": "Oynatma listesi bilgisi alınıyor…",
-          "loading": "Yükleniyor…",
           "playlist-has-only-one-song": "Oynatma listesinde yalnızca bir şarkı var, doğrudan indiriliyor",
           "playlist-id-not-found": "Oynatma listesi ID'si bulunamadı",
           "playlist-is-empty": "Oynatma listesi boş",
           "playlist-is-mix-or-private": "Çalma listesi bilgisi alınırken hata oluştu: özel veya \"Size özel karışık\" bir çalma listesi olmadığından emin olun\n\n{{error}}",
-          "preparing-file": "Dosya Hazırlanıyor…",
           "saving": "Kaydediliyor…",
           "trying-to-get-playlist-id": "Çalma listesi ID'si alınmaya çalışılıyor: {{playlistId}}",
           "video-id-not-found": "Video bulunamadı",
@@ -570,9 +543,6 @@
         "skip-existing": "Mevcut dosyaları atla"
       },
       "name": "İndirici",
-      "renderer": {
-        "can-not-update-progress": "İlerleme güncellenemiyor"
-      },
       "templates": {
         "button": "İndir"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Birlikte Müzik [Beta]",
       "toast": {
-        "add-song-failed": "Şarkı eklenirken bir hata meydana geldi",
         "closed": "Birlikte Müzik kapatıldı",
         "disconnected": "Birlikte Müzik bağlantı kesildi",
         "host-failed": "Birlikte Müzik sunucusu kurulamadı",
@@ -655,7 +624,6 @@
         "join-failed": "Birlikte Müziğe katılırken bir hata meydana geldi",
         "joined": "Birlikte Müziğe Katıldı",
         "permission-changed": "Birlikte Müzik yetkisi \"{{permission}}\" olarak değiştirildi",
-        "remove-song-failed": "Şarkı kaldırılırken bir hata meydana geldi",
         "user-connected": "{{name}} Birlikte Müziğe Katıldı",
         "user-disconnected": "{{name}} Birlikte Müzik'ten ayrıldı"
       }
@@ -671,10 +639,6 @@
           "title": "Sonraki sayfaya geç"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Google giriş düğmelerini ve bağlantılarını arayüzden kaldır",
-      "name": "Google Girişini Kaldır"
     },
     "notifications": {
       "description": "Bir şarkı çalmaya başladığında bir bildirim görüntüler (etkileşimli bildirimler Windows'ta mevcuttur)",

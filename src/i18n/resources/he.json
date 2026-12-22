@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "התפריט מוחבא, השתמש \"Alt\" על להציג אותו (או \"Esacpe\" אם משתמשים בתפריט בתוך האפליקציה)",
         "message": "הסתרת התפריט מופעלת",
         "title": "הסתרת התפריט הופעלה"
       },
@@ -66,16 +65,6 @@
         "detail": "אנו מצטערים על אי הנוחות! נא לבחור מה לעשות:",
         "message": "היישום לא מגיב",
         "title": "החלון אינו מגיב"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "השבתת עדכונים",
-          "download": "הורדה",
-          "ok": "אישור"
-        },
-        "detail": "גרסה חדשה זמינה, ניתן להוריד אותה ב-{{downloadLink}}",
-        "message": "גרסה חדשה זמינה כעת",
-        "title": "קיים עדכון חדש"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "השאר מקדימה",
-          "auto-update": "עדכון אוטומטי",
           "hide-menu": {
             "dialog": {
               "message": "התפריט יוסתר בהפעלה הבאה, השתמש ב-[Alt] כדי להציג אותו (או סמן את [`] אם אתה משתמש בתפריט בתוך האפליקציה)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "במקרה של פרסומת, הסאונד מושתק ומהירות הוידאו מוכפלת ב-16",
-      "name": "הגבר מהירות פרסומת"
-    },
     "album-actions": {
       "description": "מוסיף לחצני ביטול אהבתי, דיסלייק, 'אהבתי' ו'לא אהבתי' כדי להחיל זאת על כל השירים ברשימת השמעה או אלבום",
       "name": "פעולות אלבום"
@@ -379,10 +363,6 @@
       "description": "הפוך את סרגל הניווט לשקוף ומטושטש",
       "name": "טשטש את סרגל הניווט"
     },
-    "bypass-age-restrictions": {
-      "description": "מעקף אימות הגיל של נגן המוזיקה",
-      "name": "עקוף את ההחמרות של הגיל"
-    },
     "captions-selector": {
       "description": "בורר כתוביות עבור רצועות אודיו של {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "שעון"
-    },
-    "compact-sidebar": {
-      "description": "הגדר תמיד את סרגל הצד למצב קומפקטי",
-      "name": "סרגל צד קומפקטי"
     },
     "crossfade": {
       "description": "עמעם בין השירים",
@@ -523,7 +499,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "המרה: {{percent}}%",
           "converting": "ממיר…",
           "done": "סיום: {{filePath}}",
           "download-info": "מוריד {{artist}} - {{title}} {{videoId}}",
@@ -534,12 +509,10 @@
           "error-while-downloading": "שגיאה בהורדת \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "התיקייה {{playlistFolder}} כבר קיימת",
           "getting-playlist-info": "מקבל מידע על רשימת ההשמעה…",
-          "loading": "בטְעִינָה…",
           "playlist-has-only-one-song": "לפלייליסט יש רק פריט אחד, מוריד אותו ישירות",
           "playlist-id-not-found": "לא נמצא מזהה פלייליסט",
           "playlist-is-empty": "הרשימת ההשמעה ריקה",
           "playlist-is-mix-or-private": "שגיאה בקבלת מידע על רשימת ההשמעה: וודא כי היא אינה פרטית או רשימת השמעה \"Mixed for you\"\n\n{{error}}",
-          "preparing-file": "מכין קובץ…",
           "saving": "שומר…",
           "trying-to-get-playlist-id": "מנסה להשיג מזהה פלייליסט: {{playlistId}}",
           "video-id-not-found": "הסרטון לא נמצא",
@@ -569,9 +542,6 @@
         "skip-existing": "דלג על קבצים קיימים"
       },
       "name": "מוריד",
-      "renderer": {
-        "can-not-update-progress": "לא ניתן לעדכן התקדמות"
-      },
       "templates": {
         "button": "הורד"
       }
@@ -643,7 +613,6 @@
       },
       "name": "Music Together [בטא]",
       "toast": {
-        "add-song-failed": "נכשל בהוספת השיר",
         "closed": "Music Together נסגר",
         "disconnected": "Music Together נותק",
         "host-failed": "נכשל באירוח Music Together",
@@ -652,7 +621,6 @@
         "join-failed": "נכשלה ההצטרפות לMusic Together",
         "joined": "הצטרפת לMusic Together",
         "permission-changed": "הרשאות לMusic Together השתנו ל-\"{{permission}}\"",
-        "remove-song-failed": "נכשל בהסרת השיר",
         "user-connected": "{{name}} הצטרף/ה ל-Music Together",
         "user-disconnected": "{{name}} עזב/ה את Music Together"
       }

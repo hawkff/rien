@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Menu đã ẩn, ấn phím 'Alt' để hiện menu (hoặc ấn phím 'Esc' nếu bạn đang bật In-app Menu)",
         "message": "Ẩn Menu đã được bật",
         "title": "Ẩn Menu đã được bật"
       },
@@ -66,16 +65,6 @@
         "detail": "Chúng tôi xin lỗi về sự bất tiện này! hãy chọn việc cần làm:",
         "message": "Ứng dụng không phản hồi",
         "title": "Cửa sổ không phản hồi"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Tắt cập nhật",
-          "download": "Tải xuống",
-          "ok": "Đồng ý"
-        },
-        "detail": "Đã có phiên bản mới hơn, bạn có thể tải xuống tại {{downloadLink}}",
-        "message": "Đã có một phiên bản mới",
-        "title": "Cập nhật có sẵn"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Luôn ở trên cùng",
-          "auto-update": "Tự động cập nhật",
           "hide-menu": {
             "dialog": {
               "message": "Menu sẽ bị ẩn trong lần khởi chạy tiếp theo, dùng phím [Alt] để hiện nó (hoặc phím [`] nếu sử dụng in-app-menu)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Nếu một quảng cáo được phát thì sẽ bị tắt tiếng và tăng tốc độ phát lên 16x",
-      "name": "Tăng tốc quảng cáo"
-    },
     "album-actions": {
       "description": "Thêm nút Hủy không thích, Không thích, Thích và Hủy thích để áp dụng cho tất cả bài hát trong danh sách phát hoặc album",
       "name": "Tác vụ với album"
@@ -379,10 +363,6 @@
       "description": "Làm thanh điều hướng mờ và trong suốt",
       "name": "Làm mờ thanh điều hướng"
     },
-    "bypass-age-restrictions": {
-      "description": "Bỏ qua xác minh độ tuổi của Music Player",
-      "name": "Bỏ qua hạn chế độ tuổi"
-    },
     "captions-selector": {
       "description": "Bộ lựa chọn phụ đề cho các bài hát trên {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Đồng hồ"
-    },
-    "compact-sidebar": {
-      "description": "Luôn đặt thanh bên ở chế độ thu gọn",
-      "name": "Thanh bên thu gọn"
     },
     "crossfade": {
       "description": "Chuyển tiếp giữa các bài hát",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Chuyển đổi: {{percent}}%",
           "converting": "Đang chuyển đổi…",
           "done": "Đã xong: {{filePath}}",
           "download-info": "Đang tải {{artist}} - {{title}} [{{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Lỗi tải xuống \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Thư mục {{playlistFolder}} đã tồn tại",
           "getting-playlist-info": "Đang lấy thông tin danh sách phát…",
-          "loading": "Đang tải…",
           "playlist-has-only-one-song": "Danh sách phát chỉ có một mục, tải trực tiếp",
           "playlist-id-not-found": "Không tìm thấy ID danh sách phát",
           "playlist-is-empty": "Danh sách phát trống",
           "playlist-is-mix-or-private": "Lỗi lấy thông tin danh sách phát: hãy đảm bảo danh sách phát không ở chế độ riêng tư hoặc danh sách phát \"Dành cho bạn\"\n\n{{error}}",
-          "preparing-file": "Đang chuẩn bị tệp…",
           "saving": "Đang lưu…",
           "trying-to-get-playlist-id": "Đang lấy ID danh sách phát: {{playlistId}}",
           "video-id-not-found": "Không tìm thấy video",
@@ -570,9 +543,6 @@
         "skip-existing": "Bỏ qua các tập tin đã có"
       },
       "name": "Trình tải xuống",
-      "renderer": {
-        "can-not-update-progress": "Không thể cập nhật tiến độ"
-      },
       "templates": {
         "button": "Tải xuống"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Music Together [Thử nghiệm]",
       "toast": {
-        "add-song-failed": "Thêm bài hát thất bại",
         "closed": "Đã đóng Music Together",
         "disconnected": "Đã ngắt kết nối Music Together",
         "host-failed": "Không thể tổ chức Music Together",
@@ -655,7 +624,6 @@
         "join-failed": "Không thể tham gia Music Together",
         "joined": "Đã tham gia Music Together",
         "permission-changed": "Quyền của Music Together đã thay đổi thành \"{{permission}}\"",
-        "remove-song-failed": "Không thể xoá bài hát",
         "user-connected": "{{name}} đã tham gia Music Together",
         "user-disconnected": "{{name}} đã rời khỏi Music Together"
       }
@@ -671,10 +639,6 @@
           "title": "Đi đến trang tiếp theo"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Xóa các nút và liên kết đăng nhập Google khỏi giao diện",
-      "name": "Không đăng nhập Google"
     },
     "notifications": {
       "description": "Hiển thị thông báo khi bài hát bắt đầu phát (thông báo tương tác có sẵn trên Windows)",

@@ -9,7 +9,7 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-lindera = { version = "6.2.0", features = ["embed-ipadic"] }
+lindera = { version = "7.4.2", features = ["embed-ipadic"] }
 mp3lame-encoder = { version = "0.3.0", features = ["std"] }
 mp4ameta = "0.13.0"
 napi = { version = "3.18.0", default-features = false, features = ["napi4"] }

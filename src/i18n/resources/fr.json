@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Le menu est masqué, utilisez 'Alt' pour l'afficher (ou 'Échap' si vous utilisez le menu de l'application)",
         "message": "Le masquage du menu est activé",
         "title": "Masquer le menu activé"
       },
@@ -66,16 +65,6 @@
         "detail": "Nous sommes désolés du dérangement ! veuillez choisir quoi faire :",
         "message": "L'application ne répond pas",
         "title": "La fenêtre ne répond pas"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Désactiver les mises à jour",
-          "download": "Télécharger",
-          "ok": "Ok"
-        },
-        "detail": "Une nouvelle version est disponible et peut-être télécharger sur {{downloadLink}}",
-        "message": "Une nouvelle version est disponible",
-        "title": "Mise à jour disponible"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Toujours au dessus",
-          "auto-update": "Mise à jour automatique",
           "hide-menu": {
             "dialog": {
               "message": "Le menu sera masqué au prochain lancement, utilisez [Alt] pour l'afficher (ou backtick [`] si vous utilisez le menu intégré à l'application)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Si une publicité apparaît, le son est coupé et la vitesse de lecture est réglée sur 16x",
-      "name": "Accélérer les publicités"
-    },
     "album-actions": {
       "description": "Ajoute les boutons Dislike, Undislike, Like, et Unlike à appliquer sur toutes les chansons dans un playlist ou un album.",
       "name": "Actions d'Album"
@@ -379,10 +363,6 @@
       "description": "Rend la barre de navigation transparente et floue",
       "name": "Barre de navigation floue"
     },
-    "bypass-age-restrictions": {
-      "description": "Contourner la vérification de l'âge de Music Player",
-      "name": "Contourner les restrictions d’âge"
-    },
     "captions-selector": {
       "description": "Sélecteur de sous-titres pour les pistes audio {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Horloge"
-    },
-    "compact-sidebar": {
-      "description": "Toujours définir la barre latérale en mode compact",
-      "name": "Barre latérale compacte"
     },
     "crossfade": {
       "description": "Fondu enchaîné entre les chansons",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Conversion : {{percent}}%",
           "converting": "Conversion…",
           "done": "Terminé : {{filePath}}",
           "download-info": "Téléchargement {{artist}} - {{title}} [{{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Erreur lors du téléchargement de \"{{author}} - {{title}}\" : {{error}}",
           "folder-already-exists": "Le dossier {{playlistFolder}} existe déjà",
           "getting-playlist-info": "Obtention des données de la playlist…",
-          "loading": "Chargement…",
           "playlist-has-only-one-song": "La playlist ne contient qu'un seul élément, téléchargement du morceau seul",
           "playlist-id-not-found": "Aucun ID de playlist trouvé",
           "playlist-is-empty": "La playlist est vide",
           "playlist-is-mix-or-private": "Erreur lors de l'obtention des informations sur la playlist : assurez-vous qu'il ne s'agit pas d'une playlist privée ou \"Mixée pour vous\"\n\n{{error}}",
-          "preparing-file": "Préparation des fichier…",
           "saving": "Sauvegarde…",
           "trying-to-get-playlist-id": "Obtention de l'ID de la playlist : {{playlistId}}",
           "video-id-not-found": "Vidéo introuvable",
@@ -570,9 +543,6 @@
         "skip-existing": "Passer les fichiers existants"
       },
       "name": "Téléchargeur",
-      "renderer": {
-        "can-not-update-progress": "Impossible de mettre à jour la progression"
-      },
       "templates": {
         "button": "Télécharger"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Music Together [BETA]",
       "toast": {
-        "add-song-failed": "Echec d'ajout de musique",
         "closed": "Music Together fermé",
         "disconnected": "Music Together déconnecté",
         "host-failed": "Echec de l'hébergement du Music Together",
@@ -655,7 +624,6 @@
         "join-failed": "Echec en rejoignant le Music Together",
         "joined": "Music Together rejoint",
         "permission-changed": "Permission du Music Together changé à \"{{permission}}\"",
-        "remove-song-failed": "Echec du retrait de la piste",
         "user-connected": "{{name}} à rejoint le Music Together",
         "user-disconnected": "{{name}} à quitté le Music Together"
       }
@@ -671,10 +639,6 @@
           "title": "Aller à la page suivante"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Supprimer les boutons et liens de connexion Google de l'interface",
-      "name": "Pas de connexion Google"
     },
     "notifications": {
       "description": "Afficher une notification quand une chanson commence à jouer (les notifications interactives sont disponibles sur Windows)",

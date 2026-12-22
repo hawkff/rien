@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Izbornik je sakriven, pritisnite 'Alt' da bi se prikazao (ili 'Escape' ako koristite unutar aplikacijski izbornik)",
         "message": "Sakrij Izbornik je uključen",
         "title": "Sakrij Izbornik Ukljućen"
       },
@@ -66,16 +65,6 @@
         "detail": "Ispričavamo se zbog neugodnosti! izaberite sljedeću radnju:",
         "message": "Aplikacija je Neresponzivna",
         "title": "Prozor je Neresponzivan"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Isključi Ažuriranja",
-          "download": "Preuzmi",
-          "ok": "OK"
-        },
-        "detail": "Nova verzija je dostupna i može se preuzeti preko {{downloadLink}}",
-        "message": "Nova verzija je dostupna",
-        "title": "Dostupno Ažuriranje"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Uvijek na vrhu",
-          "auto-update": "Automatsko Ažuriranje",
           "hide-menu": {
             "dialog": {
               "message": "Izbornik će se sakriti pri sljedećem pokretanju, stisnite [Alt] da se prikaže (ili backtick [`] ako koristite meni unutar aplikacije)",
@@ -214,10 +202,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Ako se pokrene oglas, zvuk se isključi i brzina reprodukcije se postavi na 16x",
-      "name": "Ubrzanje Oglasa"
-    },
     "album-actions": {
       "description": "Dodaje tipke za 'Ne sviđa mi se', 'Sviđa mi se' i 'Dislike'/'Like' za primjenu na sve pjesme u playlisti ili albumu",
       "name": "Radnje Albuma"
@@ -378,10 +362,6 @@
       "description": "Čini navigacijsku traku prozirnom i zamagljenom",
       "name": "Zamagli Navigacijsku Traku"
     },
-    "bypass-age-restrictions": {
-      "description": "Zaobiđi Music Player provjeru dobi",
-      "name": "Zaobiđi dobna ograničenja"
-    },
     "captions-selector": {
       "description": "Izbornik titlova za audiozapise od {{applicationName}}a",
       "menu": {
@@ -404,10 +384,6 @@
         "caption-disabled": "Titlovi su isključeni",
         "no-captions": "Za ovu pjesmu nisu dostupni titlovi"
       }
-    },
-    "compact-sidebar": {
-      "description": "Uvijek postavi bočnu traku na kompaktni način rada",
-      "name": "Kompaktna bočna traka"
     },
     "crossfade": {
       "description": "Pretapanje (cross-fade) između pjesama",
@@ -505,7 +481,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Konverzija: {{percent}}%",
           "converting": "Konvertiranje…",
           "done": "Gotov: {{filePath}}",
           "download-info": "Preuzimanje {{artist}} - {{title}} [{{videoId}}",
@@ -516,12 +491,10 @@
           "error-while-downloading": "Pogreška pri preuzimanju \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Mapa {{playlistFolder}} već postoji",
           "getting-playlist-info": "Dobavljaju se informacije o playlisti…",
-          "loading": "Učitavanje…",
           "playlist-has-only-one-song": "Playlista ima samo jednu stavku, preuzeti će se direktno",
           "playlist-id-not-found": "Nije pronađen ID playliste",
           "playlist-is-empty": "Playlista je prazna",
           "playlist-is-mix-or-private": "Pogreška pri dobavljanju informacija o playlisti: provjerite da nije privatna ili \"Za vas\" playlista\n\n{{error}}",
-          "preparing-file": "Priprema se datoteka…",
           "saving": "Spremanje…",
           "trying-to-get-playlist-id": "Pokušavam dobaviti playlist ID: {{playlistId}}",
           "video-id-not-found": "Videozapis nije pronađen",
@@ -551,9 +524,6 @@
         "skip-existing": "Preskoči datoteke koje već postoje"
       },
       "name": "Preuzimatelj",
-      "renderer": {
-        "can-not-update-progress": "Nemoguće ažuriranje napredka"
-      },
       "templates": {
         "button": "Preuzmi"
       }
@@ -627,7 +597,6 @@
       },
       "name": "Glazba Zajedno [Beta]",
       "toast": {
-        "add-song-failed": "Neuspješno dodavanje pjesme",
         "closed": "Glazba Zajedno je zatvorena",
         "disconnected": "Glazba Zajedno je odspojena",
         "host-failed": "Neuspješno hostanje Glazbe Zajedno",
@@ -636,7 +605,6 @@
         "join-failed": "Neuspješno pridruživanje Glazbi Zajedno",
         "joined": "Pridružen Glazbi Zajedno",
         "permission-changed": "Dozvola Glazbe Zajedno promijenjena na '{{permission}}'",
-        "remove-song-failed": "Neuspješno uklanjanje pjesme",
         "user-connected": "{{name}} se pridružio Glazbi Zajedno",
         "user-disconnected": "{{name}} je napustio Glazbu Zajedno"
       }
@@ -652,10 +620,6 @@
           "title": "Idi na sljedeću stranicu"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Ukloni Google prijavne gumbe i linkove iz sučelja",
-      "name": "Nema Google Prijave"
     },
     "notifications": {
       "description": "Prikažite obavijest kada pjesma počne svirati (interaktivne obavijesti dostupne su na Windowsu)",

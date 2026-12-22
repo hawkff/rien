@@ -6,8 +6,7 @@
           "tabRenderer": {
             "endpoint": {
               "browseEndpoint": {
-                "browseId": "UCxgN32UVVztKAQd2HkXzBtw",
-                "params": "EghmZWF0dXJlZA%3D%3D"
+                "browseId": "UCxgN32UVVztKAQd2HkXzBtw"
               }
             },
             "title": "Music",
@@ -24,7 +23,6 @@
                             "navigationEndpoint": {
                               "browseEndpoint": {
                                 "browseId": "VLOLAK5uy_k7mmOSpP63ccIRmgod4PkMPARvWuYw6dA",
-                                "params": "ggMCCAI%3D",
                                 "browseEndpointContextSupportedConfigs": {
                                   "browseEndpointContextMusicConfig": {
                                     "pageType": "MUSIC_PAGE_TYPE_PLAYLIST"
@@ -43,9 +41,7 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://yt3.googleusercontent.com/lkNJVMp3siDfSw_zVYj3tE6fQS7G6Gj2gzoxrIwS7K4TwqmL_uSBb9-PKACNLIP_7XLQib4tC5XwWbpD=w544-",
-                                      "width": 120,
-                                      "height": 120
+                                      "url": "https://yt3.googleusercontent.com/lkNJVMp3siDfSw_zVYj3tE6fQS7G6Gj2gzoxrIwS7K4TwqmL_uSBb9-PKACNLIP_7XLQib4tC5XwWbpD=w544-"
                                     }
                                   ]
                                 }
@@ -160,9 +156,7 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://yt3.googleusercontent.com/3lb7-tL4PY-j3wyHSpQlZuqDir6qBJ6mUhWtJUt7cnaxUWY2gyJ2RIVodgNex6kTivozvqj2V3vPszE52Q=w54",
-                                      "width": 120,
-                                      "height": 120
+                                      "url": "https://yt3.googleusercontent.com/3lb7-tL4PY-j3wyHSpQlZuqDir6qBJ6mUhWtJUt7cnaxUWY2gyJ2RIVodgNex6kTivozvqj2V3vPszE52Q=w54"
                                     }
                                   ]
                                 }
@@ -277,9 +271,7 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://yt3.googleusercontent.com/dNfpEZtqYYsrHaHpSE9ik5vGgUSVLKE5DycRz8VMLdIQV_GYz7GpGUkMnU9I0926zLRQEAIUwdsjYCuG=w544-",
-                                      "width": 120,
-                                      "height": 120
+                                      "url": "https://yt3.googleusercontent.com/dNfpEZtqYYsrHaHpSE9ik5vGgUSVLKE5DycRz8VMLdIQV_GYz7GpGUkMnU9I0926zLRQEAIUwdsjYCuG=w544-"
                                     }
                                   ]
                                 }
@@ -398,7 +390,6 @@
                       "bottomEndpoint": {
                         "browseEndpoint": {
                           "browseId": "VLOLAK5uy_k7mmOSpP63ccIRmgod4PkMPARvWuYw6dA",
-                          "params": "ggMCCAI%3D",
                           "browseEndpointContextSupportedConfigs": {
                             "browseEndpointContextMusicConfig": {
                               "pageType": "MUSIC_PAGE_TYPE_PLAYLIST"
@@ -419,7 +410,6 @@
                                 "navigationEndpoint": {
                                   "browseEndpoint": {
                                     "browseId": "MPADUCxgN32UVVztKAQd2HkXzBtw",
-                                    "params": "ggMIegYIARoCAQI%3D",
                                     "browseEndpointContextSupportedConfigs": {
                                       "browseEndpointContextMusicConfig": {
                                         "pageType": "MUSIC_PAGE_TYPE_ARTIST_DISCOGRAPHY"
@@ -430,7 +420,6 @@
                               }
                             ]
                           },
-                          "headerStyle": "MUSIC_CAROUSEL_SHELF_BASIC_HEADER_STYLE_DISPLAY_TWO",
                           "moreContentButton": {
                             "buttonRenderer": {
                               "text": {
@@ -443,7 +432,6 @@
                               "navigationEndpoint": {
                                 "browseEndpoint": {
                                   "browseId": "MPADUCxgN32UVVztKAQd2HkXzBtw",
-                                  "params": "ggMIegYIARoCAQI%3D",
                                   "browseEndpointContextSupportedConfigs": {
                                     "browseEndpointContextMusicConfig": {
                                       "pageType": "MUSIC_PAGE_TYPE_ARTIST_DISCOGRAPHY"
@@ -463,9 +451,7 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://yt3.googleusercontent.com/R-yqivSHsR8ZWpKMy2vplo6LEK-c0XVA7SzRRHR0eUYa-Gazo1VnbVnmN1ifymUOuCmW5yxjFlNv-rBv=w544-",
-                                      "width": 544,
-                                      "height": 544
+                                      "url": "https://yt3.googleusercontent.com/R-yqivSHsR8ZWpKMy2vplo6LEK-c0XVA7SzRRHR0eUYa-Gazo1VnbVnmN1ifymUOuCmW5yxjFlNv-rBv=w544-"
                                     }
                                   ]
                                 }
@@ -478,7 +464,6 @@
                                   "navigationEndpoint": {
                                     "browseEndpoint": {
                                       "browseId": "MPREb_d1UkStdzUrN",
-                                      "params": "ggMrGilPTEFLNXV5X21pQ1VIQUhVUHFjMjFkYy1WczdLVHhiYnFxekZDbDY4Yw%3D%3D",
                                       "browseEndpointContextSupportedConfigs": {
                                         "browseEndpointContextMusicConfig": {
                                           "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -499,7 +484,6 @@
                             "navigationEndpoint": {
                               "browseEndpoint": {
                                 "browseId": "MPREb_d1UkStdzUrN",
-                                "params": "ggMrGilPTEFLNXV5X21pQ1VIQUhVUHFjMjFkYy1WczdLVHhiYnFxekZDbDY4Yw%3D%3D",
                                 "browseEndpointContextSupportedConfigs": {
                                   "browseEndpointContextMusicConfig": {
                                     "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -538,9 +522,7 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://yt3.googleusercontent.com/8PJbgG3hc_JmhrerKW-Lb-SVkJnONeLZvSLJPqEccJwyKsvuC62SHttZPeeW3GYWhwhtvKXHXgXhqlU=w544-h",
-                                      "width": 544,
-                                      "height": 544
+                                      "url": "https://yt3.googleusercontent.com/8PJbgG3hc_JmhrerKW-Lb-SVkJnONeLZvSLJPqEccJwyKsvuC62SHttZPeeW3GYWhwhtvKXHXgXhqlU=w544-h"
                                     }
                                   ]
                                 }
@@ -553,7 +535,6 @@
                                   "navigationEndpoint": {
                                     "browseEndpoint": {
                                       "browseId": "MPREb_50qLVGW1eWv",
-                                      "params": "ggMrGilPTEFLNXV5X2xLWHFYSFpuMl9ZWFFyZXpnVkFzbTJvbkw0M2NiczFOaw%3D%3D",
                                       "browseEndpointContextSupportedConfigs": {
                                         "browseEndpointContextMusicConfig": {
                                           "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -574,7 +555,6 @@
                             "navigationEndpoint": {
                               "browseEndpoint": {
                                 "browseId": "MPREb_50qLVGW1eWv",
-                                "params": "ggMrGilPTEFLNXV5X2xLWHFYSFpuMl9ZWFFyZXpnVkFzbTJvbkw0M2NiczFOaw%3D%3D",
                                 "browseEndpointContextSupportedConfigs": {
                                   "browseEndpointContextMusicConfig": {
                                     "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -613,9 +593,7 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://yt3.googleusercontent.com/-wVY7GTwE7oWNOTs4bTyb_TvgeXLpBcGxA5R7357XZNJhGqwy-PSGIPf6LPFqGi9p-TV3v3WZMqHosBDYA=w54",
-                                      "width": 544,
-                                      "height": 544
+                                      "url": "https://yt3.googleusercontent.com/-wVY7GTwE7oWNOTs4bTyb_TvgeXLpBcGxA5R7357XZNJhGqwy-PSGIPf6LPFqGi9p-TV3v3WZMqHosBDYA=w54"
                                     }
                                   ]
                                 }
@@ -628,7 +606,6 @@
                                   "navigationEndpoint": {
                                     "browseEndpoint": {
                                       "browseId": "MPREb_l98qHFaY2Yp",
-                                      "params": "ggMrGilPTEFLNXV5X2tfSXl0SmpORnQxbkpyWlZQOWRCS2tpWk04Q0xYRkJiQQ%3D%3D",
                                       "browseEndpointContextSupportedConfigs": {
                                         "browseEndpointContextMusicConfig": {
                                           "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -649,7 +626,6 @@
                             "navigationEndpoint": {
                               "browseEndpoint": {
                                 "browseId": "MPREb_l98qHFaY2Yp",
-                                "params": "ggMrGilPTEFLNXV5X2tfSXl0SmpORnQxbkpyWlZQOWRCS2tpWk04Q0xYRkJiQQ%3D%3D",
                                 "browseEndpointContextSupportedConfigs": {
                                   "browseEndpointContextMusicConfig": {
                                     "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -695,7 +671,6 @@
                                 "navigationEndpoint": {
                                   "browseEndpoint": {
                                     "browseId": "MPADUCxgN32UVVztKAQd2HkXzBtw",
-                                    "params": "ggMIegYIAhoCAQI%3D",
                                     "browseEndpointContextSupportedConfigs": {
                                       "browseEndpointContextMusicConfig": {
                                         "pageType": "MUSIC_PAGE_TYPE_ARTIST_DISCOGRAPHY"
@@ -706,7 +681,6 @@
                               }
                             ]
                           },
-                          "headerStyle": "MUSIC_CAROUSEL_SHELF_BASIC_HEADER_STYLE_DISPLAY_TWO",
                           "moreContentButton": {
                             "buttonRenderer": {
                               "text": {
@@ -719,7 +693,6 @@
                               "navigationEndpoint": {
                                 "browseEndpoint": {
                                   "browseId": "MPADUCxgN32UVVztKAQd2HkXzBtw",
-                                  "params": "ggMIegYIAhoCAQI%3D",
                                   "browseEndpointContextSupportedConfigs": {
                                     "browseEndpointContextMusicConfig": {
                                       "pageType": "MUSIC_PAGE_TYPE_ARTIST_DISCOGRAPHY"
@@ -739,9 +712,7 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://yt3.googleusercontent.com/V8Fpkc3z6jEzxuHL8ztX0zH4obJ_PyVeFs2NzdIWt7kuUFysKWwL91BEHZjV0mWGiqLLzauGEa7cSAli=w544-",
-                                      "width": 544,
-                                      "height": 544
+                                      "url": "https://yt3.googleusercontent.com/V8Fpkc3z6jEzxuHL8ztX0zH4obJ_PyVeFs2NzdIWt7kuUFysKWwL91BEHZjV0mWGiqLLzauGEa7cSAli=w544-"
                                     }
                                   ]
                                 }
@@ -754,7 +725,6 @@
                                   "navigationEndpoint": {
                                     "browseEndpoint": {
                                       "browseId": "MPREb_zmB7yUOvXlD",
-                                      "params": "ggMrGilPTEFLNXV5X21YUGhRaEU3VW5zNjJnMlBKc0t0TFV6LS1UZkRFYkVPYw%3D%3D",
                                       "browseEndpointContextSupportedConfigs": {
                                         "browseEndpointContextMusicConfig": {
                                           "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -781,7 +751,6 @@
                             "navigationEndpoint": {
                               "browseEndpoint": {
                                 "browseId": "MPREb_zmB7yUOvXlD",
-                                "params": "ggMrGilPTEFLNXV5X21YUGhRaEU3VW5zNjJnMlBKc0t0TFV6LS1UZkRFYkVPYw%3D%3D",
                                 "browseEndpointContextSupportedConfigs": {
                                   "browseEndpointContextMusicConfig": {
                                     "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -811,9 +780,7 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://yt3.googleusercontent.com/h7eIvtFvMn1aHPFSToWNhJX5zE8dDfliaNk_zwvn2c45gwIHUnxmIa_nwhlWk_ofdOdzKOIf1IF_o6Vp=w544-",
-                                      "width": 544,
-                                      "height": 544
+                                      "url": "https://yt3.googleusercontent.com/h7eIvtFvMn1aHPFSToWNhJX5zE8dDfliaNk_zwvn2c45gwIHUnxmIa_nwhlWk_ofdOdzKOIf1IF_o6Vp=w544-"
                                     }
                                   ]
                                 }
@@ -826,7 +793,6 @@
                                   "navigationEndpoint": {
                                     "browseEndpoint": {
                                       "browseId": "MPREb_0Ze1jNlXY8N",
-                                      "params": "ggMrGilPTEFLNXV5X2swMGVJaV9mcW1Kb3FDU1poWGh6emozU1czRGdXUUpzRQ%3D%3D",
                                       "browseEndpointContextSupportedConfigs": {
                                         "browseEndpointContextMusicConfig": {
                                           "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -853,7 +819,6 @@
                             "navigationEndpoint": {
                               "browseEndpoint": {
                                 "browseId": "MPREb_0Ze1jNlXY8N",
-                                "params": "ggMrGilPTEFLNXV5X2swMGVJaV9mcW1Kb3FDU1poWGh6emozU1czRGdXUUpzRQ%3D%3D",
                                 "browseEndpointContextSupportedConfigs": {
                                   "browseEndpointContextMusicConfig": {
                                     "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -883,9 +848,7 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://yt3.googleusercontent.com/TFkAiGv7FXKu0YoZRyL3nSURDQ5dzCpnKT0KSLZYoIHAvQOy8PVD9YkgDZbwjWgPrS-rKePEZc6q9qo=w544-h",
-                                      "width": 544,
-                                      "height": 544
+                                      "url": "https://yt3.googleusercontent.com/TFkAiGv7FXKu0YoZRyL3nSURDQ5dzCpnKT0KSLZYoIHAvQOy8PVD9YkgDZbwjWgPrS-rKePEZc6q9qo=w544-h"
                                     }
                                   ]
                                 }
@@ -898,7 +861,6 @@
                                   "navigationEndpoint": {
                                     "browseEndpoint": {
                                       "browseId": "MPREb_wF3KQDxpsvI",
-                                      "params": "ggMrGilPTEFLNXV5X21oY1MzRUh4aXJFenNlTVpXVkVtZTllaUxtZjI0ak1DQQ%3D%3D",
                                       "browseEndpointContextSupportedConfigs": {
                                         "browseEndpointContextMusicConfig": {
                                           "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -925,7 +887,6 @@
                             "navigationEndpoint": {
                               "browseEndpoint": {
                                 "browseId": "MPREb_wF3KQDxpsvI",
-                                "params": "ggMrGilPTEFLNXV5X21oY1MzRUh4aXJFenNlTVpXVkVtZTllaUxtZjI0ak1DQQ%3D%3D",
                                 "browseEndpointContextSupportedConfigs": {
                                   "browseEndpointContextMusicConfig": {
                                     "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -973,9 +934,7 @@
           "thumbnail": {
             "thumbnails": [
               {
-                "url": "https://lh3.googleusercontent.com/uE72emEZFH3TVtCZoIFYKmnf7vsb42RYQxb4X-lonyqPQuS_mLtKpLfBQ5JdHwUijfQo06BtSB7LoQ=w544-h5",
-                "width": 2880,
-                "height": 1200
+                "url": "https://lh3.googleusercontent.com/uE72emEZFH3TVtCZoIFYKmnf7vsb42RYQxb4X-lonyqPQuS_mLtKpLfBQ5JdHwUijfQo06BtSB7LoQ=w544-h5"
               }
             ]
           }
@@ -996,8 +955,7 @@
           "navigationEndpoint": {
             "watchEndpoint": {
               "videoId": "BLZWkjBXfN8",
-              "playlistId": "RDAOww6ZEHgLhQ-8eu_x7Z-FJw",
-              "params": "wAEB8gECGAE%3D"
+              "playlistId": "RDAOww6ZEHgLhQ-8eu_x7Z-FJw"
             }
           }
         }

@@ -127,13 +127,6 @@ export const loadAllRendererPlugins = async () => {
     }
   }
 };
-
-export const unloadAllRendererPlugins = async () => {
-  for (const id of Object.keys(loadedPluginMap)) {
-    await forceUnloadRendererPlugin(id);
-  }
-};
-
 export const getLoadedRendererPlugin = (
   id: string,
 ): PluginDef<unknown, unknown, unknown> | undefined => {

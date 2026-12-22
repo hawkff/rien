@@ -23,16 +23,3 @@ export function relaunch(args?: string[]) {
   // ExecPath will be undefined if not running portable app, resulting in default behavior
   app.quit();
 }
-
-function sendToFrontInternal(channel: string, ...args: unknown[]) {
-  for (const win of BrowserWindow.getAllWindows()) {
-    win.webContents.send(channel, ...args);
-  }
-}
-
-export const sendToFront =
-  process.type === 'browser'
-    ? sendToFrontInternal
-    : () => {
-        console.error('sendToFront called from renderer');
-      };

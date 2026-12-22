@@ -1,24 +1,13 @@
 // The proxy exits editor: a list to switch exits on and off, order them and
 // pick the one in use, and the same list as text, with Vim keys if wanted
-import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import {
-  Compartment,
   type EditorState,
   RangeSetBuilder,
   Transaction,
 } from '@codemirror/state';
-import {
-  Decoration,
-  drawSelection,
-  EditorView,
-  highlightActiveLine,
-  highlightActiveLineGutter,
-  keymap,
-  lineNumbers,
-} from '@codemirror/view';
-import { Vim, vim } from '@replit/codemirror-vim';
+import { Decoration, EditorView } from '@codemirror/view';
 
-import { editorTheme, get, h, wording } from '../utils/editor-window';
+import { get, h, textEditor, wording } from '../utils/editor-window';
 import {
   type ExitEntry,
   exitAddress,
@@ -52,7 +41,6 @@ const showText = get('show-text', HTMLButtonElement);
 const shuffleButton = get('shuffle', HTMLButtonElement);
 const cleanUp = get('clean-up', HTMLButtonElement);
 const vimSwitch = get('vim-switch', HTMLLabelElement);
-const vimBox = get('vim', HTMLInputElement);
 const vimLabel = get('vim-label', HTMLSpanElement);
 const list = get('list', HTMLUListElement);
 const addForm = get('add', HTMLFormElement);
@@ -73,7 +61,6 @@ let view = localStorage.getItem('exits-view') === 'text' ? 'text' : 'list';
 let note = '';
 let refocus: { index: number; name: string } | undefined;
 let editor: EditorView;
-const vimMode = new Compartment();
 
 let say = wording({});
 
@@ -316,17 +303,6 @@ const setView = (next: string) => {
   (next === 'text' ? editor : addInput).focus();
 };
 
-const setVim = (on: boolean) => {
-  vimBox.checked = on;
-  localStorage.setItem('exits-vim', on ? 'on' : '');
-  editor.dispatch({
-    effects: vimMode.reconfigure(on ? vim({ status: true }) : []),
-  });
-  help.textContent = on
-    ? `${say('text-help')} ${say('vim-help')}`
-    : say('text-help');
-};
-
 const save = async () => {
   if (saveButton.disabled || document.body.inert) return;
   const all = view === 'text' ? parseExitText(text()).entries : entries;
@@ -342,12 +318,6 @@ const save = async () => {
     render();
   }
 };
-
-// The editor is a dialog: saving closes it, as with the buttons
-Vim.defineEx('write', 'w', () => save());
-Vim.defineEx('wq', 'wq', () => save());
-Vim.defineEx('xit', 'x', () => save());
-Vim.defineEx('quit', 'q', () => window.exits.close());
 
 const start = (loaded: Awaited<ReturnType<Window['exits']['load']>>) => {
   say = wording(loaded.text);
@@ -367,36 +337,20 @@ const start = (loaded: Awaited<ReturnType<Window['exits']['load']>>) => {
   cancel.textContent = say('cancel');
   saveButton.textContent = say('save');
 
-  editor = new EditorView({
-    parent: textBox,
+  editor = textEditor({
+    name: 'exits',
+    say,
+    submit: () => save(),
+    close: () => window.exits.close(),
+    changed: () => {
+      note = '';
+      render();
+    },
     extensions: [
-      vimMode.of([]),
-      // Ahead of the default keys, where Mod-Enter adds a line
-      keymap.of([
-        {
-          key: 'Mod-Enter',
-          run: () => {
-            save();
-            return true;
-          },
-        },
-      ]),
-      lineNumbers(),
-      highlightActiveLineGutter(),
-      highlightActiveLine(),
-      history(),
-      drawSelection(),
-      keymap.of([...defaultKeymap, ...historyKeymap]),
       // A pasted list, with commas or spaces, becomes an exit per line
       EditorView.clipboardInputFilter.of(pastedExits),
       EditorView.decorations.compute(['doc'], decorate),
       EditorView.contentAttributes.of({ 'aria-label': say('text') }),
-      EditorView.updateListener.of((update) => {
-        if (!update.docChanged) return;
-        note = '';
-        render();
-      }),
-      editorTheme,
       theme,
     ],
   });
@@ -415,10 +369,6 @@ const start = (loaded: Awaited<ReturnType<Window['exits']['load']>>) => {
   cleanUp.addEventListener('click', () =>
     setText(exitsText(parseExitText(text()).entries), true),
   );
-  vimBox.addEventListener('change', () => {
-    setVim(vimBox.checked);
-    editor.focus();
-  });
   addForm.addEventListener('submit', (event) => {
     event.preventDefault();
     add(addInput.value);
@@ -452,7 +402,6 @@ const start = (loaded: Awaited<ReturnType<Window['exits']['load']>>) => {
     }
   });
 
-  setVim(localStorage.getItem('exits-vim') === 'on');
   if (view === 'text') setText(exitsText(entries), false);
   render();
   (view === 'text' ? editor : addInput).focus();

@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "O menú está agochado, use 'Alt' para mostralo (ou 'Escape' se usa o menú dentro da app)",
         "message": "Esconder Menú está deshabilitado",
         "title": "Esconder Menú Habilitado"
       },
@@ -66,16 +65,6 @@
         "detail": "Desculpa o inconveniente! Por favor escolle que facer:",
         "message": "A aplicación non responde",
         "title": "A xanela non responde"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Desactivar actualizacións",
-          "download": "Descarregar",
-          "ok": "OK"
-        },
-        "detail": "Está dispoñíbel unha nova versión que se pode descarregar de {{downloadLink}}",
-        "message": "Hai una nova versión dispoñíbel",
-        "title": "Actualización dispoñíbel"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Sempre en primeiro plano",
-          "auto-update": "Actualización automática",
           "hide-menu": {
             "dialog": {
               "message": "O menú ocultarase no próximo inicio; use [Alt] para mostralo (ou a tecla [`] se emprega o menú integrado)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Se un anuncio se reproduce, silénciase o audio e fixa a velocidade do playback a 16x",
-      "name": "Aumento da velocidade dos anuncios"
-    },
     "album-actions": {
       "description": "Engade botóns de «Retirar non me gusta», «Non me gusta», «Gústame» e «Retirar gústame» para aplicalo a todas as cancións dunha lista de reprodución ou álbum",
       "name": "Accións do álbum"

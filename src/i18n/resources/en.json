@@ -98,7 +98,6 @@
         "title": "Sign in with cookies"
       },
       "hide-menu-enabled": {
-        "detail": "Menu is hidden, use 'Alt' to show it (or 'Escape' if using In-App Menu)",
         "message": "Hide Menu is enabled",
         "title": "Hide Menu Enabled"
       },
@@ -152,16 +151,6 @@
         "detail": "We are sorry for the inconvenience! please choose what to do:",
         "message": "The Application is Unresponsive",
         "title": "Window Unresponsive"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Disable Updates",
-          "download": "Download",
-          "ok": "OK"
-        },
-        "detail": "A new version is available and can be downloaded at {{downloadLink}}",
-        "message": "A new version is available",
-        "title": "Update Available"
       },
       "ytmpc": {
         "api-server": "ytmpc reaches Rien through Plugins > Other apps and services > API Server: turn it on, then run ytmpc in a terminal.",
@@ -226,7 +215,6 @@
             }
           },
           "always-on-top": "Always on top",
-          "auto-update": "Auto Update",
           "hide-menu": {
             "dialog": {
               "message": "Menu will be hidden on next launch, use [Alt] to show it (or backtick [`] if using in-app-menu)",
@@ -350,10 +338,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "If an ad play it mutes the audio and sets playback speed to 16x",
-      "name": "Ad Speedup"
-    },
     "album-actions": {
       "description": "Adds Undislike, Dislike, Like, and Unlike buttons to apply this to all songs in a playlist or album",
       "name": "Album Actions"
@@ -514,10 +498,6 @@
       "description": "Makes navigation bar transparent and blurry",
       "name": "Blur Navigation Bar"
     },
-    "bypass-age-restrictions": {
-      "description": "Bypass Music Player's age verification",
-      "name": "Bypass Age Restrictions"
-    },
     "captions-selector": {
       "description": "Caption selector for {{applicationName}} audio tracks",
       "menu": {
@@ -551,10 +531,6 @@
           "24-hour-format": "24-Hour Format"
         }
       }
-    },
-    "compact-sidebar": {
-      "description": "Always set the sidebar in compact mode",
-      "name": "Compact Sidebar"
     },
     "crossfade": {
       "description": "Crossfade between songs",
@@ -659,7 +635,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Conversion: {{percent}}%",
           "converting": "Converting…",
           "done": "Done: {{filePath}}",
           "download-info": "Downloading {{artist}} - {{title}} [{{videoId}}",
@@ -670,12 +645,10 @@
           "error-while-downloading": "Error downloading \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "The folder {{playlistFolder}} already exists",
           "getting-playlist-info": "Getting playlist info…",
-          "loading": "Loading…",
           "playlist-has-only-one-song": "Playlist has only one item, downloading it directly",
           "playlist-id-not-found": "No playlist ID found",
           "playlist-is-empty": "Playlist is empty",
           "playlist-is-mix-or-private": "Error getting playlist info: make sure it isn't a private or \"Mixed for you\" playlist\n\n{{error}}",
-          "preparing-file": "Preparing file…",
           "saving": "Saving…",
           "trying-to-get-playlist-id": "Trying to get playlist ID: {{playlistId}}",
           "video-id-not-found": "Video not found",
@@ -705,9 +678,6 @@
         "skip-existing": "Skip existing files"
       },
       "name": "Downloader",
-      "renderer": {
-        "can-not-update-progress": "Cannot update progress"
-      },
       "templates": {
         "button": "Download"
       }
@@ -798,7 +768,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Failed to add song",
         "closed": "Music Together closed",
         "disconnected": "Music Together disconnected",
         "host-failed": "Failed to host Music Together",
@@ -807,7 +776,6 @@
         "join-failed": "Failed to join Music Together",
         "joined": "Joined Music Together",
         "permission-changed": "Music Together permission changed to \"{{permission}}\"",
-        "remove-song-failed": "Failed to remove song",
         "user-connected": "{{name}} joined Music Together",
         "user-disconnected": "{{name}} left Music Together"
       }
@@ -823,10 +791,6 @@
           "title": "Go to next page"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Remove Google login buttons and links from the interface",
-      "name": "No Google Login"
     },
     "notifications": {
       "description": "Display a notification when a song starts playing (interactive notifications are available on Windows)",

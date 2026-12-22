@@ -16,9 +16,7 @@
                           "thumbnail": {
                             "thumbnails": [
                               {
-                                "url": "https://yt3.googleusercontent.com/dNfpEZtqYYsrHaHpSE9ik5vGgUSVLKE5DycRz8VMLdIQV_GYz7GpGUkMnU9I0926zLRQEAIUwdsjYCuG=w544-",
-                                "width": 544,
-                                "height": 544
+                                "url": "https://yt3.googleusercontent.com/dNfpEZtqYYsrHaHpSE9ik5vGgUSVLKE5DycRz8VMLdIQV_GYz7GpGUkMnU9I0926zLRQEAIUwdsjYCuG=w544-"
                               }
                             ]
                           }
@@ -73,7 +71,6 @@
                       "buttons": [
                         {
                           "buttonRenderer": {
-                            "isDisabled": false,
                             "text": {
                               "runs": [
                                 {
@@ -86,8 +83,7 @@
                             },
                             "command": {
                               "watchPlaylistEndpoint": {
-                                "playlistId": "OLAK5uy_nE-SkwNA6lYF99wd-MHzJVqThnUIJGe3I",
-                                "params": "wAEB"
+                                "playlistId": "OLAK5uy_nE-SkwNA6lYF99wd-MHzJVqThnUIJGe3I"
                               }
                             }
                           }
@@ -106,8 +102,7 @@
                             },
                             "command": {
                               "watchPlaylistEndpoint": {
-                                "playlistId": "OLAK5uy_nE-SkwNA6lYF99wd-MHzJVqThnUIJGe3I",
-                                "params": "wAEB8gECKAE%3D"
+                                "playlistId": "OLAK5uy_nE-SkwNA6lYF99wd-MHzJVqThnUIJGe3I"
                               }
                             }
                           }
@@ -151,9 +146,7 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://lh3.googleusercontent.com/uE72emEZFH3TVtCZoIFYKmnf7vsb42RYQxb4X-lonyqPQuS_mLtKpLfBQ5JdHwUijfQo06BtSB7LoQ=w544-h5",
-                                      "width": 120,
-                                      "height": 120
+                                      "url": "https://lh3.googleusercontent.com/uE72emEZFH3TVtCZoIFYKmnf7vsb42RYQxb4X-lonyqPQuS_mLtKpLfBQ5JdHwUijfQo06BtSB7LoQ=w544-h5"
                                     }
                                   ]
                                 }
@@ -214,9 +207,7 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://yt3.googleusercontent.com/dNfpEZtqYYsrHaHpSE9ik5vGgUSVLKE5DycRz8VMLdIQV_GYz7GpGUkMnU9I0926zLRQEAIUwdsjYCuG=w544-",
-                                      "width": 120,
-                                      "height": 120
+                                      "url": "https://yt3.googleusercontent.com/dNfpEZtqYYsrHaHpSE9ik5vGgUSVLKE5DycRz8VMLdIQV_GYz7GpGUkMnU9I0926zLRQEAIUwdsjYCuG=w544-"
                                     }
                                   ]
                                 }
@@ -312,8 +303,7 @@
                 ],
                 "header": {}
               }
-            },
-            "tabIdentifier": "music_search_catalog"
+            }
           }
         }
       ]

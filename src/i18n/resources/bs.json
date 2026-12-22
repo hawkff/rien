@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Meni je sakriven, koristite 'Alt' da ga prikazete (ili 'ESC' ako koristite meni u aplikaciji)",
         "message": "Sakrivanje menija je uključeno",
         "title": "Meni sakriven"
       },
@@ -66,16 +65,6 @@
         "detail": "Izvinjavamo se zbog zabune! molimo vas da odaberete sta zelite uciniti",
         "message": "Aplikacija ne reagira",
         "title": "Prozor ne reagira"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Ugasite Nadogradnje",
-          "download": "Skinuti",
-          "ok": "OK"
-        },
-        "detail": "Nova verzija je dostupna i može biti skinuta na {{downloadLink}}",
-        "message": "Nova verzija je dostupna",
-        "title": "Azuriranje dostupno"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Uvijek na vrhu",
-          "auto-update": "Automatski Update",
           "hide-menu": {
             "dialog": {
               "message": "Meni će biti skriven pri sljedećem pokretanju, koristite [Alt] da ga prikažete (ili upotrijebite [`] ako koristite meni u aplikaciji)",
@@ -258,7 +246,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Pretvaranje: {{percent}}%",
           "converting": "Pretvaranje…",
           "done": "Gotovo: {{file Path}}",
           "download-info": "Preuzimanje {{artist}} - {{title}} [{{videoId}}",

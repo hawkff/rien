@@ -10,5 +10,5 @@ export interface QueueResponse {
 }
 
 export interface WatchNextResponse {
-  playerOverlays?: PlayerOverlays;
+  playerOverlays: PlayerOverlays;
 }

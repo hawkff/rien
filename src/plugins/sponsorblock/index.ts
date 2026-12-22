@@ -8,20 +8,6 @@ import { latestSegments, sortSegments } from './segments';
 
 import type { Segment, SkipSegment } from './types';
 import type { GetPlayerResponse } from '@/types/get-player-response';
-
-export type SponsorBlockPluginConfig = {
-  enabled: boolean;
-  apiURL: string;
-  categories: (
-    | 'sponsor'
-    | 'intro'
-    | 'outro'
-    | 'interaction'
-    | 'selfpromo'
-    | 'music_offtopic'
-  )[];
-};
-
 let currentSegments: Segment[] = [];
 
 export default createPlugin({

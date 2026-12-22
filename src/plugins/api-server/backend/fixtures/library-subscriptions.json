@@ -44,14 +44,10 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://example.invalid/image-13.jpg",
-                                      "width": 120,
-                                      "height": 120
+                                      "url": "https://example.invalid/image-13.jpg"
                                     }
                                   ]
-                                },
-                                "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_CIRCLE",
-                                "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_ASPECT_FILL"
+                                }
                               }
                             },
                             "flexColumns": [
@@ -63,8 +59,7 @@
                                         "text": "Text 50"
                                       }
                                     ]
-                                  },
-                                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                                  }
                                 }
                               },
                               {
@@ -75,8 +70,7 @@
                                         "text": "564 subscribers"
                                       }
                                     ]
-                                  },
-                                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                                  }
                                 }
                               }
                             ],
@@ -120,7 +114,6 @@
                                 ]
                               }
                             },
-                            "flexColumnDisplayStyle": "MUSIC_RESPONSIVE_LIST_ITEM_FLEX_COLUMN_DISPLAY_STYLE_TWO_LINE_STACK",
                             "navigationEndpoint": {
                               "browseEndpoint": {
                                 "browseId": "UCF0iN9vQqWg1f9rMQlvYNOI",
@@ -130,8 +123,7 @@
                                   }
                                 }
                               }
-                            },
-                            "itemHeight": "MUSIC_RESPONSIVE_LIST_ITEM_HEIGHT_TALL"
+                            }
                           }
                         },
                         {
@@ -141,14 +133,10 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://example.invalid/image-14.jpg",
-                                      "width": 120,
-                                      "height": 120
+                                      "url": "https://example.invalid/image-14.jpg"
                                     }
                                   ]
-                                },
-                                "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_CIRCLE",
-                                "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_ASPECT_FILL"
+                                }
                               }
                             },
                             "flexColumns": [
@@ -160,8 +148,7 @@
                                         "text": "Text 51"
                                       }
                                     ]
-                                  },
-                                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                                  }
                                 }
                               },
                               {
@@ -172,8 +159,7 @@
                                         "text": "38 subscribers"
                                       }
                                     ]
-                                  },
-                                  "displayPriority": "MUSIC_RESPONSIVE_LIST_ITEM_COLUMN_DISPLAY_PRIORITY_HIGH"
+                                  }
                                 }
                               }
                             ],
@@ -217,7 +203,6 @@
                                 ]
                               }
                             },
-                            "flexColumnDisplayStyle": "MUSIC_RESPONSIVE_LIST_ITEM_FLEX_COLUMN_DISPLAY_STYLE_TWO_LINE_STACK",
                             "navigationEndpoint": {
                               "browseEndpoint": {
                                 "browseId": "UCYpZTy5B2uzdr6GhoSdfgVr",
@@ -227,16 +212,10 @@
                                   }
                                 }
                               }
-                            },
-                            "itemHeight": "MUSIC_RESPONSIVE_LIST_ITEM_HEIGHT_TALL"
+                            }
                           }
                         }
-                      ],
-                      "shelfDivider": {
-                        "musicShelfDividerRenderer": {
-                          "hidden": true
-                        }
-                      }
+                      ]
                     }
                   }
                 ],
@@ -271,7 +250,6 @@
                                 "icon": {
                                   "iconType": "CLOSE"
                                 },
-                                "isSelected": true,
                                 "onDeselectedCommand": {
                                   "commandExecutorCommand": {
                                     "commands": [
@@ -291,8 +269,7 @@
                                       }
                                     ]
                                   }
-                                },
-                                "uniqueId": "Text 9"
+                                }
                               }
                             },
                             {
@@ -324,7 +301,6 @@
                                     ]
                                   }
                                 },
-                                "isSelected": true,
                                 "onDeselectedCommand": {
                                   "commandExecutorCommand": {
                                     "commands": [
@@ -344,8 +320,7 @@
                                       }
                                     ]
                                   }
-                                },
-                                "uniqueId": "Artists"
+                                }
                               }
                             },
                             {
@@ -362,16 +337,14 @@
                                     "commands": [
                                       {
                                         "browseEndpoint": {
-                                          "browseId": "FEmusic_library_corpus_artists",
-                                          "params": "token-58"
+                                          "browseId": "FEmusic_library_corpus_artists"
                                         }
                                       },
                                       {
                                         "musicLibraryPersistLaunchNavigationCommand": {
                                           "command": {
                                             "browseEndpoint": {
-                                              "browseId": "FEmusic_library_corpus_artists",
-                                              "params": "token-58"
+                                              "browseId": "FEmusic_library_corpus_artists"
                                             }
                                           }
                                         }
@@ -379,7 +352,6 @@
                                     ]
                                   }
                                 },
-                                "isSelected": true,
                                 "onDeselectedCommand": {
                                   "commandExecutorCommand": {
                                     "commands": [
@@ -399,8 +371,7 @@
                                       }
                                     ]
                                   }
-                                },
-                                "uniqueId": "Text 52"
+                                }
                               }
                             }
                           ]
@@ -443,34 +414,17 @@
                                         }
                                       ]
                                     },
-                                    "formItemEntityKey": "Text 59",
                                     "selectedCommand": {
                                       "commandExecutorCommand": {
                                         "commands": [
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 60",
-                                              "newCheckedState": false
-                                            }
-                                          },
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 59",
-                                              "newCheckedState": true
-                                            }
-                                          },
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 61",
-                                              "newCheckedState": false
-                                            }
-                                          },
+                                          {},
+                                          {},
+                                          {},
                                           {
                                             "browseSectionListReloadEndpoint": {
                                               "continuation": {
                                                 "reloadContinuationData": {
-                                                  "continuation": "token-67",
-                                                  "showSpinnerOverlay": true
+                                                  "continuation": "token-67"
                                                 }
                                               }
                                             }
@@ -492,34 +446,17 @@
                                         }
                                       ]
                                     },
-                                    "formItemEntityKey": "Text 60",
                                     "selectedCommand": {
                                       "commandExecutorCommand": {
                                         "commands": [
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 59",
-                                              "newCheckedState": false
-                                            }
-                                          },
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 60",
-                                              "newCheckedState": true
-                                            }
-                                          },
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 61",
-                                              "newCheckedState": false
-                                            }
-                                          },
+                                          {},
+                                          {},
+                                          {},
                                           {
                                             "browseSectionListReloadEndpoint": {
                                               "continuation": {
                                                 "reloadContinuationData": {
-                                                  "continuation": "token-68",
-                                                  "showSpinnerOverlay": true
+                                                  "continuation": "token-68"
                                                 }
                                               }
                                             }
@@ -541,34 +478,17 @@
                                         }
                                       ]
                                     },
-                                    "formItemEntityKey": "Text 61",
                                     "selectedCommand": {
                                       "commandExecutorCommand": {
                                         "commands": [
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 59",
-                                              "newCheckedState": false
-                                            }
-                                          },
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 60",
-                                              "newCheckedState": false
-                                            }
-                                          },
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 61",
-                                              "newCheckedState": true
-                                            }
-                                          },
+                                          {},
+                                          {},
+                                          {},
                                           {
                                             "browseSectionListReloadEndpoint": {
                                               "continuation": {
                                                 "reloadContinuationData": {
-                                                  "continuation": "token-69",
-                                                  "showSpinnerOverlay": true
+                                                  "continuation": "token-69"
                                                 }
                                               }
                                             }
@@ -581,8 +501,7 @@
                                     }
                                   }
                                 }
-                              ],
-                              "formEntityKey": "Text 62"
+                              ]
                             }
                           }
                         }
@@ -591,8 +510,7 @@
                   }
                 }
               }
-            },
-            "tabIdentifier": "Text 16"
+            }
           }
         },
         {
@@ -634,8 +552,7 @@
                   }
                 ]
               }
-            },
-            "tabIdentifier": "Text 17"
+            }
           }
         }
       ]

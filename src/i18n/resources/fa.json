@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "منو مخفی است، از 'Alt' برای نمایش آن استفاده کنید (یا 'Escape' اگر از منوی داخل برنامه استفاده می‌کنید)",
         "message": "پنهان‌سازی منو فعال است",
         "title": "پنهان کردن منو فعال شد"
       },
@@ -66,16 +65,6 @@
         "detail": "از بابت این مشکل متأسفیم! لطفاً انتخاب کنید که چه کاری انجام دهید:",
         "message": "برنامه پاسخی نمی‌دهد",
         "title": "پنجره بدون پاسخ"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "غیرفعال کردن به‌روزرسانی‌ها",
-          "download": "دانلود",
-          "ok": "تأیید"
-        },
-        "detail": "نسخه جدیدی در دسترس است و می‌توان آن را از {{downloadLink}} دانلود کرد",
-        "message": "نسخه جدیدی در دسترس است",
-        "title": "به‌روزرسانی موجود است"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "همیشه در بالا",
-          "auto-update": "به‌روزرسانی خودکار",
           "hide-menu": {
             "dialog": {
               "message": "منو در اجرای بعدی مخفی خواهد بود، از [Alt] برای نمایش استفاده کنید (یا [`] اگر از منوی داخل برنامه استفاده می‌کنید)",
@@ -214,10 +202,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "اگر تبلیغ پخش شود، صدا را بی‌صدا کرده و سرعت پخش را به 16 برابر افزایش می‌دهد",
-      "name": "سرعت‌دهی به تبلیغ"
-    },
     "album-actions": {
       "description": "اضافه کردن دکمه‌های عدم پسندیدن، پسندیدن و لغو پسندیدن برای اعمال این تغییرات به تمامی آهنگ‌های یک فهرست پخش یا آلبوم",
       "name": "عملیات آلبوم"
@@ -377,10 +361,6 @@
       "description": "شفاف و محو کردن نوار کنترل",
       "name": "محو کردن نوار کنترل"
     },
-    "bypass-age-restrictions": {
-      "description": "دور زدن تأیید سن مىوزىک پلىر",
-      "name": "دور زدن محدودیت‌های سنی"
-    },
     "captions-selector": {
       "description": "انتخاب زیرنویس برای آهنگ‌های پىر دسکتاپ",
       "menu": {
@@ -403,10 +383,6 @@
         "caption-disabled": "زیرنویس غیرفعال شده",
         "no-captions": "برای این آهنگ زیرنویسی موجود نیست"
       }
-    },
-    "compact-sidebar": {
-      "description": "همیشه نوار کناری را در حالت فشرده تنظیم کن",
-      "name": "نوار کناری فشرده"
     },
     "crossfade": {
       "description": "تداخل بین آهنگ‌ها",
@@ -504,7 +480,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "تبدیل: {{percent}}%",
           "converting": "در حال تبدیل…",
           "done": "انجام شد: {{filePath}}",
           "download-info": "در حال دانلود {{artist}} - {{title}} [{{videoId}}",
@@ -515,12 +490,10 @@
           "error-while-downloading": "خطا در دانلود \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "پوشه {{playlistFolder}} از قبل وجود دارد",
           "getting-playlist-info": "در حال دریافت اطلاعات فهرست پخش…",
-          "loading": "در حال بارگذاری…",
           "playlist-has-only-one-song": "فهرست پخش فقط یک آیتم دارد، به طور مستقیم دانلود می‌شود",
           "playlist-id-not-found": "شناسه فهرست پخش یافت نشد",
           "playlist-is-empty": "فهرست پخش خالی است",
           "playlist-is-mix-or-private": "خطا در دریافت اطلاعات فهرست پخش: اطمینان حاصل کنید که فهرست پخش خصوصی یا \"مختص شما\" نباشد\n\n{{error}}",
-          "preparing-file": "در حال آماده‌سازی فایل…",
           "saving": "در حال ذخیره‌سازی…",
           "trying-to-get-playlist-id": "تلاش برای دریافت شناسه فهرست پخش: {{playlistId}}",
           "video-id-not-found": "ویدئو یافت نشد",
@@ -550,9 +523,6 @@
         "skip-existing": "رد کردن فایل‌های موجود"
       },
       "name": "دانلودر",
-      "renderer": {
-        "can-not-update-progress": "امکان به‌روزرسانی پیشرفت نیست"
-      },
       "templates": {
         "button": "دانلود"
       }
@@ -626,7 +596,6 @@
       },
       "name": "Music Together [بتا]",
       "toast": {
-        "add-song-failed": "افزودن آهنگ با شکست مواجه شد",
         "closed": "بسته شد Music Together",
         "disconnected": "Music Together قطع اتصال",
         "host-failed": "با شکست مواجه شد Music Together میزبانی",
@@ -635,7 +604,6 @@
         "join-failed": "با شکست مواجه شد Music Together پیوستن به",
         "joined": "پیوست Music Together به",
         "permission-changed": "مجوز Music Together به \"{{permission}}\" تغییر یافت",
-        "remove-song-failed": "حذف آهنگ با شکست مواجه شد",
         "user-connected": "{{name}} به Music Together پیوست",
         "user-disconnected": "{{name}} Music Together را ترک کرد"
       }
@@ -651,10 +619,6 @@
           "title": "برو به صفحه بعد"
         }
       }
-    },
-    "no-google-login": {
-      "description": "حذف دکمه‌ها و لینک‌های ورود به گوگل از رابط کاربری",
-      "name": "بدون ورود به گوگل"
     },
     "notifications": {
       "description": "نمایش اعلان هنگامی که آهنگی شروع به پخش می‌کند (اعلان‌های تعاملی در ویندوز در دسترس هستند)",

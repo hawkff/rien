@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Menu je skryté, stlačte \"Alt\" na zobrazenie (alebo \"Escape\" keď používate Aplikačné menu)",
         "message": "Skryté menu je zapnuté",
         "title": "Skryté menu zapnuté"
       },
@@ -66,16 +65,6 @@
         "detail": "Ospravedlňujeme sa za nepríjemnosti! prosím vyberte, čo robiť:",
         "message": "Aplikácia nereaguje",
         "title": "Okno nereaguje"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Vypnúť aktualizácie",
-          "download": "Stiahnuť",
-          "ok": "OK"
-        },
-        "detail": "Nová verzia je k dispozícii a je možné ju stiahnuť na {{downloadLink}}",
-        "message": "Nová verzia je k dispozícii",
-        "title": "Aktualizácia je k dispozícii"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Vždy na vrchu",
-          "auto-update": "Automatická aktualizácia",
           "hide-menu": {
             "dialog": {
               "message": "Menu bude skryté pri ďalšom štarte, použite [Alt] na ukázanie (alebo [`] ak používate aplikačné menu)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Ak sa spustí reklama, stlmí sa zvuk a nastaví sa rýchlosť prehrávania na 16x",
-      "name": "Zrýchľovač reklám"
-    },
     "album-actions": {
       "description": "Pridáva Undislike, Dislike, Like, a Unlike tlačítka k aplikovaniu tohto ku všetkým pesničkám v zozname pesničiek alebo albume",
       "name": "Možnosti albumu"
@@ -379,10 +363,6 @@
       "description": "Navigačnú lištu nastaví ako priehľadnú a rozmazanú",
       "name": "Rozmazať navigačnú lištu"
     },
-    "bypass-age-restrictions": {
-      "description": "Obísť overenie veku v hudobnom prehrávači",
-      "name": "Obísť vekové obmedzenia"
-    },
     "captions-selector": {
       "description": "Selektor titulkov pre zvukové stopy {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Hodiny"
-    },
-    "compact-sidebar": {
-      "description": "Vždy nastaviť bočný panel do kompaktného režimu",
-      "name": "Kompaktný bočný panel"
     },
     "crossfade": {
       "description": "Prelínanie medzi skladbami",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Konverzia: {{percent}}%",
           "converting": "Konvertujem…",
           "done": "Hotovo: {{filePath}}",
           "download-info": "Sťahujem {{artist}} - {{title}} [{{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Chyba pri sťahovaní „{{author}} - {{title}}“: {{error}}",
           "folder-already-exists": "Priečinok {{playlistFolder}} už existuje",
           "getting-playlist-info": "Získavanie informácií o zozname…",
-          "loading": "Načítavam…",
           "playlist-has-only-one-song": "Zoznam obsahuje len jednu položku, ktorá sa stiahne priamo",
           "playlist-id-not-found": "Nebolo nájdené žiadne ID zoznamu",
           "playlist-is-empty": "Zoznam je prázdny",
           "playlist-is-mix-or-private": "Chyba pri získavaní informácií o zozname: uistite sa, že nejde o súkromný zoznam alebo zoznam „Pre Vás“\n\n{{error}}",
-          "preparing-file": "Pripravujem súbor…",
           "saving": "Ukladám…",
           "trying-to-get-playlist-id": "Snažím sa získať ID zoznam: {{playlistId}}",
           "video-id-not-found": "Video nebolo nájdené",
@@ -570,9 +543,6 @@
         "skip-existing": "Preskočiť už existujúce súbory"
       },
       "name": "Sťahovač",
-      "renderer": {
-        "can-not-update-progress": "Nie je možné aktualizovať priebeh"
-      },
       "templates": {
         "button": "Stiahnuť"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Nepodarilo sa pridať skladbu",
         "closed": "Music Together ukončené",
         "disconnected": "Music Together odpojené",
         "host-failed": "Nepodarilo sa hosťovať Music Together",
@@ -655,7 +624,6 @@
         "join-failed": "Nepodarilo sa pripojiť k Music Together",
         "joined": "Pripojený k Music Together",
         "permission-changed": "Povolenie Music Together zmenené na „{{permission}}“",
-        "remove-song-failed": "Nepodarilo sa odstrániť skladbu",
         "user-connected": "{{name}} sa pripojil k Music Together",
         "user-disconnected": "{{name}} opustil Music Together"
       }
@@ -671,10 +639,6 @@
           "title": "Prejsť na nasledujúcu stránku"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Odstrániť tlačidlá a odkazy na prihlásenie do služby Google z rozhrania",
-      "name": "Žiadne prihlásenie do Google"
     },
     "notifications": {
       "description": "Zobraziť upozornenie pri spustení prehrávania skladby (interaktívne upozornenia sú k dispozícii v systéme Windows)",

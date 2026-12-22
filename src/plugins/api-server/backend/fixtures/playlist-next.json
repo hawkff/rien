@@ -10,9 +10,7 @@
                   "thumbnail": {
                     "thumbnails": [
                       {
-                        "url": "https://yt3.googleusercontent.com/MaNaifGD0tk_nZYakbB4ivNdwt8aPS06_FUU-fZ3ZApCCiI4opGN1Ia08GNEpi1nJeriaWXoo61Ri4YyjQ=w54",
-                        "width": 120,
-                        "height": 120
+                        "url": "https://yt3.googleusercontent.com/MaNaifGD0tk_nZYakbB4ivNdwt8aPS06_FUU-fZ3ZApCCiI4opGN1Ia08GNEpi1nJeriaWXoo61Ri4YyjQ=w54"
                       }
                     ]
                   }
@@ -131,17 +129,6 @@
               "playlistItemData": {
                 "playlistSetVideoId": "A6F6DAFA12B21169",
                 "videoId": "tWILHncPb8c"
-              },
-              "multiSelectCheckbox": {
-                "checkboxRenderer": {
-                  "onSelectionChangeCommand": {
-                    "updateMultiSelectStateCommand": {
-                      "multiSelectParams": "CAISKU9MQUs1dXlfazdtbU9TcFA2M2NjSVJtZ29kNFBrTVBBUnZXdVl3NmRB",
-                      "multiSelectItem": "Ch8KC3RXSUxIbmNQYjhjEhBBNkY2REFGQTEyQjIxMTY5"
-                    }
-                  },
-                  "checkedState": "CHECKBOX_CHECKED_STATE_UNCHECKED"
-                }
               }
             }
           },
@@ -152,9 +139,7 @@
                   "thumbnail": {
                     "thumbnails": [
                       {
-                        "url": "https://yt3.googleusercontent.com/lijlrFj65toZ4hDg7D-rhVL06W3_vSXhOxmWBrJjLqN8PfrM6mBBjckM3YNGB6TY7GestPevfOAciPP_ww=w54",
-                        "width": 120,
-                        "height": 120
+                        "url": "https://yt3.googleusercontent.com/lijlrFj65toZ4hDg7D-rhVL06W3_vSXhOxmWBrJjLqN8PfrM6mBBjckM3YNGB6TY7GestPevfOAciPP_ww=w54"
                       }
                     ]
                   }
@@ -273,17 +258,6 @@
               "playlistItemData": {
                 "playlistSetVideoId": "28FD73CDB8580A72",
                 "videoId": "jwW3k7EgPD8"
-              },
-              "multiSelectCheckbox": {
-                "checkboxRenderer": {
-                  "onSelectionChangeCommand": {
-                    "updateMultiSelectStateCommand": {
-                      "multiSelectParams": "CAISKU9MQUs1dXlfazdtbU9TcFA2M2NjSVJtZ29kNFBrTVBBUnZXdVl3NmRB",
-                      "multiSelectItem": "Ch8KC2p3VzNrN0VnUEQ4EhAyOEZENzNDREI4NTgwQTcy"
-                    }
-                  },
-                  "checkedState": "CHECKBOX_CHECKED_STATE_UNCHECKED"
-                }
               }
             }
           },
@@ -294,9 +268,7 @@
                   "thumbnail": {
                     "thumbnails": [
                       {
-                        "url": "https://yt3.googleusercontent.com/YhfFgdvtwfIcLi_2H54RP15T3IPiUZnNtlwvlomHsAmAMQMZhgXu11HoFWPcWAiJRfdChtrqrGRbQl3idA=w54",
-                        "width": 120,
-                        "height": 120
+                        "url": "https://yt3.googleusercontent.com/YhfFgdvtwfIcLi_2H54RP15T3IPiUZnNtlwvlomHsAmAMQMZhgXu11HoFWPcWAiJRfdChtrqrGRbQl3idA=w54"
                       }
                     ]
                   }
@@ -415,17 +387,6 @@
               "playlistItemData": {
                 "playlistSetVideoId": "2A4E8C6BB97AF377",
                 "videoId": "dnRkQVvTnb8"
-              },
-              "multiSelectCheckbox": {
-                "checkboxRenderer": {
-                  "onSelectionChangeCommand": {
-                    "updateMultiSelectStateCommand": {
-                      "multiSelectParams": "CAISKU9MQUs1dXlfazdtbU9TcFA2M2NjSVJtZ29kNFBrTVBBUnZXdVl3NmRB",
-                      "multiSelectItem": "Ch8KC2RuUmtRVnZUbmI4EhAyQTRFOEM2QkI5N0FGMzc3"
-                    }
-                  },
-                  "checkedState": "CHECKBOX_CHECKED_STATE_UNCHECKED"
-                }
               }
             }
           }

@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Menu gizlədildi, yenidən göstərmək üçün 'Alt' istifadə edin (Proqramiçi menu üçün 'Esc')",
         "message": "Gizlət menusu aktivləşdirildi",
         "title": "Gizlət menusu aktivləşdirildi"
       },
@@ -66,16 +65,6 @@
         "detail": "Narahatçılıq üçün üzr istəyirik! Nə etməli olduğumuzu seçin:",
         "message": "Proqram cavab vermir",
         "title": "Pəncərə Cavab vermir"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Yeniləmələri deaktiv et",
-          "download": "Yüklə",
-          "ok": "Oldu"
-        },
-        "detail": "Yeni versiya mövcuddur və bu linkdən yüklənə bilər {{downloadLink}}",
-        "message": "Yeni versiya mövcuddur",
-        "title": "Yeniləmə mövcuddur"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Həmişə üst tərəfdə",
-          "auto-update": "Avtomatik Yeniləmə",
           "hide-menu": {
             "dialog": {
               "message": "Menyu növbəti açılışda gizlədiləcək, göstərmək üçün [Alt] düyməsini basın (proqramdaxili menyudan istifadə edildikdə isə, [`] düyməsi).",
@@ -188,10 +176,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Reklam çıxarsa səssizə al və oynanış sürətini 16 dəfə artır",
-      "name": "Reklam Oynanış Sürətini Artırmaq"
-    },
     "album-actions": {
       "description": "Bəyənməməni geri alma, Bəyənməmə, Bəyənmə və Bəyənməni geri alma düymələrini bütün mahnı və albumlara tətbiq etməyi əlavə et",
       "name": "Albom Düymələri"

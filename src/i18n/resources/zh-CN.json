@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "菜单已隐藏，按下 Alt 键来显示（若使用应用内菜单则按 Esc 键）",
         "message": "隐藏菜单已被启用",
         "title": "隐藏菜单已启用"
       },
@@ -66,16 +65,6 @@
         "detail": "对产生的不便我们表示抱歉！请选择接下来要做什么：",
         "message": "应用程序无响应",
         "title": "窗口无响应"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "禁用更新",
-          "download": "下载",
-          "ok": "好的"
-        },
-        "detail": "新版本现已可用，可从 {{downloadLink}} 下载",
-        "message": "新版本可用",
-        "title": "更新可用"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "保持置顶",
-          "auto-update": "自动更新",
           "hide-menu": {
             "dialog": {
               "message": "菜单将在下次启动时隐藏，按下 Alt 键以显示（若使用应用内菜单则按 ` 键）",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "使用静音以及 16 倍速播放跳过广告片段",
-      "name": "广告加速跳过"
-    },
     "album-actions": {
       "description": "添加作用于播放列表或专辑中所有歌曲的全局“点赞/取消点赞”与“喜欢/取消喜欢”按钮",
       "name": "专辑操作"
@@ -379,10 +363,6 @@
       "description": "让导航栏透明及模糊",
       "name": "模糊导航栏"
     },
-    "bypass-age-restrictions": {
-      "description": "绕过 Music Player 年龄验证",
-      "name": "绕过年龄验证"
-    },
     "captions-selector": {
       "description": "{{applicationName}} 音轨字幕选择器",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "时钟"
-    },
-    "compact-sidebar": {
-      "description": "始终将侧边栏设为紧凑模式",
-      "name": "紧凑式侧边栏"
     },
     "crossfade": {
       "description": "在歌曲间启用交叉淡化效果",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "转换进度： {{percent}}%",
           "converting": "正在转换…",
           "done": "完成下载： {{filePath}}",
           "download-info": "正在下载 {{artist}} - {{title}} [{{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "下载 \"{{author}} - {{title}}\" 时出错： {{error}}",
           "folder-already-exists": "文件夹 {{playlistFolder}} 已存在",
           "getting-playlist-info": "正在获取播放列表信息…",
-          "loading": "加载中…",
           "playlist-has-only-one-song": "播放列表只有一首歌曲，将直接下载",
           "playlist-id-not-found": "未找到播放列表 ID",
           "playlist-is-empty": "播放列表是空的",
           "playlist-is-mix-or-private": "获取播放列表信息时出错：请确认目标不是私有或“为你推荐”列表\n\n{{error}}",
-          "preparing-file": "正在准备文件…",
           "saving": "正在保存…",
           "trying-to-get-playlist-id": "正尝试获取播放列表 ID： {{playlistId}}",
           "video-id-not-found": "视频未找到",
@@ -570,9 +543,6 @@
         "skip-existing": "跳过已存在的文件"
       },
       "name": "下载器",
-      "renderer": {
-        "can-not-update-progress": "无法更新进度"
-      },
       "templates": {
         "button": "下载"
       }
@@ -646,7 +616,6 @@
       },
       "name": "一起听 [测试]",
       "toast": {
-        "add-song-failed": "添加歌曲失败",
         "closed": "一起听已关闭",
         "disconnected": "一起听已断开连接",
         "host-failed": "发起一起听失败",
@@ -655,7 +624,6 @@
         "join-failed": "加入一起听失败",
         "joined": "已加入一起听",
         "permission-changed": "一起听权限已改为 \"{{permission}}\"",
-        "remove-song-failed": "移除歌曲失败",
         "user-connected": "{{name}} 加入了一起听",
         "user-disconnected": "{{name}} 离开了一起听"
       }
@@ -671,10 +639,6 @@
           "title": "转到下一页"
         }
       }
-    },
-    "no-google-login": {
-      "description": "从界面内移除 Google 登录按钮和链接",
-      "name": "无 Google 登录"
     },
     "notifications": {
       "description": "歌曲开始时显示通知（交互式通知仅适用于 Windows）",

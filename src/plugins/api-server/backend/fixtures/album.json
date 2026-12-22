@@ -93,17 +93,6 @@
                             "text": "1"
                           }
                         ]
-                      },
-                      "multiSelectCheckbox": {
-                        "checkboxRenderer": {
-                          "onSelectionChangeCommand": {
-                            "updateMultiSelectStateCommand": {
-                              "multiSelectParams": "CAMSKU9MQUs1dXlfbkUtU2t3TkE2bFlGOTl3ZC1NSHpKVnFUaG5VSUpHZTNJ",
-                              "multiSelectItem": "Ch8KC1U2Ui10d0RrcmNJEhA5NkUwQ0NENDQ3REM0RERC"
-                            }
-                          },
-                          "checkedState": "CHECKBOX_CHECKED_STATE_UNCHECKED"
-                        }
                       }
                     }
                   },
@@ -193,17 +182,6 @@
                             "text": "2"
                           }
                         ]
-                      },
-                      "multiSelectCheckbox": {
-                        "checkboxRenderer": {
-                          "onSelectionChangeCommand": {
-                            "updateMultiSelectStateCommand": {
-                              "multiSelectParams": "CAMSKU9MQUs1dXlfbkUtU2t3TkE2bFlGOTl3ZC1NSHpKVnFUaG5VSUpHZTNJ",
-                              "multiSelectItem": "Ch8KC29XZkdPVldydWVvEhA3OEFDM0Q4REIzREZBNEY4"
-                            }
-                          },
-                          "checkedState": "CHECKBOX_CHECKED_STATE_UNCHECKED"
-                        }
                       }
                     }
                   },
@@ -293,17 +271,6 @@
                             "text": "3"
                           }
                         ]
-                      },
-                      "multiSelectCheckbox": {
-                        "checkboxRenderer": {
-                          "onSelectionChangeCommand": {
-                            "updateMultiSelectStateCommand": {
-                              "multiSelectParams": "CAMSKU9MQUs1dXlfbkUtU2t3TkE2bFlGOTl3ZC1NSHpKVnFUaG5VSUpHZTNJ",
-                              "multiSelectItem": "Ch8KC3pzQ0Q1WEN1NkNNEhA1RjA2RTAyRENDRTUyQ0U5"
-                            }
-                          },
-                          "checkedState": "CHECKBOX_CHECKED_STATE_UNCHECKED"
-                        }
                       }
                     }
                   }
@@ -320,8 +287,7 @@
                           "text": "Other versions"
                         }
                       ]
-                    },
-                    "headerStyle": "MUSIC_CAROUSEL_SHELF_BASIC_HEADER_STYLE_DEFAULT"
+                    }
                   }
                 },
                 "contents": [
@@ -332,9 +298,7 @@
                           "thumbnail": {
                             "thumbnails": [
                               {
-                                "url": "https://yt3.googleusercontent.com/YhfFgdvtwfIcLi_2H54RP15T3IPiUZnNtlwvlomHsAmAMQMZhgXu11HoFWPcWAiJRfdChtrqrGRbQl3idA=w54",
-                                "width": 544,
-                                "height": 544
+                                "url": "https://yt3.googleusercontent.com/YhfFgdvtwfIcLi_2H54RP15T3IPiUZnNtlwvlomHsAmAMQMZhgXu11HoFWPcWAiJRfdChtrqrGRbQl3idA=w54"
                               }
                             ]
                           }
@@ -347,7 +311,6 @@
                             "navigationEndpoint": {
                               "browseEndpoint": {
                                 "browseId": "MPREb_DOhy8PyMH41",
-                                "params": "ggMrGilPTEFLNXV5X2tPRXhzZzRBNVdjN1gzX0RodEs0R0IwWXFkZUZJSWpocw%3D%3D",
                                 "browseEndpointContextSupportedConfigs": {
                                   "browseEndpointContextMusicConfig": {
                                     "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -384,7 +347,6 @@
                       "navigationEndpoint": {
                         "browseEndpoint": {
                           "browseId": "MPREb_DOhy8PyMH41",
-                          "params": "ggMrGilPTEFLNXV5X2tPRXhzZzRBNVdjN1gzX0RodEs0R0IwWXFkZUZJSWpocw%3D%3D",
                           "browseEndpointContextSupportedConfigs": {
                             "browseEndpointContextMusicConfig": {
                               "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -414,9 +376,7 @@
                           "thumbnail": {
                             "thumbnails": [
                               {
-                                "url": "https://yt3.googleusercontent.com/3lb7-tL4PY-j3wyHSpQlZuqDir6qBJ6mUhWtJUt7cnaxUWY2gyJ2RIVodgNex6kTivozvqj2V3vPszE52Q=w54",
-                                "width": 544,
-                                "height": 544
+                                "url": "https://yt3.googleusercontent.com/3lb7-tL4PY-j3wyHSpQlZuqDir6qBJ6mUhWtJUt7cnaxUWY2gyJ2RIVodgNex6kTivozvqj2V3vPszE52Q=w54"
                               }
                             ]
                           }
@@ -429,7 +389,6 @@
                             "navigationEndpoint": {
                               "browseEndpoint": {
                                 "browseId": "MPREb_eIeUqM4OeKG",
-                                "params": "ggMrGilPTEFLNXV5X2stdS02Z1dkYUVvY01pckxWalJHeE5WMzVtRy1sZ3d4QQ%3D%3D",
                                 "browseEndpointContextSupportedConfigs": {
                                   "browseEndpointContextMusicConfig": {
                                     "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -466,7 +425,6 @@
                       "navigationEndpoint": {
                         "browseEndpoint": {
                           "browseId": "MPREb_eIeUqM4OeKG",
-                          "params": "ggMrGilPTEFLNXV5X2stdS02Z1dkYUVvY01pckxWalJHeE5WMzVtRy1sZ3d4QQ%3D%3D",
                           "browseEndpointContextSupportedConfigs": {
                             "browseEndpointContextMusicConfig": {
                               "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -502,8 +460,7 @@
                           "text": "Releases for you"
                         }
                       ]
-                    },
-                    "headerStyle": "MUSIC_CAROUSEL_SHELF_BASIC_HEADER_STYLE_DEFAULT"
+                    }
                   }
                 },
                 "contents": [
@@ -514,9 +471,7 @@
                           "thumbnail": {
                             "thumbnails": [
                               {
-                                "url": "https://yt3.googleusercontent.com/DMgrzZ84TP0DawBf7NwNbqzQg2-TY_prMUPh7WvjTOOPLxyiTryNgzxBFCkyZhKG0H8agCdcwitxSm8=w544-h",
-                                "width": 544,
-                                "height": 544
+                                "url": "https://yt3.googleusercontent.com/DMgrzZ84TP0DawBf7NwNbqzQg2-TY_prMUPh7WvjTOOPLxyiTryNgzxBFCkyZhKG0H8agCdcwitxSm8=w544-h"
                               }
                             ]
                           }
@@ -529,7 +484,6 @@
                             "navigationEndpoint": {
                               "browseEndpoint": {
                                 "browseId": "MPREb_Ol2Ip1ndtbE",
-                                "params": "ggMrGilPTEFLNXV5X2xDOGYyZjRKRURuS0c3ckVqV3gyY3RpVHcwRmZFRVlfcw%3D%3D",
                                 "browseEndpointContextSupportedConfigs": {
                                   "browseEndpointContextMusicConfig": {
                                     "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -566,7 +520,6 @@
                       "navigationEndpoint": {
                         "browseEndpoint": {
                           "browseId": "MPREb_Ol2Ip1ndtbE",
-                          "params": "ggMrGilPTEFLNXV5X2xDOGYyZjRKRURuS0c3ckVqV3gyY3RpVHcwRmZFRVlfcw%3D%3D",
                           "browseEndpointContextSupportedConfigs": {
                             "browseEndpointContextMusicConfig": {
                               "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -596,9 +549,7 @@
                           "thumbnail": {
                             "thumbnails": [
                               {
-                                "url": "https://yt3.googleusercontent.com/enMV5dHAmoFgX5slbLdwBQAIer0DBtjXyLy78KXJVd9EXGN9Fng5bAv9F4Ngqs6E_vLE67AsVNpMYI3CFw=w54",
-                                "width": 544,
-                                "height": 544
+                                "url": "https://yt3.googleusercontent.com/enMV5dHAmoFgX5slbLdwBQAIer0DBtjXyLy78KXJVd9EXGN9Fng5bAv9F4Ngqs6E_vLE67AsVNpMYI3CFw=w54"
                               }
                             ]
                           }
@@ -611,7 +562,6 @@
                             "navigationEndpoint": {
                               "browseEndpoint": {
                                 "browseId": "MPREb_XZksxgkBzjt",
-                                "params": "ggMrGilPTEFLNXV5X2tfbzZPb3Y3MGxhWWx2R1BMaFVTb2xtTlZEWHcya2x6cw%3D%3D",
                                 "browseEndpointContextSupportedConfigs": {
                                   "browseEndpointContextMusicConfig": {
                                     "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -648,7 +598,6 @@
                       "navigationEndpoint": {
                         "browseEndpoint": {
                           "browseId": "MPREb_XZksxgkBzjt",
-                          "params": "ggMrGilPTEFLNXV5X2tfbzZPb3Y3MGxhWWx2R1BMaFVTb2xtTlZEWHcya2x6cw%3D%3D",
                           "browseEndpointContextSupportedConfigs": {
                             "browseEndpointContextMusicConfig": {
                               "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -678,9 +627,7 @@
                           "thumbnail": {
                             "thumbnails": [
                               {
-                                "url": "https://yt3.googleusercontent.com/whUMQo4DlDHvZxb5IDsb0c8I7RJHd9D9VXlAsz9rW2j6_FG7ArN7WAkzjY0aKy9ddcQbYu1R7IOar_Y=w544-h",
-                                "width": 544,
-                                "height": 544
+                                "url": "https://yt3.googleusercontent.com/whUMQo4DlDHvZxb5IDsb0c8I7RJHd9D9VXlAsz9rW2j6_FG7ArN7WAkzjY0aKy9ddcQbYu1R7IOar_Y=w544-h"
                               }
                             ]
                           }
@@ -693,7 +640,6 @@
                             "navigationEndpoint": {
                               "browseEndpoint": {
                                 "browseId": "MPREb_RESNzhN99Di",
-                                "params": "ggMrGilPTEFLNXV5X211dEVRQnFYZVlnb0kyZTVOdXRDYnZ0Tk9QWkdjN2lQUQ%3D%3D",
                                 "browseEndpointContextSupportedConfigs": {
                                   "browseEndpointContextMusicConfig": {
                                     "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -730,7 +676,6 @@
                       "navigationEndpoint": {
                         "browseEndpoint": {
                           "browseId": "MPREb_RESNzhN99Di",
-                          "params": "ggMrGilPTEFLNXV5X211dEVRQnFYZVlnb0kyZTVOdXRDYnZ0Tk9QWkdjN2lQUQ%3D%3D",
                           "browseEndpointContextSupportedConfigs": {
                             "browseEndpointContextMusicConfig": {
                               "pageType": "MUSIC_PAGE_TYPE_ALBUM"
@@ -772,9 +717,7 @@
                           "thumbnail": {
                             "thumbnails": [
                               {
-                                "url": "https://yt3.googleusercontent.com/dNfpEZtqYYsrHaHpSE9ik5vGgUSVLKE5DycRz8VMLdIQV_GYz7GpGUkMnU9I0926zLRQEAIUwdsjYCuG=w544-",
-                                "width": 544,
-                                "height": 544
+                                "url": "https://yt3.googleusercontent.com/dNfpEZtqYYsrHaHpSE9ik5vGgUSVLKE5DycRz8VMLdIQV_GYz7GpGUkMnU9I0926zLRQEAIUwdsjYCuG=w544-"
                               }
                             ]
                           }
@@ -784,7 +727,6 @@
                         {
                           "toggleButtonRenderer": {
                             "isToggled": false,
-                            "isDisabled": false,
                             "defaultIcon": {
                               "iconType": "BOOKMARK_BORDER"
                             },
@@ -811,7 +753,6 @@
                                     },
                                     "button": {
                                       "buttonRenderer": {
-                                        "isDisabled": false,
                                         "text": {
                                           "runs": [
                                             {
@@ -819,18 +760,13 @@
                                             }
                                           ]
                                         },
-                                        "navigationEndpoint": {
-                                          "signInEndpoint": {
-                                            "hack": true
-                                          }
-                                        }
+                                        "navigationEndpoint": {}
                                       }
                                     }
                                   }
                                 }
                               }
-                            },
-                            "toggledAccessibilityData": {}
+                            }
                           }
                         },
                         {
@@ -859,8 +795,7 @@
                                   },
                                   "navigationEndpoint": {
                                     "watchPlaylistEndpoint": {
-                                      "playlistId": "OLAK5uy_nE-SkwNA6lYF99wd-MHzJVqThnUIJGe3I",
-                                      "params": "wAEB8gECKAE%3D"
+                                      "playlistId": "OLAK5uy_nE-SkwNA6lYF99wd-MHzJVqThnUIJGe3I"
                                     }
                                   }
                                 }
@@ -879,8 +814,7 @@
                                   },
                                   "navigationEndpoint": {
                                     "watchPlaylistEndpoint": {
-                                      "playlistId": "RDAMPLOLAK5uy_nE-SkwNA6lYF99wd-MHzJVqThnUIJGe3I",
-                                      "params": "wAEB"
+                                      "playlistId": "RDAMPLOLAK5uy_nE-SkwNA6lYF99wd-MHzJVqThnUIJGe3I"
                                     }
                                   }
                                 }
@@ -907,7 +841,6 @@
                                           }
                                         }
                                       },
-                                      "queueInsertPosition": "INSERT_AFTER_CURRENT_VIDEO",
                                       "commands": [
                                         {
                                           "addToToastAction": {
@@ -975,9 +908,7 @@
                           "thumbnail": {
                             "thumbnails": [
                               {
-                                "url": "https://lh3.googleusercontent.com/uE72emEZFH3TVtCZoIFYKmnf7vsb42RYQxb4X-lonyqPQuS_mLtKpLfBQ5JdHwUijfQo06BtSB7LoQ=w544-h5",
-                                "width": 544,
-                                "height": 544
+                                "url": "https://lh3.googleusercontent.com/uE72emEZFH3TVtCZoIFYKmnf7vsb42RYQxb4X-lonyqPQuS_mLtKpLfBQ5JdHwUijfQo06BtSB7LoQ=w544-h5"
                               }
                             ]
                           }

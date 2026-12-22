@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "මෙනුව සැගවී ඇත, නැවත පෙන්වීමට 'Alt' භාවිතා කරන්න. (මෙනුවේ 'Escape')",
         "message": "මෙනුව සැගවීම සක්‍රීය කර ඇත",
         "title": "මෙනුව සැගවීම සක්‍රීයයි"
       },
@@ -66,16 +65,6 @@
         "detail": "සිදු වූ දේ සම්බන්ධව අපගේ කණගාටුව! කළ යුතු දේ තෝරන්න:",
         "message": "යෙදුම ප්‍රතිචාර නොදක්වයි",
         "title": "වින්ඩෝව ප්‍රතිචාර නොදක්වයි"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "යාවත්කාලීන කිරීම් අක්‍රිය කරන්න",
-          "download": "බාගත කරන්න",
-          "ok": "හරි"
-        },
-        "detail": "නව අනුවාදයක් ඇති අතර එය මෙයින් බාගන්න {{downloadLink}}",
-        "message": "නව අනුවාදයක් ඇත",
-        "title": "යාවත්කාලීන කිරීමක් ඇත"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Always on top කරන්න",
-          "auto-update": "Auto Update කරන්න",
           "hide-menu": {
             "dialog": {
               "message": "Menu එක ඊළඟ වතාවට ආරම්භක වෙලාවේ හෝ hide වෙයි. දැක්වීමට [Alt] හෝ in-app menu එකේ නම් [`] key එක ඔබන්න",
@@ -205,6 +193,5 @@
         "with-song-info": "{{applicationName}}: {{artist}} - {{title}}"
       }
     }
-  },
-  "plugins": {}
+  }
 }

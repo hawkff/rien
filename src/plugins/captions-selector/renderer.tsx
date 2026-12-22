@@ -12,15 +12,7 @@ import type { MusicPlayer } from '@/types/music-player';
 
 export interface LanguageOptions {
   displayName: string;
-  id: string | null;
-  is_default: boolean;
-  is_servable: boolean;
-  is_translateable: boolean;
-  kind: string;
   languageCode: string; // 2 length
-  languageName: string;
-  name: string | null;
-  vss_id: string;
 }
 
 export interface CaptionsSelectorConfig {

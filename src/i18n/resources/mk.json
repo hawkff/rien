@@ -42,12 +42,6 @@
           "wait": "Почекај"
         },
         "title": "Прозорецот не реагира"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Оневозможи Ажурирања",
-          "download": "Преземи"
-        }
       }
     },
     "menu": {

@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "A menü el van rejtve, a megjelenítéshez használd az 'Alt' billentyűt (vagy az 'Escape' billentyűt, ha az alkalmazáson belüli menüt használod)",
         "message": "A menü elrejtése engedélyezve",
         "title": "Menü elrejtése engedélyezve"
       },
@@ -66,16 +65,6 @@
         "detail": "Elnézést a kellemetlenségért! Válaszdd ki mi történjen:",
         "message": "Az alkalmazás nem válaszol",
         "title": "Az ablak nem válaszol"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Frissítések kikapcsolása",
-          "download": "Letöltés",
-          "ok": "OK"
-        },
-        "detail": "Új verzió elérhető, amely letölthető az alábbi linken {{downloadLink}}",
-        "message": "Új verzió áll rendelkezésre",
-        "title": "Frissítés elérhető"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Mindig látható",
-          "auto-update": "Automatikus frissítés",
           "hide-menu": {
             "dialog": {
               "message": "A menü a következő indításnál rejtve lesz, használja az [Alt] billentyűt a megjelenítéséhez (vagy a backtick [`] billentyűt, ha az alkalmazás belső menüjét használja)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Ha egy hirdetés elindul, elnémítja a hangot, és a lejátszási sebességet 16x-ra állítja",
-      "name": "Hirdetésgyorsítás"
-    },
     "album-actions": {
       "description": "Hozzáadja a Tetszik, Nem tetszik és ezek visszavonására szolgáló gombokat, hogy ezeket az összes dalra alkalmazhasd egy lejátszási listán vagy albumban",
       "name": "Album műveletek"
@@ -379,10 +363,6 @@
       "description": "Átlátszóvá és elmosódottá teszi a navigációs sávot",
       "name": "Navigációs sáv elmosása"
     },
-    "bypass-age-restrictions": {
-      "description": "A Music Player korellenőrzését kihagyja, ezáltal nem kel meg erősíteni a zene meghallgatása elött. (Automatikusan megerősítve lesz.)",
-      "name": "Korellenőrzés kihagyása"
-    },
     "captions-selector": {
       "description": "Felirat választó a {{applicationName}} zenékhez",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Óra"
-    },
-    "compact-sidebar": {
-      "description": "Mindig becsukva tartja a bal oldali savót, ahol a Kezdőlap. Felfedezés, Könyvtár és egyebek láthatók. (Amit bármikor ki lehet nyitni)",
-      "name": "Kompakt oldalsáv"
     },
     "crossfade": {
       "description": "Áttünést biztosít a dalok között, ami folytonossá teszi a zenehallgatást anélkül, hogy érezhető lenne a váltás",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Konvetálás: {{percent}}%",
           "converting": "Konvertálás…",
           "done": "Kész: {{filePath}}",
           "download-info": "Letöltés: {{artist}} - {{title}} [{{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Hiba a \"{{author}} - {{title}}\" letöltésekor: {{error}}",
           "folder-already-exists": "A {{playlistFolder}} nevű mappa már létezik",
           "getting-playlist-info": "Lejátszási lista információinak lekérése…",
-          "loading": "Betöltés…",
           "playlist-has-only-one-song": "A lejátszási listában csak egy elem van, letöltés közvetlenül",
           "playlist-id-not-found": "Nem található lejátszási lista azonosítója",
           "playlist-is-empty": "Lejátszási lista üres",
           "playlist-is-mix-or-private": "Hiba a lejátszási lista információinak lekérésekor: győződjön meg róla, hogy nem privát vagy \"Saját egyveleg\" lejátszási lista\n\n{{error}}",
-          "preparing-file": "Fájl előkészítése…",
           "saving": "Mentés…",
           "trying-to-get-playlist-id": "Playlist ID lekérése: {{playlistId}}",
           "video-id-not-found": "Videó nem található",
@@ -570,9 +543,6 @@
         "skip-existing": "Meglévő fájlok kihagyása"
       },
       "name": "Letöltő",
-      "renderer": {
-        "can-not-update-progress": "A haladást nem lehet frissíteni"
-      },
       "templates": {
         "button": "Letöltés"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Zene együtt [Béta]",
       "toast": {
-        "add-song-failed": "Sikertelen volt a dal hozzáadása",
         "closed": "Zene együtt bezárva",
         "disconnected": "Kapcsolat megszakadt a Music Together-el",
         "host-failed": "Sikertelen volt a Zene együtt indítása",
@@ -655,7 +624,6 @@
         "join-failed": "Nem sikerült csatlakozni a Music Together-hez",
         "joined": "Csatlakozott a Music Together-hez",
         "permission-changed": "Music Together engedély megváltoztatva \"{{permission}}\" -re",
-        "remove-song-failed": "A dal eltávolítása sikertelen",
         "user-connected": "{{name}} csatlakozott a Music Together-hez",
         "user-disconnected": "{{name}} elhagyta a Music Together-t"
       }
@@ -671,10 +639,6 @@
           "title": "Következő oldal"
         }
       }
-    },
-    "no-google-login": {
-      "description": "A Bejelentkezés gomb eltávolítása az interfészről (Jobb fentről eltünik a bejelentkezés gomb.)",
-      "name": "Nincs Google bejelentkezés"
     },
     "notifications": {
       "description": "Értesítés megjelenítése, amikor egy dal elindul (interaktív értesítések elérhetők Windows-on)",

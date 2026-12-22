@@ -19,9 +19,9 @@
     "test:debug": "DEBUG='pw:*,-pw:test:protocol' playwright test",
     "build": "electron-vite build && bun run build:native && bun run build:exits && bun run build:cookies",
     "build:native": "bun native/build.ts",
-    "build:exits": "bun build src/proxy-exits/editor.ts --outdir dist/exits --target browser --format iife --minify && cp src/proxy-exits/index.html src/proxy-exits/preload.cjs dist/exits/",
-    "build:cookies": "bun build src/cookie-editor/editor.ts --outdir dist/cookies --target browser --format iife --minify && cp src/cookie-editor/index.html src/cookie-editor/preload.cjs dist/cookies/",
-    "vite:inspect": "bun run clean && electron-vite build --mode development && serve .vite-inspect",
+    "build:exits": "bun build src/proxy-exits/editor.ts --outdir dist/exits --target browser --format iife --minify && cp src/proxy-exits/index.html src/proxy-exits/preload.cjs src/utils/editor-window.css dist/exits/",
+    "build:cookies": "bun build src/cookie-editor/editor.ts --outdir dist/cookies --target browser --format iife --minify && cp src/cookie-editor/index.html src/cookie-editor/preload.cjs src/utils/editor-window.css dist/cookies/",
+    "vite:inspect": "bun run clean && electron-vite build --mode development && bunx serve .vite-inspect",
     "start": "electron-vite preview",
     "start:debug": "ELECTRON_ENABLE_LOGGING=1 bun run start",
     "dev": "bun run build:native && bun run build:exits && bun run build:cookies && NODE_ENV=development NODE_OPTIONS=--enable-source-maps electron-vite dev --watch",
@@ -36,7 +36,6 @@
     "lint": "oxlint --type-aware src",
     "format": "oxfmt --write src",
     "format:check": "oxfmt --check src",
-    "changelog": "bunx auto-changelog",
     "release:linux": "bun run clean && bun run build && electron-builder --linux -p always -c.snap.publish=github",
     "release:mac": "bun run clean && bun run build && electron-builder --mac -p always",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -59,7 +58,7 @@
     "@hono/node-server": "2.1.13",
     "@hono/swagger-ui": "0.6.4",
     "@hono/zod-openapi": "1.6.5",
-    "@indic-transliteration/sanscript": "1.3.3",
+    "@indic-transliteration/sanscript": "2.0.0",
     "@jellybrick/electron-better-web-request": "2.0.0",
     "@jellybrick/mpris-service": "2.2.4",
     "@mdui/icons": "1.0.4",
@@ -87,7 +86,7 @@
     "filenamify": "7.0.3",
     "hanja": "1.1.5",
     "happy-dom": "21.0.4",
-    "hono": "4.13.28",
+    "hono": "5.0.5",
     "howler": "2.2.4",
     "i18next": "27.2.16",
     "keyboardevent-from-electron-accelerator": "2.0.0",
@@ -97,9 +96,7 @@
     "peerjs": "1.5.5",
     "pinyin-pro": "3.29.5",
     "semver": "7.8.6",
-    "serve": "14.2.8",
     "socks": "2.8.11",
-    "solid-element": "1.9.2",
     "solid-floating-ui": "1.0.1",
     "solid-js": "1.9.21",
     "solid-styled-components": "0.28.5",
@@ -113,7 +110,6 @@
     "@electron-toolkit/tsconfig": "2.0.0",
     "@malept/flatpak-bundler": "0.4.0",
     "@playwright/test": "1.66.1",
-    "@stylistic/eslint-plugin": "5.10.0",
     "@total-typescript/ts-reset": "0.6.1",
     "@types/electron-localshortcut": "3.1.3",
     "@types/howler": "2.2.13",
@@ -128,12 +124,10 @@
     "electron-vite": "6.0.0",
     "eslint-plugin-perfectionist": "5.14.0",
     "eslint-plugin-solid": "0.20.1",
-    "glob": "14.0.9",
     "node-gyp": "13.2.0",
     "oxfmt": "0.84.0",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
-    "ts-morph": "28.0.0",
     "typescript": "7.1.2",
     "utf-8-validate": "6.1.0",
     "vite": "8.4.5",
@@ -141,12 +135,6 @@
     "vite-plugin-resolve": "2.5.2",
     "vite-plugin-solid": "2.11.17",
     "ws": "8.23.4"
-  },
-  "auto-changelog": {
-    "hideCredit": true,
-    "package": true,
-    "unreleased": true,
-    "output": "changelog.md"
   },
   "overrides": {
     "vite": "8.4.5",
@@ -159,7 +147,19 @@
     "compression": "1.8.2",
     "toml": "5.0.1",
     "uuid": "13.0.2",
-    "tar": "8.1.8"
+    "tar": "8.1.8",
+    "parse5": "8.1.1",
+    "plist": "5.2.2",
+    "app-builder-lib": {
+      "minimatch": "11.0.21",
+      "semver": "7.8.6"
+    },
+    "eslint": {
+      "minimatch": "11.0.21"
+    },
+    "@eslint/config-array": {
+      "minimatch": "11.0.21"
+    }
   },
   "patchedDependencies": {
     "vudio@2.1.1": "patches/vudio@2.1.1.patch",

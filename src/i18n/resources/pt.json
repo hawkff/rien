@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "O menu está oculto, utilize \"Alt\" para o mostrar (ou \"Escape\" se estiver a utilizar o menu da aplicação)",
         "message": "Ocultar menu está ativado",
         "title": "Ocultar menu ativado"
       },
@@ -66,16 +65,6 @@
         "detail": "Lamentamos o incómodo! Por favor, escolha o que fazer:",
         "message": "A aplicação não está a responder",
         "title": "A janela não está a responder"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Desativar atualizações",
-          "download": "Descarregar",
-          "ok": "Aceitar"
-        },
-        "detail": "Pode descarregar a nova versão em {{downloadLink}}",
-        "message": "Está disponível uma nova versão",
-        "title": "Atualização disponível"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Sempre na frente",
-          "auto-update": "Atualizações automáticas",
           "hide-menu": {
             "dialog": {
               "message": "O menu será ocultado após reiniciar a aplicação. Utilize [Alt] para o mostrar (ou [`] se estiver a utilizar o menu da aplicação)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Se um anúncio for reproduzido, silencia o áudio e define a velocidade de reprodução para 16x",
-      "name": "Acelerador de anúncios"
-    },
     "album-actions": {
       "description": "Adiciona os botões \"Anular Não gosto\", \"Não gosto\", \"Gosto\" e \"Não gosto\" para aplicar a todas as músicas de uma lista de reprodução ou álbum",
       "name": "Ações do álbum"
@@ -379,10 +363,6 @@
       "description": "Torna a barra de navegação transparente e desfocada",
       "name": "Barra de navegação desfocada"
     },
-    "bypass-age-restrictions": {
-      "description": "Ignorar verificação de idade do Music Player",
-      "name": "Ignorar restrições de idade"
-    },
     "captions-selector": {
       "description": "Seletor de legendas para as faixas de áudio do {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Relógio"
-    },
-    "compact-sidebar": {
-      "description": "Utilizar barra lateral no modo compacto",
-      "name": "Barra lateral compacta"
     },
     "crossfade": {
       "description": "Transição entre faixas",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Conversão: {{percent}}%",
           "converting": "A converter…",
           "done": "Concluído: {{filePath}}",
           "download-info": "A descarregar {{artist}} - {{title}} {{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Erro ao descarregar \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "A pasta {{playlistFolder}} já existe",
           "getting-playlist-info": "A obter informações da lista…",
-          "loading": "A carregar…",
           "playlist-has-only-one-song": "A lista de reprodução tem apenas um item, descarregar diretamente",
           "playlist-id-not-found": "Não foi encontrado o ID da lista de reprodução",
           "playlist-is-empty": "Lista de reprodução vazia",
           "playlist-is-mix-or-private": "Erro ao obter as informações da lista: certifique-se de que não é uma lista ou mistura personalizada\n\n{{error}}",
-          "preparing-file": "A preparar ficheiro…",
           "saving": "A guardar…",
           "trying-to-get-playlist-id": "A tentar obter o ID da lista: {{playlistId}}",
           "video-id-not-found": "Vídeo não encontrado",
@@ -570,9 +543,6 @@
         "skip-existing": "Ignorar ficheiros existentes"
       },
       "name": "Descarregador",
-      "renderer": {
-        "can-not-update-progress": "Não é possível atualizar o progresso"
-      },
       "templates": {
         "button": "Descarregar"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Falha ao adicionar música",
         "closed": "Music Together fechado",
         "disconnected": "Music Together desconectado",
         "host-failed": "Falha ao alojar Music Together",
@@ -655,7 +624,6 @@
         "join-failed": "Falha ao entrar em Music Together",
         "joined": "Entrou em Music Together",
         "permission-changed": "A permissão Music Together foi alterada para \"{{permission}}\"",
-        "remove-song-failed": "Falha ao remover música",
         "user-connected": "{{name}} entrou em Music Together",
         "user-disconnected": "{{name}} saiu de Music Together"
       }
@@ -671,10 +639,6 @@
           "title": "Ir para a página seguinte"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Remove os botões de início de sessão Google e as ligações na interface",
-      "name": "Sem acesso Google"
     },
     "notifications": {
       "description": "Mostrar uma notificação ao iniciar a reprodução de uma música (notificações interativas em sistemas Windows)",

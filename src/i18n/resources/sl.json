@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Meni je skrit, pritisni 'Alt' za odpiranje (ali 'Escape' če uporabljaš In-App Meni)",
         "message": "Skriti meni je prižgan",
         "title": "Skrij meni vklopljen"
       },
@@ -66,16 +65,6 @@
         "detail": "Opravičujemo se za nevšečnost! Prosim odločite se kaj narediti:",
         "message": "Aplikacija se ne odziva",
         "title": "Okno se ne odziva"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Izklopi posodobitve",
-          "download": "Prenesi",
-          "ok": "OK"
-        },
-        "detail": "Nova verzija je na voljo, lahko jo naložiš na {{downloadLink}}",
-        "message": "Nova verzija je na voljo",
-        "title": "Posodobitev je na voljo"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Vedno na vrhu",
-          "auto-update": "Avtomatsko posodobi",
           "hide-menu": {
             "dialog": {
               "message": "Meni se bo skrit pri naslednjem zagonu, uporabi [Alt] da se prikaže (ali [`] v meniju aplikacije)",
@@ -214,10 +202,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Če se predvaja oglas se zvok utišja. Prav tako se hitrost predvajanja nastavi na 16 krat",
-      "name": "Pospeševanje oglasov"
-    },
     "album-actions": {
       "description": "Doda Undislike, Dislike, Like, in Unlike gumbe vsem glasbam v seznamu predvajanja ali albumu",
       "name": "Nastavitve albuma"
@@ -330,10 +314,6 @@
       "description": "Naredi navigacijsko vrstico prozorno in zamegljeno",
       "name": "Zameglji navigacijsko vrstico"
     },
-    "bypass-age-restrictions": {
-      "description": "Preskoči YouTubo-vo preverjanje starosti",
-      "name": "Preskoči starostno omejitev"
-    },
     "captions-selector": {
       "description": "Izberi podnapise za {{applicationName}} zvočne posnetke",
       "menu": {
@@ -351,10 +331,6 @@
       "templates": {
         "title": "Odpri izbiro podnapisov"
       }
-    },
-    "compact-sidebar": {
-      "description": "Vedno izberi kompakten način stranske vrstice",
-      "name": "Kompaktna stranska vrstica"
     },
     "crossfade": {
       "description": "Bledenje med pesmimi",
@@ -431,7 +407,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Konverzija: {{percent}}%",
           "converting": "Pretvarjanje…",
           "done": "Končano: {{filePath}}",
           "download-info": "Prenašanje {{artist}} - {{title}} [{{videoId}}",
@@ -442,12 +417,10 @@
           "error-while-downloading": "Napaka pri prenosu \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Ta mapa {{playlistFolder}} že obstaja",
           "getting-playlist-info": "Pridobivam informacije o seznamu…",
-          "loading": "Nalaganje…",
           "playlist-has-only-one-song": "Ta seznam ima samo eno pesem, uporabljam direkten prenos",
           "playlist-id-not-found": "ID seznama ni najden",
           "playlist-is-empty": "Seznam je prazen",
           "playlist-is-mix-or-private": "Napaka v pridobivanju informacij o seznamu: poskrbite da seznam ni zaseben ali \"Mixed for you\" seznam\n\n{{error}}",
-          "preparing-file": "Pripravljanje datoteke…",
           "saving": "Shranjujem…",
           "trying-to-get-playlist-id": "Poizkušam pridobiti ID seznama: {{playlistId}}",
           "video-id-not-found": "Videoposnetek ni najden",
@@ -477,9 +450,6 @@
         "skip-existing": "Preskoči obstoječe datoteke"
       },
       "name": "Prenaševalec",
-      "renderer": {
-        "can-not-update-progress": "Nemorem osvežiti napredka"
-      },
       "templates": {
         "button": "Prenos"
       }
@@ -541,7 +511,6 @@
       },
       "name": "Gkasba Skupaj [Beta]",
       "toast": {
-        "add-song-failed": "Skladba ni bila dodana",
         "closed": "Glasba Skupaj zaprto",
         "disconnected": "Gkasba Skupaj odklopljena",
         "host-failed": "Gkasba Skupaj nisem mogel gostiti",

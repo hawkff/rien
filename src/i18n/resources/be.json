@@ -35,12 +35,6 @@
           "relaunch": "Перазапусціць",
           "wait": "Чакаць"
         }
-      },
-      "update-available": {
-        "buttons": {
-          "download": "Запампаваць",
-          "ok": "Так"
-        }
       }
     },
     "menu": {

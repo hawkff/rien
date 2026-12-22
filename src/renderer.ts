@@ -177,11 +177,9 @@ async function onApiLoaded() {
     }
   });
   window.ipcRenderer.on('peard:update-volume', (_, volume: number) => {
-    const older = document.querySelector<
-      HTMLElement & { updateVolume: (volume: number) => void }
-    >('ytmusic-player-bar');
-    if (older) older.updateVolume(volume);
-    else if (api) setMuteAndVolume(api, volume === 0, volume);
+    // Not through the older bar's updateVolume and onVolumeClick: they put the
+    // site's loudness curve on the volume, so 40 set here would read back as 13
+    if (api) setMuteAndVolume(api, volume === 0, volume);
   });
 
   window.ipcRenderer.on('peard:get-fullscreen', () => {
@@ -196,11 +194,7 @@ async function onApiLoaded() {
   );
 
   window.ipcRenderer.on('peard:toggle-mute', (_) => {
-    const older = document.querySelector<
-      HTMLElement & { onVolumeClick: () => void }
-    >('ytmusic-player-bar');
-    if (older) older.onVolumeClick();
-    else if (api) toggleMute(api);
+    if (api) toggleMute(api);
   });
 
   window.ipcRenderer.on('peard:get-queue', () => {

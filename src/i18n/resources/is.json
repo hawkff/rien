@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Valmyndin er falin, notaðu 'Breytingarlykil' til að sýna hana (eða 'Útfararlykil' ef þú notar valmynd í forriti)",
         "message": "Fela Valmynd er virkjuð",
         "title": "Fela Valmynd Virkjuð"
       },
@@ -66,16 +65,6 @@
         "detail": "Við biðjumst velvirðingar á óþægindunum! vinsamlegast veldu hvað á að gera:",
         "message": "Umsóknin svarar ekki",
         "title": "Gluggi er svarar ekki"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Gera Uppfærslur Óvirkar",
-          "download": "Sækja",
-          "ok": "Í lagi"
-        },
-        "detail": "Ný útgáfa er fáanleg og hægt er að hlaða henni niður á {{downloadLink}}",
-        "message": "Ný útgáfa er fáanleg",
-        "title": "Uppfærsla Fáanleg"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Alltaf á toppnum",
-          "auto-update": "Sjálfvirk Uppfærsla",
           "hide-menu": {
             "dialog": {
               "message": "Valmyndin verður falin við næstu ræsingu, notaðu [Alt] til að sýna hana (eða bakaðu við [`] ef þú notar valmynd í forriti)",
@@ -207,10 +195,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Ef auglýsing spilar slökknar hún á hljóðinu og stillir spilunarhraðann á 16x",
-      "name": "Auglýsingahraða"
-    },
     "album-actions": {
       "description": "Bætir Ódíslika, Mislíkt, Líkt, og Ólíkt til að nota þetta á öll lög á spilunarlista eða albúm",
       "name": "Albúmsaðgerðir"
@@ -323,10 +307,6 @@
       "description": "Gerir leiðsögustikuna gagnsæja og óskýrt",
       "name": "Þoka Leiðsagnarstika"
     },
-    "bypass-age-restrictions": {
-      "description": "Framhjá aldursstaðfestingu Music Player",
-      "name": "Farið Framhjá Aldurstakmörkunum"
-    },
     "captions-selector": {
       "description": "Skjátextavali fyrir {{applicationName}} hljóðrásir",
       "menu": {
@@ -344,10 +324,6 @@
       "templates": {
         "title": "Opnaðu skjátextavali"
       }
-    },
-    "compact-sidebar": {
-      "description": "Stilltu hliðarstikuna alltaf í þétta stillingu",
-      "name": "Fyrirferðarlítillhliðarstika"
     },
     "crossfade": {
       "description": "Krossfæra á milli lög",
@@ -424,7 +400,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Umbreyting: {{percent}}%",
           "converting": "Er að umbreytir…",
           "done": "Búið: {{filePath}}",
           "download-info": "Er að niðurhal {{artist}} - {{title}} [{{videoId}}",
@@ -435,12 +410,10 @@
           "error-while-downloading": "Villa við niðurhal \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Mappan {{playlistFolder}} er þegar til",
           "getting-playlist-info": "Sækir upplýsingar um spilunarlista…",
-          "loading": "Er að hlaða.…",
           "playlist-has-only-one-song": "Spilunarlista hefur aðeins eitt atriði, það er verið að hlaða því niður beint",
           "playlist-id-not-found": "Ekkert auðkenni spilunarlista fannst",
           "playlist-is-empty": "Spilunarlistinn er tómur",
           "playlist-is-mix-or-private": "Villa við að fá upplýsingar um spilunarlista: Gakktu úr skugga um að þetta sé ekki einkaspilunarlisti eða \"Mixað fyrir þig\"\n\n{{error}}",
-          "preparing-file": "Er að undirbúa skrá…",
           "saving": "Er að vista…",
           "trying-to-get-playlist-id": "Er að reyna að fá auðkenni spilunarlista: {{playlistId}}",
           "video-id-not-found": "Myndband fannst ekki",
@@ -470,9 +443,6 @@
         "skip-existing": "Slepptu núverandi skrám"
       },
       "name": "Niðurhalari",
-      "renderer": {
-        "can-not-update-progress": "Ekki er hægt að uppfæra framvindu"
-      },
       "templates": {
         "button": "Sækja"
       }
@@ -534,7 +504,6 @@
       },
       "name": "Tónlist Saman [Prófunarútgáfa]",
       "toast": {
-        "add-song-failed": "Mistókst að bæta við lagi",
         "closed": "Tónlist Saman lokað",
         "disconnected": "Tónlist Saman aftengt",
         "host-failed": "Mistókst að hýsa Tónlist Saman",
@@ -543,7 +512,6 @@
         "join-failed": "Ekki tókst að taka þátt í Tónlist Saman",
         "joined": "Tengd Tónlist Saman",
         "permission-changed": "Tónlist Saman leyfi breytt í \"{{permission}}\"",
-        "remove-song-failed": "Tókst ekki að fjarlægja lag",
         "user-connected": "{{name}} tengd Tónlist Saman",
         "user-disconnected": "{{name}} fór frá Tónlist Saman"
       }
@@ -551,10 +519,6 @@
     "navigation": {
       "description": "Næsta/Til baka leiðsagnarörvar beint samþættar í viðmótinu, eins og í uppáhalds vafranum þínum",
       "name": "Leiðsögn"
-    },
-    "no-google-login": {
-      "description": "Fjarlægðu Google innskráningarhnappa og tengla úr viðmótinu",
-      "name": "Engin Google innskráning"
     },
     "notifications": {
       "description": "Birta tilkynningu þegar lag byrjar að spila (gagnvirkartilkynningar eru fáanlegar á Windows)",

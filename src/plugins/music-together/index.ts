@@ -31,11 +31,8 @@ type RawAccountData = {
     runs: { text: string }[];
   };
   accountPhoto: {
-    thumbnails: { url: string; width: number; height: number }[];
+    thumbnails: { url: string }[];
   };
-  settingsEndpoint: unknown;
-  manageAccountTitle: unknown;
-  trackingParams: string;
   channelHandle: {
     runs: { text: string }[];
   };

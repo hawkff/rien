@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Menuja është e fshehur, përdorni 'Alt' për ta shfaqur (ose 'Escape' nëse përdorni Menunë brenda aplikacionit)",
         "message": "Fshehja e menusë është aktivizuar",
         "title": "Fshih Menunë Aktivizuar"
       },
@@ -66,16 +65,6 @@
         "detail": "Na vjen keq për shqetësimin! Ju lutemi zgjidhni çfarë të bëhet:",
         "message": "Aplikacioni nuk përgjigjet",
         "title": "Dritarja nuk përgjigjet"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Çaktivizo përditësimet",
-          "download": "Shkarko",
-          "ok": "Mirë"
-        },
-        "detail": "Një version i ri është i gatshëm dhe mund të shkarkohet në {{downloadLink}}",
-        "message": "Një version i ri është i gatshëm",
-        "title": "Një përditësim është i gatshëm"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Gjithmonë në krye",
-          "auto-update": "Përditësim Automatik",
           "hide-menu": {
             "dialog": {
               "message": "Menu-ja do të fshihet në nisjen tjetër, përdor [Alt] për ta shfaqur (ose [`] nëse jeni në menu-në)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Nëse luan një reklamë, e hesht zërin dhe e vendos shpejtësinë e luajtjes në 16x",
-      "name": "Përshpejtimi i reklamave"
-    },
     "album-actions": {
       "description": "Shton butonat \"Nuk më pëlqen\", \"Nuk e pëlqej\", \"Pëlqej\" dhe \"E pëlqej\" për t'i zbatuar këto në të gjitha këngët në një playlist ose album",
       "name": "Veprimet e albumit"

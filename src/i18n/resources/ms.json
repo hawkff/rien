@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Menu telah disembunyikan, guna 'Alt' untuk menunjukkannya (atau 'Escape' jika menggunakan In-App Menu)",
         "message": "Sembunyikan Menu telah diaktifkan",
         "title": "Sembunyikan Menu diaktifkan"
       },
@@ -66,16 +65,6 @@
         "detail": "Kami memohon maaf atas kesulitan! sila pilih apa yang perlu dilakukan:",
         "message": "Aplikasi Tidak Responsif",
         "title": "Window Tidak Responsif"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Lumpuhkan Kemas Kini",
-          "download": "Muat Turun",
-          "ok": "OK"
-        },
-        "detail": "Versi baharu kini tersedia dan boleh dimuat turun di {{downloadLink}}",
-        "message": "Versi baharu kini tersedia",
-        "title": "Kemas Kini Tersedia"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Sentiasa di atas",
-          "auto-update": "Kemas Kini Automatik",
           "hide-menu": {
             "dialog": {
               "message": "Menu akan disembunyikan pada pelancaran seterusnya, gunakan [Alt] untuk menunjukkannya (atau backtick [`] jika menggunakan dalam aplikasi-menu)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Jika iklan dimainkan, ia meredamkan audio dan menetapkan kelajuan main semula kepada 16x",
-      "name": "Kelajuan Iklan"
-    },
     "album-actions": {
       "description": "Menambah butang Suka dan Tidak Suka pada semua lagu dalam senarai main atau album",
       "name": "Tindakan Album"
@@ -379,10 +363,6 @@
       "description": "Menjadikan bar navigasi telus dan kabur",
       "name": "Kaburkan Bar navigasi"
     },
-    "bypass-age-restrictions": {
-      "description": "Pintas verifikasi umur Music Player",
-      "name": "Pintas Sekatan Umur"
-    },
     "captions-selector": {
       "description": "Pemilih kapsyen untuk trek audio {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Jam"
-    },
-    "compact-sidebar": {
-      "description": "Sentiasa tetapkan bar sisi dalam mod padat",
-      "name": "Bar Sisi Padat"
     },
     "crossfade": {
       "description": "Pudar silang antara lagu",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Penukaran: {{percent}}%",
           "converting": "Menukarkan…",
           "done": "Selesai: {{filePath}}",
           "download-info": "Memuat turun {{artist}} - {{title}} [{{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Gagal memuat turun \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Folder {{playlistFolder}} sudah ada",
           "getting-playlist-info": "Mendapatkan maklumat senarai main…",
-          "loading": "Memuat…",
           "playlist-has-only-one-song": "Senarai main hanya mempunyai satu item, memuat turunnya terus",
           "playlist-id-not-found": "ID senarai main tidak dijumpai",
           "playlist-is-empty": "Senarai main kosong",
           "playlist-is-mix-or-private": "Ralat dalam mendapatkan senarai info main: pastikan ia tidak peribadi atau di dalam senarai main \"Campuran untuk anda\"\n\n{{error}}",
-          "preparing-file": "Menyediakan fail…",
           "saving": "Menyimpan…",
           "trying-to-get-playlist-id": "Mencuba untuk mendapatkan ID senarai main: {{playlistId}}",
           "video-id-not-found": "Video tidak dijumpai",
@@ -570,9 +543,6 @@
         "skip-existing": "Langkau fail sedia ada"
       },
       "name": "Pemuat turun",
-      "renderer": {
-        "can-not-update-progress": "Tidak boleh memuat turun perkembangan"
-      },
       "templates": {
         "button": "Memuat turun"
       }
@@ -645,7 +615,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Gagal menambah lagu",
         "closed": "Music Together ditutup",
         "disconnected": "Music Together terputus",
         "host-failed": "Gagal untuk menjadi hos Music Together",
@@ -655,9 +624,6 @@
     },
     "navigation": {
       "name": "Navigasi"
-    },
-    "no-google-login": {
-      "name": "Tiada Log masuk Google"
     },
     "notifications": {
       "description": "Papar notifikasi apabila lagu mula bermain( notifikasi interaktif tersedia di Windows)",

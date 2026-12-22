@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Meniu yra paslėpta, naudokite 'Alt', kad ją parodyti (arba 'Escape' jei naudojama programos meniu)",
         "message": "„Paslėpti Meniu“ yra įjungta",
         "title": "Įjungta „Paslėpti Meniu“"
       },
@@ -66,16 +65,6 @@
         "detail": "Mes apgailestaujame dėl nepatogumų! Prašome pasirinkti ką daryti:",
         "message": "Programa Neatsako",
         "title": "Langas Neatsako"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Išjungti Atnaujinimus",
-          "download": "Atsisiųsti",
-          "ok": "Gerai"
-        },
-        "detail": "Nauja versija yra prieinama ir gali būti atsisiųsta {{downloadLink}}",
-        "message": "Nauja versija yra prieinama",
-        "title": "Prieinamas Atnaujinimas"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Visada viršuje",
-          "auto-update": "Automatinis Atnaujinimas",
           "hide-menu": {
             "dialog": {
               "message": "Meniu bus paslėpta per kitą paleidimą, naudokite [Alt], kad ją parodyti (arba kairinio kirčio ženklą [`] jei naudojama programos meniu)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Jeigu gros reklama, įrašo garsas bus išjungtas ir pagreitintas 16x",
-      "name": "Reklamos Pagreitinimas"
-    },
     "album-actions": {
       "description": "Prideda mygtukus pažymėti „Nepatinka“, „Patinka“, „Atžymėti Nepatinka“ bei „Atžymėti Patinka“ visas dainas grojaraštyje arba albume",
       "name": "Albumo Veiksmai"
@@ -379,10 +363,6 @@
       "description": "Padaro navigacijos lentą permatomą ir susiliejusią",
       "name": "Sulieti Navigacijos Lentą"
     },
-    "bypass-age-restrictions": {
-      "description": "Apeiti muzikos grotuvo amžiaus patikrinimą",
-      "name": "Apeiti Amžiaus Apribojimus"
-    },
     "captions-selector": {
       "description": "„{{applicationName}}“ Garso takelių antraščių parinkiklis",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Laikrodis"
-    },
-    "compact-sidebar": {
-      "description": "Visada nustatyti šoninę juostą kompaktiniame rėžime",
-      "name": "Kompaktinė šoninė juosta"
     },
     "crossfade": {
       "description": "Perliejimas tarp dainų",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Konversija: {{percent}}%",
           "converting": "Konvertuojama…",
           "done": "Baigta: {{filePath}}",
           "download-info": "Atsiunčiama {{artist}} - {{title}} {{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Klaida atsisiunčiant „{{author}} - {{title}}“: {{error}}",
           "folder-already-exists": "Aplankas {{playlistFolder}} jau egzistuoja",
           "getting-playlist-info": "Gaunama grojaraščio informacija…",
-          "loading": "Kraunama…",
           "playlist-has-only-one-song": "Grojaraštis turi tik vieną elementą, jis atsisiunčiamas tiesiogiai",
           "playlist-id-not-found": "Grojaraščio ID nerastas",
           "playlist-is-empty": "Grojaraštis yra tuščias",
           "playlist-is-mix-or-private": "Klaida gaunant grojaraščio informaciją: Pasitikrink, ar jis nėra privatus ar \"Surinkta specialiai jums\" grojaraštis\n\n{{error}}",
-          "preparing-file": "Failas ruošiamas…",
           "saving": "Išsaugoma…",
           "trying-to-get-playlist-id": "Bandoma gauti grojaraščio ID: {{playlistId}}",
           "video-id-not-found": "Vaizdo įrašas nerastas",
@@ -570,9 +543,6 @@
         "skip-existing": "Praleisti egzistuojančius failus"
       },
       "name": "Atsiuntėjas",
-      "renderer": {
-        "can-not-update-progress": "Nepavyko atnaujinti eigos"
-      },
       "templates": {
         "button": "Atsisiųsti"
       }
@@ -646,7 +616,6 @@
       },
       "name": "„Muzika Kartu“ [Beta]",
       "toast": {
-        "add-song-failed": "Nepavyko pridėti dainos",
         "closed": "„Muzika Kartu“ uždaryta",
         "disconnected": "„Muzika Kartu“ atsijungė",
         "host-failed": "Nepavyko surengti „Muzika Kartu“",
@@ -655,7 +624,6 @@
         "join-failed": "Nepavyko prisijungti prie „Muzika Kartu“",
         "joined": "Prisijungta prie „Muzika Kartu“",
         "permission-changed": "„Muzika Kartu“ leidimas pakeistas į „{{permission}}“",
-        "remove-song-failed": "Nepavyko pašalinti dainos",
         "user-connected": "{{name}} prisijungė prie „Muzika Kartu“",
         "user-disconnected": "{{name}} išėjo iš „Muzika Kartu“"
       }
@@ -671,10 +639,6 @@
           "title": "Eiti į kitą puslapį"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Pašalinti „Google“ prisijungimo mygtukus ir nuorodas iš sąsajos",
-      "name": "Be „Google“ Prisijungimo"
     },
     "notifications": {
       "description": "Rodyti pranešimą, kai pradeda groti daina (interaktyvūs pranešimai pasiekiami sistemoje „Windows“)",

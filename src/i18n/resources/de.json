@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Das Menü ist versteckt, nutze 'Alt', um es zu aufzurufen (oder 'Escape' beim Verwenden des In-App-Menüs)",
         "message": "Menü verstecken ist aktiviert",
         "title": "Menü verstecken aktiviert"
       },
@@ -66,16 +65,6 @@
         "detail": "Wir entschuldigen uns für die Unannehmlichkeiten! Bitte entscheide, was du tun möchtest:",
         "message": "Die Anwendung reagiert nicht",
         "title": "Fenster reagiert nicht"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Aktualisierungen deaktivieren",
-          "download": "Herunterladen",
-          "ok": "OK"
-        },
-        "detail": "Eine neue Version ist verfügbar und kann unter {{downloadLink}} heruntergeladen werden",
-        "message": "Eine neue Version ist verfügbar",
-        "title": "Aktualisierung verfügbar"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Immer im Vordergrund",
-          "auto-update": "Automatisch Aktualisieren",
           "hide-menu": {
             "dialog": {
               "message": "Menü wird beim nächsten Start versteckt, verwende [Alt], um es zu zeigen (oder Backtick [`], wenn du das In-App-Menü benutzt)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Wenn eine Werbung spielt, stummt es das Audio und setzt die Wiedergabegeschwindigkeit auf 16x",
-      "name": "Werbungsbeschleunigung"
-    },
     "album-actions": {
       "description": "Fügt Undislike, Dislike, Like und Unlike-Knöpfe hinzu, welche sich auf alle Lieder in einer Playlist oder Album auswirken",
       "name": "Album-Aktionen"
@@ -379,10 +363,6 @@
       "description": "Macht Navigationsleiste durchsichtig und unscharf",
       "name": "Verschwommene Navigationsleiste"
     },
-    "bypass-age-restrictions": {
-      "description": "Music Player Altersbestätigung umgehen",
-      "name": "Altersbeschränkungen umgehen"
-    },
     "captions-selector": {
       "description": "Untertitelwähler für {{applicationName}}-Audio-Lieder",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Uhr"
-    },
-    "compact-sidebar": {
-      "description": "Seitenleiste immer in den kompakten Modus setzen",
-      "name": "Kompakte Seitenleiste"
     },
     "crossfade": {
       "description": "Übergang zwischen Liedern",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Konvertieren: {{percent}}%",
           "converting": "Konvertiere…",
           "done": "Abgeschlossen: {{filePath}}",
           "download-info": "Lade {{artist}} - {{title}} [{{videoId}} herunter",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Fehler beim Herunterladen \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Der Ordner {{playlistFolder}} existiert bereits",
           "getting-playlist-info": "Hole Playlist-Informationen…",
-          "loading": "Lade…",
           "playlist-has-only-one-song": "Playlist hat nur ein Element, wird direkt heruntergeladen",
           "playlist-id-not-found": "Keine Playlist-ID gefunden",
           "playlist-is-empty": "Playlist ist leer",
           "playlist-is-mix-or-private": "Fehler beim Sammeln der Playlist-Informationen: stelle sicher, dass es keine private oder \"Mixed for you\"-Playlist ist\n\n{{error}}",
-          "preparing-file": "Bereite Datei vor…",
           "saving": "Speichere…",
           "trying-to-get-playlist-id": "Versuche Playlist-ID zu bekommen: {{playlistId}}",
           "video-id-not-found": "Video nicht gefunden",
@@ -570,9 +543,6 @@
         "skip-existing": "Vorhandene Dateien überspringen"
       },
       "name": "Downloader",
-      "renderer": {
-        "can-not-update-progress": "Fortschritt kann nicht aktualisiert werden"
-      },
       "templates": {
         "button": "Herunterladen"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Song hinzufügen gescheitert",
         "closed": "Music Together geschlossen",
         "disconnected": "Verbindung zu Music Together getrennt",
         "host-failed": "Hosten von Music Together gescheitert",
@@ -655,7 +624,6 @@
         "join-failed": "Beitreten zu Music Together gescheitert",
         "joined": "Music Together beigetreten",
         "permission-changed": "Music Together-Berechtigung zu \"{{permission}}\" geändert",
-        "remove-song-failed": "Entfernen des Liedes gescheitert",
         "user-connected": "{{name}} ist Music Together beigetreten",
         "user-disconnected": "{{name}} hat Music Together verlassen"
       }
@@ -671,10 +639,6 @@
           "title": "Zur nächsten Seite gehen"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Googles Anmelden-Knöpfe und -Links von der Oberfläche entfernen",
-      "name": "Keine Google-Anmeldung"
     },
     "notifications": {
       "description": "Zeige eine Benachrichtigung, wenn ein Lied beginnt zu spielen (interaktive Benachrichtigungen sind unter Windows verfügbar)",

@@ -206,20 +206,6 @@ export class VolumeFader {
   }
 
   /**
-   * Stop the update cycle.
-   * (interrupting any fade)
-   *
-   * @return {Object} VolumeFader instance for chaining
-   */
-  stop() {
-    // Set fader to be inactive
-    this.active = false;
-
-    // Return instance for chaining
-    return this;
-  }
-
-  /**
    * Set fade duration.
    * (used for future calls to fadeTo)
    *
@@ -282,11 +268,7 @@ export class VolumeFader {
     return this;
   }
 
-  // Convenience shorthand methods for common fades
-  fadeIn(callback: () => void) {
-    this.fadeTo(1, callback);
-  }
-
+  // Convenience shorthand for a common fade
   fadeOut(callback: () => void) {
     this.fadeTo(0, callback);
   }
@@ -381,7 +363,3 @@ export class VolumeFader {
     return Math.max(1 + input / dynamicRange, 0);
   }
 }
-
-export default {
-  VolumeFader,
-};

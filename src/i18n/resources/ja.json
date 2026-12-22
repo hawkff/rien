@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "メニューは非表示です。'Alt'で表示します。(アプリ内メニューには'Escape'を使用します)",
         "message": "メニューの非表示が有効です",
         "title": "メニューの非表示が有効"
       },
@@ -66,16 +65,6 @@
         "detail": "ご不便をおかけして申し訳ございません! 何をするか選んでください:",
         "message": "アプリケーションは応答していません",
         "title": "ウィンドウが応答していません"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "アップデートを無効化",
-          "download": "ダウンロード",
-          "ok": "OK"
-        },
-        "detail": "新しいバージョンが利用可能です。{{downloadLink}} からダウンロードできます",
-        "message": "新しいバージョンが利用可能",
-        "title": "アップデートが利用可能"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "常に最前面に表示",
-          "auto-update": "自動アップデート",
           "hide-menu": {
             "dialog": {
               "message": "メニューは次の起動から非表示になります。表示するには[Alt]キーを使用します (in-app-menuを使用している場合は[`]を使用します)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "広告が再生されると、自動的にミュートされ、再生速度が16倍に設定されます",
-      "name": "広告のスピードを上げる"
-    },
     "album-actions": {
       "description": "「Undislike（嫌いではない）」「Dislike（嫌い）」「Like（好き）」「Unlike（好きではない）」ボタンを追加し、プレイリストやアルバム内のすべての曲にこれらを適用します",
       "name": "アルバムアクション"
@@ -379,10 +363,6 @@
       "description": "ナビゲーションバーを透明かつぼやけにします",
       "name": "ナビゲーションバーの曇り効果"
     },
-    "bypass-age-restrictions": {
-      "description": "音楽プレーヤーの年齢確認をバイパスする",
-      "name": "年齢制限迂回"
-    },
     "captions-selector": {
       "description": "{{applicationName}}トラック用字幕選択機",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "時計"
-    },
-    "compact-sidebar": {
-      "description": "サイドバーを常にコンパクトモードに設定します",
-      "name": "コンパクトなサイドバー"
     },
     "crossfade": {
       "description": "曲の間にクロスフェード効果を適用します",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "変換：{{percent}}％",
           "converting": "変換中…",
           "done": "完了：{{filePath}}",
           "download-info": "{{artist}}ー{{title}} {{videoId}} をダウンロード中",
@@ -535,12 +510,10 @@
           "error-while-downloading": "\"{{author}}ー{{title}}\"ダウンロード中にエラー発生：{{error}}",
           "folder-already-exists": "フォルダー {{playlistFolder}}が既に存在します",
           "getting-playlist-info": "プレイリスト情報を取得中…",
-          "loading": "ロード中…",
           "playlist-has-only-one-song": "プレイリストに１曲しかありません。直接ダウンロードします",
           "playlist-id-not-found": "プレイリストIDが見つかりません",
           "playlist-is-empty": "プレイリストは空です",
           "playlist-is-mix-or-private": "プレイリスト情報をダウンロード中にエラーが発生しました: プレイリストが非公開ではないこと、\"Mixed for you\"ではないことを確認してください\n\n{{error}}",
-          "preparing-file": "ファイルを準備中…",
           "saving": "保存中…",
           "trying-to-get-playlist-id": "プレイリストIDを取得中：{{playlistId}}",
           "video-id-not-found": "動画が見つかりません",
@@ -570,9 +543,6 @@
         "skip-existing": "存在するファイルをスキップ"
       },
       "name": "ダウンローダー",
-      "renderer": {
-        "can-not-update-progress": "進捗を更新できません"
-      },
       "templates": {
         "button": "ダウンロード"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Music Together [ベータ]",
       "toast": {
-        "add-song-failed": "曲の追加に失敗しました",
         "closed": "Music Together が閉じられました",
         "disconnected": "Music Together が切断されました",
         "host-failed": "Music Together のホストに失敗しました",
@@ -655,7 +624,6 @@
         "join-failed": "Music Together に参加出来ませんでした",
         "joined": "Music Together に参加しました",
         "permission-changed": "Music Togetherの権限が \"{{permission}}\" に変更されました",
-        "remove-song-failed": "曲の削除に失敗しました",
         "user-connected": "{{name}} がMusic Togetherに参加しました",
         "user-disconnected": "{{name}} がMusic Togetherを退出しました"
       }
@@ -671,10 +639,6 @@
           "title": "次のページに進みます"
         }
       }
-    },
-    "no-google-login": {
-      "description": "インターフェースからGoogleのログインボタンとリンクを削除",
-      "name": "No Google Login"
     },
     "notifications": {
       "description": "曲の再生開始時に通知を表示する(Windowsではインタラクティブ通知が利用可能)",

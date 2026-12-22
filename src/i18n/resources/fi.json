@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Valikko on piilotettu, avaa valikko uudestaan painamalla \"Alt\" näppäintä tai \"Escape\" näppäintä",
         "message": "Valikon piilotus on nyt päällä",
         "title": "Piilota valikko päällä"
       },
@@ -66,16 +65,6 @@
         "detail": "Pahoittelemme häiriötä! ole hyvä ja valitse mitä teet:",
         "message": "Sovellus ei ole saataville eli tapahtui virhe",
         "title": "Ikkuna ei vastaa"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Poista päivitykset käytöstä",
-          "download": "Lataa",
-          "ok": "Selvä"
-        },
-        "detail": "Uusin versio sovelluksesta on nyt saatavilla, lataa se tästä {{downloadLink}}",
-        "message": "Uusin versio on nyt saatavilla",
-        "title": "Päivitys saatavilla"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Aina päällä",
-          "auto-update": "Automaattisest päivitykset",
           "hide-menu": {
             "dialog": {
               "message": "Valikko piilotetaan seuraavan käynnistyksen yhteydessä. Saat sen päälle painamalla [Alt] näppäintä (tai merkitse takaisin [`], jos käytät sovelluksen sisäistä valikkoa)",
@@ -214,10 +202,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Jos mainos toistuu, mykistä ääni ja aseta toistonopeus 16x:een",
-      "name": "Mainoksen nopeutus"
-    },
     "album-actions": {
       "description": "Lisää tykkäysnappulat, joilla voit lisätä tai poistaa tykkäyksiä kerralla kaikille soittolistan tai albumin kappaleille",
       "name": "Albumin Toiminnot"
@@ -361,10 +345,6 @@
       "description": "Tekee siirtymäpalkista läpikuultavan ja sumean",
       "name": "Sumenna Siirtymäpalkki"
     },
-    "bypass-age-restrictions": {
-      "description": "Ohita Music Player iän vahvistus",
-      "name": "Ohita Ikään Perustuvat Rajoitukset"
-    },
     "captions-selector": {
       "description": "{{applicationName}} ääniraitojen tekstitysten valitsin",
       "menu": {
@@ -387,10 +367,6 @@
         "caption-disabled": "Tekstitykset pois päältä",
         "no-captions": "Tekstityksiä ei ole saatavilla tälle kappaleelle"
       }
-    },
-    "compact-sidebar": {
-      "description": "Asettaa sivupalkin aina kompaktiin tilaan",
-      "name": "Kompakti sivupalkki"
     },
     "crossfade": {
       "description": "Ristihäivytä kappaleet",
@@ -467,7 +443,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Muunnetaan: {{percent}}%",
           "converting": "Muuntaa…",
           "done": "Valmis: {{filePath}}",
           "download-info": "Ladataan {{artist}} -{{title}} [{{videoId}}",
@@ -478,12 +453,10 @@
           "error-while-downloading": "Virhe ladattaessa \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Kansio {{playlistFolder}} on jo olemassa",
           "getting-playlist-info": "Haetaan soittolistan tietoja…",
-          "loading": "Ladataan…",
           "playlist-has-only-one-song": "Soittolistalla on vain yksi kappale, se ladataan suoraan",
           "playlist-id-not-found": "Soittolistan tunnistetta ei löytynyt",
           "playlist-is-empty": "Soittolista on tyhjä",
           "playlist-is-mix-or-private": "Virhe haettaessa soittolista tietoja: varmista ettei soittolista ole yksityinen tai \"Miksattu sinulle\" soittolista\n\n{{error}}",
-          "preparing-file": "Valmistellaan tiedostoa…",
           "saving": "Tallennetaan…",
           "trying-to-get-playlist-id": "Yritetään hakea soittolistan tunnistetta: {{playlistId}}",
           "video-id-not-found": "Videota ei löytynyt",
@@ -513,9 +486,6 @@
         "skip-existing": "Ohita olemassa olevat tiedostot"
       },
       "name": "Lataaja",
-      "renderer": {
-        "can-not-update-progress": "Edistystä ei voida päivittää"
-      },
       "templates": {
         "button": "Lataa"
       }
@@ -589,7 +559,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Kappaleen lisääminen epäonnistui",
         "closed": "Music Together suljettu",
         "disconnected": "\"Music Together\" yhteys katkaistu",
         "host-failed": "Music Together -istunnon isännöinti epäonnistui",
@@ -598,7 +567,6 @@
         "join-failed": "Music Together -istuntoon liittyminen epäonnistui",
         "joined": "Liityttiin Music Together -istuntoon",
         "permission-changed": "Music Together -istunnon oikeuksia muutettiin \"{{permission}}\"",
-        "remove-song-failed": "Kappaleen poistaminen epäonnistui",
         "user-connected": "{{name}} liittyi Music Together -istuntoon",
         "user-disconnected": "{{name}} poistui Music Together -istunnosta"
       }
@@ -614,10 +582,6 @@
           "title": "Siirry seuraavalle sivulle"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Poista Googlen kirjautumispainikkeet ja linkit käyttöliittymästä",
-      "name": "Ei Google kirjautumista"
     },
     "notifications": {
       "description": "Näytä ilmoitus, kun kappale alkaa soida (interaktiiviset ilmoitukset ovat käytettävissä Windowsilla)",

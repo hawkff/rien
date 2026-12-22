@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Izvēlne ir noslēpta, izmantojiet 'Alt' lai to parādītu (vai 'Escape' ja izmanto lietotnes iekšējo izvēlni)",
         "message": "Izvēlnes noslēpšana ir ieslēgta",
         "title": "Izvēlnes noslēpšana ieslēgta"
       },
@@ -66,16 +65,6 @@
         "detail": "Atvainojamies par neērtībām! Lūdzu izvēlaties ko darīt:",
         "message": "Lietotne neatbild",
         "title": "Logs neatbild"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Izslēgt atjauninājumus",
-          "download": "Lejupielādēt",
-          "ok": "OK"
-        },
-        "detail": "Jauna versija ir pieejama, un var tikt lejupielādēta šeit {{downloadLink}}",
-        "message": "Pieejama jauna versija",
-        "title": "Pieejams atjauninājums"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Vienmēr priekšā",
-          "auto-update": "Automātiski atjauninājumi",
           "hide-menu": {
             "dialog": {
               "message": "Izvēlne tiks paslēpta kad palaidīsiet letotni atkal, izmantojiet [Alt] lai parādīt to (vai [`] ja izmantojiet lietotnes iekšējo izvēlni)",
@@ -214,10 +202,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Ja reklāma atskaņojas, tad skaņa izlēdzas, un ātrums pārslēdzas uz 16x",
-      "name": "Reklāmu paātrinājums"
-    },
     "album-actions": {
       "description": "Pievieno Undislike, Dislike, Like, un Unlike pogas lai izdarītu to visām dziesmām Mūzikas sarakstā vai albumā",
       "name": "Darbības ar Albumu"
@@ -361,10 +345,6 @@
       "description": "Taisa navigāzijas joslu caurspīdīgu un izplūdušu",
       "name": "Izplūdusi Navigācijas Josla"
     },
-    "bypass-age-restrictions": {
-      "description": "Apiet Music Player vecuma pārbaudi",
-      "name": "Apiet Vecuma Ierobežojumus"
-    },
     "captions-selector": {
       "description": "Subtitru izvēlne priekš {{applicationName}} audio ceļiem",
       "menu": {
@@ -387,10 +367,6 @@
         "caption-disabled": "Subtitri izslēgti",
         "no-captions": "Subtitri nav pieejami priekš šīs dziesmas"
       }
-    },
-    "compact-sidebar": {
-      "description": "Vienmēr iestatīt malējo paneli kompaktajā režīmā",
-      "name": "Kompakts malējais panelis"
     },
     "crossfade": {
       "description": "Maiga pāreja starp dziesmām",
@@ -487,7 +463,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Konvertēšana: {{percent}}%",
           "converting": "Konvertēšana…",
           "done": "Pabeigts: {{filePath}}",
           "download-info": "Lejupielādē {{artist}} - {{title}}{{videoId}}",
@@ -498,12 +473,10 @@
           "error-while-downloading": "Kļūda lejuplādējot \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Mape {{playlistFolder}} jau eksistē",
           "getting-playlist-info": "Tiek iegūta atskaņošanas saraksta informācija…",
-          "loading": "Ielādē…",
           "playlist-has-only-one-song": "Sarakstā ir tikai viena dziesma, tā tiek lejupielādēta uzreiz",
           "playlist-id-not-found": "Neizdevās atrast atskaņošanas saraksta ID",
           "playlist-is-empty": "Atskaņošanas saraksts ir tukšs",
           "playlist-is-mix-or-private": "Neizdevās iegūt atskaņošanas saraksta informāciju: pārliecinieties, ka tas nav privāts vai \"Jums izveidotā izlase\" saraksts.\n\n{{error}}",
-          "preparing-file": "Faila sagatavošana…",
           "saving": "Saglabāšana…",
           "trying-to-get-playlist-id": "Mēģinu iegūt atskaņošanas saraksta ID: {{playlistId}}",
           "video-id-not-found": "Video nav atrasts",
@@ -533,9 +506,6 @@
         "skip-existing": "Izlaist esošos failus"
       },
       "name": "Lejupielādētājs",
-      "renderer": {
-        "can-not-update-progress": "Nevar atjaunināt progresu"
-      },
       "templates": {
         "button": "Lejupielādēt"
       }
@@ -609,7 +579,6 @@
       },
       "name": "Mūzika Kopā [Beta]",
       "toast": {
-        "add-song-failed": "Neizdevās pievienot dziesmu",
         "closed": "Mūzika Kopā slēgta",
         "disconnected": "Mūzika Kopā atvienota",
         "host-failed": "Neizdevās uzsākt Mūziku Kopā"

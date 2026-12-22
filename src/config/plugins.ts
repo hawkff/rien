@@ -57,10 +57,6 @@ export function setMenuOptions<T>(
   }
 }
 
-export function getOptions<T>(plugin: string): T {
-  return (store.get('plugins') as Record<string, T>)[plugin];
-}
-
 export function enable(plugin: string) {
   setMenuOptions(plugin, { enabled: true }, []);
 }

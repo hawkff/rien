@@ -14,7 +14,6 @@
     "node_modules/",
     "coverage/",
     "bun.lock",
-    "changelog.md",
     "**/*.d.ts",
     "src/plugins/performance-improvement/scripts/**/*.js"
   ]

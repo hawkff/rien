@@ -44,24 +44,18 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://example.invalid/image-15.jpg",
-                                      "width": 210,
-                                      "height": 210
+                                      "url": "https://example.invalid/image-15.jpg"
                                     }
                                   ]
-                                },
-                                "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_UNSPECIFIED",
-                                "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_ASPECT_FILL"
+                                }
                               }
                             },
-                            "aspectRatio": "MUSIC_TWO_ROW_ITEM_THUMBNAIL_ASPECT_RATIO_SQUARE",
                             "title": {
                               "runs": [
                                 {
                                   "text": "Text 63",
                                   "navigationEndpoint": {
                                     "createPlaylistEndpoint": {
-                                      "params": "token-70",
                                       "createPlaylistDialog": {
                                         "createPlaylistDialogRenderer": {
                                           "dialogTitle": {
@@ -71,7 +65,6 @@
                                               }
                                             ]
                                           },
-                                          "titlePlaceholder": "Title",
                                           "privacyOption": {
                                             "dropdownRenderer": {
                                               "entries": [
@@ -84,8 +77,6 @@
                                                         }
                                                       ]
                                                     },
-                                                    "isSelected": true,
-                                                    "int32Value": 1,
                                                     "icon": {
                                                       "iconType": "PRIVACY_PUBLIC"
                                                     },
@@ -107,8 +98,6 @@
                                                         }
                                                       ]
                                                     },
-                                                    "isSelected": false,
-                                                    "int32Value": 2,
                                                     "icon": {
                                                       "iconType": "LINK"
                                                     },
@@ -130,8 +119,6 @@
                                                         }
                                                       ]
                                                     },
-                                                    "isSelected": false,
-                                                    "int32Value": 0,
                                                     "icon": {
                                                       "iconType": "LOCK"
                                                     },
@@ -144,14 +131,11 @@
                                                     }
                                                   }
                                                 }
-                                              ],
-                                              "label": "Text 70"
+                                              ]
                                             }
                                           },
                                           "cancelButton": {
                                             "buttonRenderer": {
-                                              "style": "STYLE_LIGHT_TEXT",
-                                              "isDisabled": false,
                                               "text": {
                                                 "runs": [
                                                   {
@@ -163,8 +147,6 @@
                                           },
                                           "createButton": {
                                             "buttonRenderer": {
-                                              "style": "STYLE_PRIMARY",
-                                              "isDisabled": false,
                                               "text": {
                                                 "runs": [
                                                   {
@@ -176,16 +158,9 @@
                                           },
                                           "playlistCollaborateToggle": {
                                             "switchListItemViewModel": {
-                                              "title": {
-                                                "content": "Collaborate"
-                                              },
-                                              "isDisabled": false,
-                                              "a11yLabelSwitchedOn": "Text 73",
-                                              "a11yLabelSwitchedOff": "Text 74"
+                                              "title": {}
                                             }
                                           },
-                                          "createPlaylistParamsCollaborationEnabled": "Text 75",
-                                          "createPlaylistParamsCollaborationDisabled": "Text 76",
                                           "errorMessages": [
                                             {
                                               "type": "CREATE_PLAYLIST_DIALOG_FIELD_ERROR_MESSAGE_TYPE_VISIBILITY_INVALID",
@@ -198,8 +173,7 @@
                                                     "text": "Text 78",
                                                     "navigationEndpoint": {
                                                       "urlEndpoint": {
-                                                        "url": "https://example.invalid/image-16.jpg",
-                                                        "target": "TARGET_NEW_WINDOW"
+                                                        "url": "https://example.invalid/image-16.jpg"
                                                       }
                                                     }
                                                   }
@@ -217,7 +191,6 @@
                             "subtitle": {},
                             "navigationEndpoint": {
                               "createPlaylistEndpoint": {
-                                "params": "token-70",
                                 "createPlaylistDialog": {
                                   "createPlaylistDialogRenderer": {
                                     "dialogTitle": {
@@ -227,7 +200,6 @@
                                         }
                                       ]
                                     },
-                                    "titlePlaceholder": "Title",
                                     "privacyOption": {
                                       "dropdownRenderer": {
                                         "entries": [
@@ -240,8 +212,6 @@
                                                   }
                                                 ]
                                               },
-                                              "isSelected": true,
-                                              "int32Value": 1,
                                               "icon": {
                                                 "iconType": "PRIVACY_PUBLIC"
                                               },
@@ -263,8 +233,6 @@
                                                   }
                                                 ]
                                               },
-                                              "isSelected": false,
-                                              "int32Value": 2,
                                               "icon": {
                                                 "iconType": "LINK"
                                               },
@@ -286,8 +254,6 @@
                                                   }
                                                 ]
                                               },
-                                              "isSelected": false,
-                                              "int32Value": 0,
                                               "icon": {
                                                 "iconType": "LOCK"
                                               },
@@ -300,14 +266,11 @@
                                               }
                                             }
                                           }
-                                        ],
-                                        "label": "Text 70"
+                                        ]
                                       }
                                     },
                                     "cancelButton": {
                                       "buttonRenderer": {
-                                        "style": "STYLE_LIGHT_TEXT",
-                                        "isDisabled": false,
                                         "text": {
                                           "runs": [
                                             {
@@ -319,8 +282,6 @@
                                     },
                                     "createButton": {
                                       "buttonRenderer": {
-                                        "style": "STYLE_PRIMARY",
-                                        "isDisabled": false,
                                         "text": {
                                           "runs": [
                                             {
@@ -332,16 +293,9 @@
                                     },
                                     "playlistCollaborateToggle": {
                                       "switchListItemViewModel": {
-                                        "title": {
-                                          "content": "Collaborate"
-                                        },
-                                        "isDisabled": false,
-                                        "a11yLabelSwitchedOn": "Text 73",
-                                        "a11yLabelSwitchedOff": "Text 74"
+                                        "title": {}
                                       }
                                     },
-                                    "createPlaylistParamsCollaborationEnabled": "Text 75",
-                                    "createPlaylistParamsCollaborationDisabled": "Text 76",
                                     "errorMessages": [
                                       {
                                         "type": "CREATE_PLAYLIST_DIALOG_FIELD_ERROR_MESSAGE_TYPE_VISIBILITY_INVALID",
@@ -354,8 +308,7 @@
                                               "text": "Text 78",
                                               "navigationEndpoint": {
                                                 "urlEndpoint": {
-                                                  "url": "https://example.invalid/image-16.jpg",
-                                                  "target": "TARGET_NEW_WINDOW"
+                                                  "url": "https://example.invalid/image-16.jpg"
                                                 }
                                               }
                                             }
@@ -376,17 +329,12 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://example.invalid/image-17.jpg",
-                                      "width": 576,
-                                      "height": 576
+                                      "url": "https://example.invalid/image-17.jpg"
                                     }
                                   ]
-                                },
-                                "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_UNSPECIFIED",
-                                "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_ASPECT_FILL"
+                                }
                               }
                             },
-                            "aspectRatio": "MUSIC_TWO_ROW_ITEM_THUMBNAIL_ASPECT_RATIO_SQUARE",
                             "title": {
                               "runs": [
                                 {
@@ -467,8 +415,7 @@
                                   "musicPlayButtonRenderer": {
                                     "playNavigationEndpoint": {
                                       "watchPlaylistEndpoint": {
-                                        "playlistId": "LM",
-                                        "params": "token-73"
+                                        "playlistId": "LM"
                                       }
                                     },
                                     "playIcon": {
@@ -477,21 +424,11 @@
                                     "pauseIcon": {
                                       "iconType": "PAUSE"
                                     },
-                                    "iconColor": 4294967295,
-                                    "backgroundColor": 2566914048,
-                                    "activeBackgroundColor": 4278190080,
-                                    "loadingIndicatorColor": 14745645,
                                     "playingIcon": {
                                       "iconType": "VOLUME_UP"
-                                    },
-                                    "iconLoadingColor": 1308622847,
-                                    "activeScaleFactor": 1.2,
-                                    "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_MEDIUM",
-                                    "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+                                    }
                                   }
-                                },
-                                "contentPosition": "MUSIC_ITEM_THUMBNAIL_OVERLAY_CONTENT_POSITION_BOTTOM_RIGHT",
-                                "displayStyle": "MUSIC_ITEM_THUMBNAIL_OVERLAY_DISPLAY_STYLE_HOVER"
+                                }
                               }
                             },
                             "subtitleBadges": [
@@ -512,17 +449,12 @@
                                 "thumbnail": {
                                   "thumbnails": [
                                     {
-                                      "url": "https://example.invalid/image-18.jpg",
-                                      "width": 576,
-                                      "height": 576
+                                      "url": "https://example.invalid/image-18.jpg"
                                     }
                                   ]
-                                },
-                                "thumbnailCrop": "MUSIC_THUMBNAIL_CROP_UNSPECIFIED",
-                                "thumbnailScale": "MUSIC_THUMBNAIL_SCALE_ASPECT_FILL"
+                                }
                               }
                             },
-                            "aspectRatio": "MUSIC_TWO_ROW_ITEM_THUMBNAIL_ASPECT_RATIO_SQUARE",
                             "title": {
                               "runs": [
                                 {
@@ -619,8 +551,7 @@
                                   "musicPlayButtonRenderer": {
                                     "playNavigationEndpoint": {
                                       "watchPlaylistEndpoint": {
-                                        "playlistId": "PLwcWtOvlzOa25mGN0vKUsvbrVE22-DooF",
-                                        "params": "token-73"
+                                        "playlistId": "PLwcWtOvlzOa25mGN0vKUsvbrVE22-DooF"
                                       }
                                     },
                                     "playIcon": {
@@ -629,21 +560,11 @@
                                     "pauseIcon": {
                                       "iconType": "PAUSE"
                                     },
-                                    "iconColor": 4294967295,
-                                    "backgroundColor": 2566914048,
-                                    "activeBackgroundColor": 4278190080,
-                                    "loadingIndicatorColor": 14745645,
                                     "playingIcon": {
                                       "iconType": "VOLUME_UP"
-                                    },
-                                    "iconLoadingColor": 1308622847,
-                                    "activeScaleFactor": 1.2,
-                                    "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_MEDIUM",
-                                    "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+                                    }
                                   }
-                                },
-                                "contentPosition": "MUSIC_ITEM_THUMBNAIL_OVERLAY_CONTENT_POSITION_BOTTOM_RIGHT",
-                                "displayStyle": "MUSIC_ITEM_THUMBNAIL_OVERLAY_DISPLAY_STYLE_HOVER"
+                                }
                               }
                             }
                           }
@@ -655,8 +576,7 @@
                             "continuation": "token-76"
                           }
                         }
-                      ],
-                      "itemSize": "COLLECTION_STYLE_ITEM_SIZE_SMALL"
+                      ]
                     }
                   }
                 ],
@@ -691,7 +611,6 @@
                                 "icon": {
                                   "iconType": "CLOSE"
                                 },
-                                "isSelected": true,
                                 "onDeselectedCommand": {
                                   "commandExecutorCommand": {
                                     "commands": [
@@ -711,8 +630,7 @@
                                       }
                                     ]
                                   }
-                                },
-                                "uniqueId": "Text 9"
+                                }
                               }
                             },
                             {
@@ -744,7 +662,6 @@
                                     ]
                                   }
                                 },
-                                "isSelected": true,
                                 "onDeselectedCommand": {
                                   "commandExecutorCommand": {
                                     "commands": [
@@ -764,8 +681,7 @@
                                       }
                                     ]
                                   }
-                                },
-                                "uniqueId": "Playlists"
+                                }
                               }
                             }
                           ]
@@ -808,34 +724,17 @@
                                         }
                                       ]
                                     },
-                                    "formItemEntityKey": "Text 81",
                                     "selectedCommand": {
                                       "commandExecutorCommand": {
                                         "commands": [
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 82",
-                                              "newCheckedState": false
-                                            }
-                                          },
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 83",
-                                              "newCheckedState": false
-                                            }
-                                          },
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 81",
-                                              "newCheckedState": true
-                                            }
-                                          },
+                                          {},
+                                          {},
+                                          {},
                                           {
                                             "browseSectionListReloadEndpoint": {
                                               "continuation": {
                                                 "reloadContinuationData": {
-                                                  "continuation": "token-77",
-                                                  "showSpinnerOverlay": true
+                                                  "continuation": "token-77"
                                                 }
                                               }
                                             }
@@ -857,34 +756,17 @@
                                         }
                                       ]
                                     },
-                                    "formItemEntityKey": "Text 83",
                                     "selectedCommand": {
                                       "commandExecutorCommand": {
                                         "commands": [
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 81",
-                                              "newCheckedState": false
-                                            }
-                                          },
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 82",
-                                              "newCheckedState": false
-                                            }
-                                          },
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 83",
-                                              "newCheckedState": true
-                                            }
-                                          },
+                                          {},
+                                          {},
+                                          {},
                                           {
                                             "browseSectionListReloadEndpoint": {
                                               "continuation": {
                                                 "reloadContinuationData": {
-                                                  "continuation": "token-78",
-                                                  "showSpinnerOverlay": true
+                                                  "continuation": "token-78"
                                                 }
                                               }
                                             }
@@ -906,34 +788,17 @@
                                         }
                                       ]
                                     },
-                                    "formItemEntityKey": "Text 82",
                                     "selectedCommand": {
                                       "commandExecutorCommand": {
                                         "commands": [
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 83",
-                                              "newCheckedState": false
-                                            }
-                                          },
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 81",
-                                              "newCheckedState": false
-                                            }
-                                          },
-                                          {
-                                            "musicCheckboxFormItemMutatedCommand": {
-                                              "formItemEntityKey": "Text 82",
-                                              "newCheckedState": true
-                                            }
-                                          },
+                                          {},
+                                          {},
+                                          {},
                                           {
                                             "browseSectionListReloadEndpoint": {
                                               "continuation": {
                                                 "reloadContinuationData": {
-                                                  "continuation": "token-79",
-                                                  "showSpinnerOverlay": true
+                                                  "continuation": "token-79"
                                                 }
                                               }
                                             }
@@ -946,8 +811,7 @@
                                     }
                                   }
                                 }
-                              ],
-                              "formEntityKey": "Text 84"
+                              ]
                             }
                           }
                         }
@@ -956,8 +820,7 @@
                   }
                 }
               }
-            },
-            "tabIdentifier": "Text 16"
+            }
           }
         },
         {
@@ -999,8 +862,7 @@
                   }
                 ]
               }
-            },
-            "tabIdentifier": "Text 17"
+            }
           }
         }
       ]

@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Menu je skryté, stiskněte 'Alt' k jeho zobrazení (nebo 'ESC', pokud používáte vestavěné menu)",
         "message": "Skrýt menu je povoleno",
         "title": "Skrýt menu Povolené"
       },
@@ -66,16 +65,6 @@
         "detail": "Omlouváme se za způsobené nepříjemnosti! prosím vyberte, co dělat:",
         "message": "Aplikace nereaguje",
         "title": "Okno nereaguje"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Vypnout aktualizace",
-          "download": "Stáhnout",
-          "ok": "OK"
-        },
-        "detail": "Nová verze je k dispozici a lze ji stáhnout na {{downloadLink}}",
-        "message": "Nová verze je dostupná",
-        "title": "Aktualizace je k dispozici"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Vždy na vrchu",
-          "auto-update": "Automatické aktualizace",
           "hide-menu": {
             "dialog": {
               "message": "Menu bude skryto na dalším spuštěním, použijte [Alt] k jeho zobrazení (nebo backtick [`] pokud používáte in-app-menu)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Pokud se přehraje reklama tak ztlumí zvuk a nastaví rychlost přehrávání na 16x",
-      "name": "Zrychlovač Reklam"
-    },
     "album-actions": {
       "description": "Přidává Undislike, Dislike, Like, a Unlike tlačítka k aplikování tohoto ke všem písničkám v seznamu písniček nebo albumu",
       "name": "Možnosti Alba"
@@ -379,10 +363,6 @@
       "description": "Udělá navigační panel průhledný a rozmazaný",
       "name": "Rozmazaný navigační panel"
     },
-    "bypass-age-restrictions": {
-      "description": "Obejít ověření věku na Music Player",
-      "name": "Obejít věková omezení"
-    },
     "captions-selector": {
       "description": "Titulkový selector pro zvukové stopy v {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Hodiny"
-    },
-    "compact-sidebar": {
-      "description": "Vždy nastavit postranní panel do kompaktního režimu",
-      "name": "Kompaktní postranní panel"
     },
     "crossfade": {
       "description": "Prolínání mezi písničkami",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Konverze: {{percent}}%",
           "converting": "Převádím…",
           "done": "Hotovo: {{filePath}}",
           "download-info": "Stahování {{artist}} - {{title}} [{{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Chyba při stahování \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Složka {{playlistFolder}} již existuje",
           "getting-playlist-info": "Získávání informací o seznamu písniček…",
-          "loading": "Načítání…",
           "playlist-has-only-one-song": "Seznam písniček má pouze jednu položku, stahuje se přímo",
           "playlist-id-not-found": "Žádné ID seznamu písnček nenalezeno",
           "playlist-is-empty": "Seznam písniček je prázdný",
           "playlist-is-mix-or-private": "Chyba při získávání informací o seznamu písniček: ujistite se, že se nejedná o soukromý nebo \"Namíchaný pro vás\" seznam písniček\n\n{{error}}",
-          "preparing-file": "Připravování souboru…",
           "saving": "Ukládání…",
           "trying-to-get-playlist-id": "Trying se získat ID seznamu písniček: {{playlistId}}",
           "video-id-not-found": "Video nebylo nalezeno",
@@ -570,9 +543,6 @@
         "skip-existing": "Přeskočit existující soubory"
       },
       "name": "Stahovač",
-      "renderer": {
-        "can-not-update-progress": "Progress nemůže být aktualizován"
-      },
       "templates": {
         "button": "Stáhnout"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Hudba Spolu [Beta]",
       "toast": {
-        "add-song-failed": "Selhalo přidání písničky",
         "closed": "Hudba Spolu zavřena",
         "disconnected": "Hudba Spolu odpojena",
         "host-failed": "Selhalo hostování Hudby Spolu",
@@ -655,7 +624,6 @@
         "join-failed": "Selhalo připojení k Hudba Spolu",
         "joined": "Připojil/a jste se k Hudbě Spolu",
         "permission-changed": "Oprávnění Hudby Spolu se změnilo na \"{{permission}}\"",
-        "remove-song-failed": "Selhalo odstranění písničky",
         "user-connected": "{{name}} se připojil/a k Hudbě Spolu",
         "user-disconnected": "{{name}} odpustil/a Hudba Spolu"
       }
@@ -671,10 +639,6 @@
           "title": "Přejít na další stránku"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Odstranit tlačítka Google přihlášení a odkazy z rozhraní",
-      "name": "Žádné Google přihlášení"
     },
     "notifications": {
       "description": "Zobrazit oznámení, když písnička začne hrát (interaktivní notifikace jsou dostupné na Windows)",

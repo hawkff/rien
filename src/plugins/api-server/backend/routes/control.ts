@@ -13,13 +13,12 @@ import { type Json, parseQueue } from '../browse';
 import { within } from '../page';
 import {
   AddSongToQueueSchema,
-  GoBackSchema,
-  GoForwardScheme,
+  ErrorSchema,
   MoveSongInQueueSchema,
   QueueItemsSchema,
   QueueParamsSchema,
   SearchSchema,
-  SeekSchema,
+  SecondsSchema,
   SetFullscreenSchema,
   SetQueueIndexSchema,
   SetVolumeSchema,
@@ -27,7 +26,6 @@ import {
   SwitchRepeatSchema,
   type ResponseSongInfo,
 } from '../scheme';
-import { ErrorSchema } from '../scheme/browse';
 
 import type { APIServerConfig } from '../../config';
 import type { HonoApp } from '../types';
@@ -36,13 +34,17 @@ import type { BackendContext } from '@/types/contexts';
 import type { QueueResponse } from '@/types/music-player-desktop-internal';
 import type { Context } from 'hono';
 
+const path = <P extends string>(name: P) =>
+  `/api/${API_VERSION}/${name}` as const;
+const json = <T>(schema: T, description = 'Success') => ({
+  description,
+  content: { 'application/json': { schema } },
+});
+const done = { 204: { description: 'Success' } };
 // What a route that asks the page answers when the page doesn't, as while it
 // loads
 const pageSilent = {
-  503: {
-    description: 'The page did not answer in time',
-    content: { 'application/json': { schema: ErrorSchema } },
-  },
+  503: json(ErrorSchema, 'The page did not answer in time'),
 };
 const noAnswer = { error: 'The page did not answer in time; try again' };
 
@@ -62,412 +64,98 @@ const fromPage = <T>(channel: string, ask: () => void, ms = 10_000) =>
     ask();
   });
 
+const songInfoRoute = {
+  method: 'get',
+  summary: 'get current song info',
+  description: 'Get the current song info',
+  responses: {
+    200: json(SongInfoSchema),
+    204: { description: 'No song info' },
+  },
+} as const;
+const queueInfoRoute = {
+  method: 'get',
+  summary: 'get current queue info',
+  description: 'Get the current queue info',
+  responses: {
+    200: json(z.object({})),
+    204: { description: 'No queue info' },
+    ...pageSilent,
+  },
+} as const;
+
 const routes = {
-  previous: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/previous`,
-    summary: 'play previous song',
-    description: 'Plays the previous song in the queue',
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
-  }),
-  next: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/next`,
-    summary: 'play next song',
-    description: 'Plays the next song in the queue',
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
-  }),
-  play: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/play`,
-    summary: 'Play',
-    description: 'Change the state of the player to play',
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
-  }),
-  pause: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/pause`,
-    summary: 'Pause',
-    description: 'Change the state of the player to pause',
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
-  }),
-  togglePlay: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/toggle-play`,
-    summary: 'Toggle play/pause',
-    description:
-      'Change the state of the player to play if paused, or pause if playing',
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
-  }),
   getLikeState: createRoute({
     method: 'get',
-    path: `/api/${API_VERSION}/like-state`,
+    path: path('like-state'),
     summary: 'get like state',
     description: 'Get the current like state',
     responses: {
-      200: {
-        description: 'Success',
-        content: {
-          'application/json': {
-            schema: z.object({
-              state: z.enum(LikeType).nullable(),
-            }),
-          },
-        },
-      },
-    },
-  }),
-  like: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/like`,
-    summary: 'like song',
-    description: 'Set the current song as liked',
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
-  }),
-  dislike: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/dislike`,
-    summary: 'dislike song',
-    description: 'Set the current song as disliked',
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
-  }),
-  seekTo: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/seek-to`,
-    summary: 'seek',
-    description: 'Seek to a specific time in the current song',
-    request: {
-      body: {
-        description: 'seconds to seek to',
-        content: {
-          'application/json': {
-            schema: SeekSchema,
-          },
-        },
-      },
-    },
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
-  }),
-  goBack: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/go-back`,
-    summary: 'go back',
-    description: 'Move the current song back by a number of seconds',
-    request: {
-      body: {
-        description: 'seconds to go back',
-        content: {
-          'application/json': {
-            schema: GoBackSchema,
-          },
-        },
-      },
-    },
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
-  }),
-
-  goForward: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/go-forward`,
-    summary: 'go forward',
-    description: 'Move the current song forward by a number of seconds',
-    request: {
-      body: {
-        description: 'seconds to go forward',
-        content: {
-          'application/json': {
-            schema: GoForwardScheme,
-          },
-        },
-      },
-    },
-    responses: {
-      204: {
-        description: 'Success',
-      },
+      200: json(z.object({ state: z.enum(LikeType).nullable() })),
     },
   }),
   getShuffleState: createRoute({
     method: 'get',
-    path: `/api/${API_VERSION}/shuffle`,
+    path: path('shuffle'),
     summary: 'get shuffle state',
     description: 'Get the current shuffle state',
     responses: {
-      200: {
-        description: 'Success',
-        content: {
-          'application/json': {
-            schema: z.object({
-              state: z.boolean().nullable(),
-            }),
-          },
-        },
-      },
+      200: json(z.object({ state: z.boolean().nullable() })),
       ...pageSilent,
-    },
-  }),
-  shuffle: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/shuffle`,
-    summary: 'shuffle',
-    description: 'Shuffle the queue',
-    responses: {
-      204: {
-        description: 'Success',
-      },
     },
   }),
   repeatMode: createRoute({
     method: 'get',
-    path: `/api/${API_VERSION}/repeat-mode`,
+    path: path('repeat-mode'),
     summary: 'get current repeat mode',
     description: 'Get the current repeat mode (NONE, ALL, ONE)',
     responses: {
-      200: {
-        description: 'Success',
-        content: {
-          'application/json': {
-            schema: z.object({
-              mode: z.enum(['ONE', 'NONE', 'ALL']).nullable(),
-            }),
-          },
-        },
-      },
-    },
-  }),
-  switchRepeat: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/switch-repeat`,
-    summary: 'switch repeat',
-    description: 'Switch the repeat mode',
-    request: {
-      body: {
-        description: 'number of times to click the repeat button',
-        content: {
-          'application/json': {
-            schema: SwitchRepeatSchema,
-          },
-        },
-      },
-    },
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
-  }),
-  setVolume: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/volume`,
-    summary: 'set volume',
-    description: 'Set the volume of the player',
-    request: {
-      body: {
-        description: 'volume to set',
-        content: {
-          'application/json': {
-            schema: SetVolumeSchema,
-          },
-        },
-      },
-    },
-    responses: {
-      204: {
-        description: 'Success',
-      },
+      200: json(z.object({ mode: z.enum(['ONE', 'NONE', 'ALL']).nullable() })),
     },
   }),
   getVolumeState: createRoute({
     method: 'get',
-    path: `/api/${API_VERSION}/volume`,
+    path: path('volume'),
     summary: 'get volume state',
     description: 'Get the current volume state of the player',
     responses: {
-      200: {
-        description: 'Success',
-        content: {
-          'application/json': {
-            schema: z.object({
-              state: z.number(),
-              isMuted: z.boolean(),
-            }),
-          },
-        },
-      },
+      200: json(z.object({ state: z.number(), isMuted: z.boolean() })),
     },
   }),
-  setFullscreen: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/fullscreen`,
-    summary: 'set fullscreen',
-    description: 'Set the fullscreen state of the player',
-    request: {
-      body: {
-        description: 'fullscreen state',
-        content: {
-          'application/json': {
-            schema: SetFullscreenSchema,
-          },
-        },
-      },
-    },
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
-  }),
-  toggleMute: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/toggle-mute`,
-    summary: 'toggle mute',
-    description: 'Toggle the mute state of the player',
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
-  }),
-
   getFullscreenState: createRoute({
     method: 'get',
-    path: `/api/${API_VERSION}/fullscreen`,
+    path: path('fullscreen'),
     summary: 'get fullscreen state',
     description: 'Get the current fullscreen state',
-    responses: {
-      200: {
-        description: 'Success',
-        content: {
-          'application/json': {
-            schema: z.object({
-              state: z.boolean(),
-            }),
-          },
-        },
-      },
-      ...pageSilent,
-    },
+    responses: { 200: json(z.object({ state: z.boolean() })), ...pageSilent },
   }),
   oldQueueInfo: createRoute({
+    ...queueInfoRoute,
     deprecated: true,
-    method: 'get',
-    path: `/api/${API_VERSION}/queue-info`,
-    summary: 'get current queue info',
-    description: 'Get the current queue info',
-    responses: {
-      200: {
-        description: 'Success',
-        content: {
-          'application/json': {
-            schema: z.object({}),
-          },
-        },
-      },
-      204: {
-        description: 'No queue info',
-      },
-      ...pageSilent,
-    },
+    path: path('queue-info'),
   }),
+  queueInfo: createRoute({ ...queueInfoRoute, path: path('queue') }),
   oldSongInfo: createRoute({
+    ...songInfoRoute,
     deprecated: true,
-    method: 'get',
-    path: `/api/${API_VERSION}/song-info`,
-    summary: 'get current song info',
-    description: 'Get the current song info',
-    responses: {
-      200: {
-        description: 'Success',
-        content: {
-          'application/json': {
-            schema: SongInfoSchema,
-          },
-        },
-      },
-      204: {
-        description: 'No song info',
-      },
-    },
+    path: path('song-info'),
   }),
-  songInfo: createRoute({
-    method: 'get',
-    path: `/api/${API_VERSION}/song`,
-    summary: 'get current song info',
-    description: 'Get the current song info',
-    responses: {
-      200: {
-        description: 'Success',
-        content: {
-          'application/json': {
-            schema: SongInfoSchema,
-          },
-        },
-      },
-      204: {
-        description: 'No song info',
-      },
-    },
-  }),
+  songInfo: createRoute({ ...songInfoRoute, path: path('song') }),
   nextSongInfo: createRoute({
     method: 'get',
-    path: `/api/${API_VERSION}/queue/next`,
+    path: path('queue/next'),
     summary: 'get next song info',
     description:
       'Get information about the next song in the queue (relative index +1)',
     responses: {
-      200: {
-        description: 'Success',
-        content: {
-          'application/json': {
-            schema: SongInfoSchema,
-          },
-        },
-      },
-      204: {
-        description: 'No next song in queue',
-      },
+      200: json(SongInfoSchema),
+      204: { description: 'No next song in queue' },
       ...pageSilent,
     },
   }),
   songCover: createRoute({
     method: 'get',
-    path: `/api/${API_VERSION}/song/cover`,
+    path: path('song/cover'),
     summary: 'get the current cover',
     description: "The current song's cover as PNG",
     responses: {
@@ -477,178 +165,54 @@ const routes = {
           'image/png': { schema: z.string().openapi({ format: 'binary' }) },
         },
       },
-      204: {
-        description: 'No song or no cover',
-      },
+      204: { description: 'No song or no cover' },
     },
   }),
   queueItems: createRoute({
     method: 'get',
-    path: `/api/${API_VERSION}/queue/items`,
+    path: path('queue/items'),
     summary: 'get the queue as plain items',
     description:
       'The queue as plain items, the same as the browse routes give, with the index of the song that plays',
-    responses: {
-      200: {
-        description: 'Success',
-        content: { 'application/json': { schema: QueueItemsSchema } },
-      },
-      ...pageSilent,
-    },
+    responses: { 200: json(QueueItemsSchema), ...pageSilent },
   }),
   playerState: createRoute({
     method: 'get',
-    path: `/api/${API_VERSION}/player-state`,
+    path: path('player-state'),
     summary: 'compare the player with the song info',
     description:
       "What the page's player itself plays, the queue's selected song and the page's video elements, next to the song info Rien keeps, to tell when they drift apart",
     responses: {
-      200: {
-        description: 'Success',
-        content: {
-          'application/json': {
-            schema: z.object({ page: z.unknown(), song: z.unknown() }),
-          },
-        },
-      },
+      200: json(z.object({ page: z.unknown(), song: z.unknown() })),
       ...pageSilent,
-    },
-  }),
-
-  queueInfo: createRoute({
-    method: 'get',
-    path: `/api/${API_VERSION}/queue`,
-    summary: 'get current queue info',
-    description: 'Get the current queue info',
-    responses: {
-      200: {
-        description: 'Success',
-        content: {
-          'application/json': {
-            schema: z.object({}),
-          },
-        },
-      },
-      204: {
-        description: 'No queue info',
-      },
-      ...pageSilent,
-    },
-  }),
-  addSongToQueue: createRoute({
-    method: 'post',
-    path: `/api/${API_VERSION}/queue`,
-    summary: 'add song to queue',
-    description: 'Add a song to the queue',
-    request: {
-      body: {
-        description: 'video id of the song to add',
-        content: {
-          'application/json': {
-            schema: AddSongToQueueSchema,
-          },
-        },
-      },
-    },
-    responses: {
-      204: {
-        description: 'Success',
-      },
     },
   }),
   moveSongInQueue: createRoute({
     method: 'patch',
-    path: `/api/${API_VERSION}/queue/{index}`,
+    path: path('queue/{index}'),
     summary: 'move song in queue',
     description: 'Move a song in the queue',
     request: {
       params: QueueParamsSchema,
-      body: {
-        description: 'index to move the song to',
-        content: {
-          'application/json': {
-            schema: MoveSongInQueueSchema,
-          },
-        },
-      },
+      body: json(MoveSongInQueueSchema, 'index to move the song to'),
     },
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
+    responses: done,
   }),
   removeSongFromQueue: createRoute({
     method: 'delete',
-    path: `/api/${API_VERSION}/queue/{index}`,
+    path: path('queue/{index}'),
     summary: 'remove song from queue',
     description: 'Remove a song from the queue',
-    request: {
-      params: QueueParamsSchema,
-    },
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
-  }),
-  setQueueIndex: createRoute({
-    method: 'patch',
-    path: `/api/${API_VERSION}/queue`,
-    summary: 'set queue index',
-    description: 'Set the current index of the queue',
-    request: {
-      body: {
-        description: 'index to move the song to',
-        content: {
-          'application/json': {
-            schema: SetQueueIndexSchema,
-          },
-        },
-      },
-    },
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
-  }),
-  clearQueue: createRoute({
-    method: 'delete',
-    path: `/api/${API_VERSION}/queue`,
-    summary: 'clear queue',
-    description: 'Clear the queue',
-    responses: {
-      204: {
-        description: 'Success',
-      },
-    },
+    request: { params: QueueParamsSchema },
+    responses: done,
   }),
   search: createRoute({
     method: 'post',
-    path: `/api/${API_VERSION}/search`,
+    path: path('search'),
     summary: 'search for a song',
     description: 'search for a song',
-    request: {
-      body: {
-        description: 'search query',
-        content: {
-          'application/json': {
-            schema: SearchSchema,
-          },
-        },
-      },
-    },
-    responses: {
-      200: {
-        description: 'Success',
-        content: {
-          'application/json': {
-            schema: z.object({}),
-          },
-        },
-      },
-    },
+    request: { body: json(SearchSchema, 'search query') },
+    responses: { 200: json(z.object({})) },
   }),
 };
 
@@ -664,74 +228,173 @@ export const register = (
 ) => {
   const controller = getSongControls(window);
 
-  app.openapi(routes.previous, (ctx) => {
-    controller.previous();
+  // Routes that pass a command on and answer 204
+  const command = (
+    name: string,
+    summary: string,
+    description: string,
+    run: () => void,
+    method: 'post' | 'delete' = 'post',
+  ) =>
+    app.openapi(
+      createRoute({
+        method,
+        path: path(name),
+        summary,
+        description,
+        responses: done,
+      }),
+      (ctx) => {
+        run();
+        return ctx.body(null, 204);
+      },
+    );
+  const commandWith = <S extends z.ZodType>(
+    name: string,
+    summary: string,
+    description: string,
+    [schema, about]: [S, string],
+    run: (body: z.output<S>) => void,
+    method: 'post' | 'patch' = 'post',
+  ) =>
+    app.openapi(
+      createRoute({
+        method,
+        path: path(name),
+        summary,
+        description,
+        request: { body: json<z.ZodType>(schema, about) },
+        responses: done,
+      }),
+      (ctx) => {
+        run(ctx.req.valid('json') as z.output<S>);
+        return ctx.body(null, 204);
+      },
+    );
 
-    ctx.status(204);
-    return ctx.body(null);
-  });
-  app.openapi(routes.next, (ctx) => {
-    controller.next();
+  command(
+    'previous',
+    'play previous song',
+    'Plays the previous song in the queue',
+    () => controller.previous(),
+  );
+  command('next', 'play next song', 'Plays the next song in the queue', () =>
+    controller.next(),
+  );
+  command('play', 'Play', 'Change the state of the player to play', () =>
+    controller.play(),
+  );
+  command('pause', 'Pause', 'Change the state of the player to pause', () =>
+    controller.pause(),
+  );
+  command(
+    'toggle-play',
+    'Toggle play/pause',
+    'Change the state of the player to play if paused, or pause if playing',
+    () => controller.playPause(),
+  );
+  command('like', 'like song', 'Set the current song as liked', () =>
+    controller.like(),
+  );
+  command('dislike', 'dislike song', 'Set the current song as disliked', () =>
+    controller.dislike(),
+  );
+  command('shuffle', 'shuffle', 'Shuffle the queue', () =>
+    controller.shuffle(),
+  );
+  command(
+    'toggle-mute',
+    'toggle mute',
+    'Toggle the mute state of the player',
+    () => controller.muteUnmute(),
+  );
+  command(
+    'queue',
+    'clear queue',
+    'Clear the queue',
+    () => controller.clearQueue(),
+    'delete',
+  );
+  commandWith(
+    'seek-to',
+    'seek',
+    'Seek to a specific time in the current song',
+    [SecondsSchema, 'seconds to seek to'],
+    ({ seconds }) => controller.seekTo(seconds),
+  );
+  commandWith(
+    'go-back',
+    'go back',
+    'Move the current song back by a number of seconds',
+    [SecondsSchema, 'seconds to go back'],
+    ({ seconds }) => controller.goBack(seconds),
+  );
+  commandWith(
+    'go-forward',
+    'go forward',
+    'Move the current song forward by a number of seconds',
+    [SecondsSchema, 'seconds to go forward'],
+    ({ seconds }) => controller.goForward(seconds),
+  );
+  commandWith(
+    'switch-repeat',
+    'switch repeat',
+    'Switch the repeat mode',
+    [SwitchRepeatSchema, 'number of times to click the repeat button'],
+    ({ iteration }) => controller.switchRepeat(iteration),
+  );
+  commandWith(
+    'volume',
+    'set volume',
+    'Set the volume of the player',
+    [SetVolumeSchema, 'volume to set'],
+    ({ volume }) => controller.setVolume(volume),
+  );
+  commandWith(
+    'fullscreen',
+    'set fullscreen',
+    'Set the fullscreen state of the player',
+    [SetFullscreenSchema, 'fullscreen state'],
+    ({ state }) => controller.setFullscreen(state),
+  );
+  commandWith(
+    'queue',
+    'add song to queue',
+    'Add a song to the queue',
+    [AddSongToQueueSchema, 'video id of the song to add'],
+    ({ videoId, videoIds, insertPosition }) =>
+      controller.addSongToQueue(videoIds ?? [videoId!], insertPosition),
+  );
+  commandWith(
+    'queue',
+    'set queue index',
+    'Set the current index of the queue',
+    [SetQueueIndexSchema, 'index to move the song to'],
+    ({ index }) => controller.setQueueIndex(index),
+    'patch',
+  );
 
-    ctx.status(204);
-    return ctx.body(null);
+  app.openapi(routes.moveSongInQueue, (ctx) => {
+    controller.moveSongInQueue(
+      Number(ctx.req.param('index')),
+      ctx.req.valid('json').toIndex,
+    );
+    return ctx.body(null, 204);
   });
-  app.openapi(routes.play, (ctx) => {
-    controller.play();
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-  app.openapi(routes.pause, (ctx) => {
-    controller.pause();
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-  app.openapi(routes.togglePlay, (ctx) => {
-    controller.playPause();
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-  app.openapi(routes.getLikeState, async (ctx) => {
-    ctx.status(200);
-    return ctx.json({ state: (await likeTypeGetter()) ?? null });
-  });
-  app.openapi(routes.like, (ctx) => {
-    controller.like();
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-  app.openapi(routes.dislike, (ctx) => {
-    controller.dislike();
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-  app.openapi(routes.seekTo, (ctx) => {
-    const { seconds } = ctx.req.valid('json');
-    controller.seekTo(seconds);
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-  app.openapi(routes.goBack, (ctx) => {
-    const { seconds } = ctx.req.valid('json');
-    controller.goBack(seconds);
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-  app.openapi(routes.goForward, (ctx) => {
-    const { seconds } = ctx.req.valid('json');
-    controller.goForward(seconds);
-
-    ctx.status(204);
-    return ctx.body(null);
+  app.openapi(routes.removeSongFromQueue, (ctx) => {
+    controller.removeSongFromQueue(Number(ctx.req.param('index')));
+    return ctx.body(null, 204);
   });
 
+  app.openapi(routes.getLikeState, async (ctx) =>
+    ctx.json({ state: (await likeTypeGetter()) ?? null }, 200),
+  );
+  app.openapi(routes.repeatMode, async (ctx) =>
+    ctx.json({ mode: (await repeatModeGetter()) ?? null }, 200),
+  );
+  app.openapi(routes.getVolumeState, async (ctx) =>
+    ctx.json((await volumeStateGetter()) ?? { state: 0, isMuted: false }, 200),
+  );
   app.openapi(routes.getShuffleState, async (ctx) => {
     const shuffle = await fromPage<boolean | undefined>(
       'peard:get-shuffle-response',
@@ -740,52 +403,6 @@ export const register = (
     if (!shuffle) return ctx.json(noAnswer, 503);
     return ctx.json({ state: !!shuffle.answer }, 200);
   });
-
-  app.openapi(routes.shuffle, (ctx) => {
-    controller.shuffle();
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-
-  app.openapi(routes.repeatMode, async (ctx) => {
-    ctx.status(200);
-    return ctx.json({ mode: (await repeatModeGetter()) ?? null });
-  });
-  app.openapi(routes.switchRepeat, (ctx) => {
-    const { iteration } = ctx.req.valid('json');
-    controller.switchRepeat(iteration);
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-  app.openapi(routes.setVolume, (ctx) => {
-    const { volume } = ctx.req.valid('json');
-    controller.setVolume(volume);
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-  app.openapi(routes.getVolumeState, async (ctx) => {
-    ctx.status(200);
-    return ctx.json(
-      (await volumeStateGetter()) ?? { state: 0, isMuted: false },
-    );
-  });
-  app.openapi(routes.setFullscreen, (ctx) => {
-    const { state } = ctx.req.valid('json');
-    controller.setFullscreen(state);
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-  app.openapi(routes.toggleMute, (ctx) => {
-    controller.muteUnmute();
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-
   app.openapi(routes.getFullscreenState, async (ctx) => {
     const fullscreen = await fromPage<boolean | undefined>(
       'peard:set-fullscreen',
@@ -797,26 +414,16 @@ export const register = (
 
   const songInfo = async (ctx: Context) => {
     const info = await songInfoGetter();
-
-    if (!info) {
-      ctx.status(204);
-      return ctx.body(null);
-    }
-
+    if (!info) return ctx.body(null, 204);
     const body = { ...info };
     delete body.image;
-
-    ctx.status(200);
-    return ctx.json(body satisfies ResponseSongInfo);
+    return ctx.json(body satisfies ResponseSongInfo, 200);
   };
   app.openapi(routes.oldSongInfo, songInfo);
   app.openapi(routes.songInfo, songInfo);
   app.openapi(routes.songCover, async (ctx) => {
     const png = (await songInfoGetter())?.image?.toPNG();
-    if (!png?.length) {
-      ctx.status(204);
-      return ctx.body(null);
-    }
+    if (!png?.length) return ctx.body(null, 204);
     ctx.header('Content-Type', 'image/png');
     return ctx.body(new Uint8Array(png), 200);
   });
@@ -862,15 +469,7 @@ export const register = (
   const queueInfo = async (ctx: Context) => {
     const asked = await askQueue();
     if (!asked) return ctx.json(noAnswer, 503);
-    const info = asked.answer;
-
-    if (!info) {
-      ctx.status(204);
-      return ctx.body(null);
-    }
-
-    ctx.status(200);
-    return ctx.json(info);
+    return asked.answer ? ctx.json(asked.answer, 200) : ctx.body(null, 204);
   };
   app.openapi(routes.oldQueueInfo, queueInfo);
   app.openapi(routes.queueInfo, queueInfo);
@@ -884,94 +483,27 @@ export const register = (
   app.openapi(routes.nextSongInfo, async (ctx) => {
     const asked = await askQueue();
     if (!asked) return ctx.json(noAnswer, 503);
-    const queue = asked.answer;
-
-    if (!queue?.items || queue.items.length === 0) {
-      ctx.status(204);
-      return ctx.body(null);
-    }
-
-    // Find the currently selected song
-    const currentIndex = queue.items.findIndex((item) => {
-      const renderer =
+    const songs = (asked.answer?.items ?? []).map(
+      (item) =>
         item.playlistPanelVideoRenderer ||
         item.playlistPanelVideoWrapperRenderer?.primaryRenderer
-          ?.playlistPanelVideoRenderer;
-      return renderer?.selected === true;
-    });
-
-    // Get the next song (currentIndex + 1)
-    const nextIndex = currentIndex + 1;
-    if (nextIndex >= queue.items.length) {
-      // No next song available
-      ctx.status(204);
-      return ctx.body(null);
-    }
-
-    const nextItem = queue.items[nextIndex];
-    const nextRenderer =
-      nextItem.playlistPanelVideoRenderer ||
-      nextItem.playlistPanelVideoWrapperRenderer?.primaryRenderer
-        ?.playlistPanelVideoRenderer;
-
-    if (!nextRenderer) {
-      ctx.status(204);
-      return ctx.body(null);
-    }
-
-    // Extract relevant information similar to SongInfo format
-    const nextSongInfo = {
-      title: nextRenderer.title?.runs?.[0]?.text,
-      videoId: nextRenderer.videoId,
-      thumbnail: nextRenderer.thumbnail,
-      lengthText: nextRenderer.lengthText,
-      shortBylineText: nextRenderer.shortBylineText,
-    };
-
+          ?.playlistPanelVideoRenderer,
+    );
+    const next = songs[songs.findIndex((song) => song?.selected === true) + 1];
+    if (!next) return ctx.body(null, 204);
     ctx.status(200);
-    return ctx.json(nextSongInfo);
+    return ctx.json({
+      title: next.title?.runs?.[0]?.text,
+      videoId: next.videoId,
+      thumbnail: next.thumbnail,
+      lengthText: next.lengthText,
+      shortBylineText: next.shortBylineText,
+    });
   });
 
-  app.openapi(routes.addSongToQueue, (ctx) => {
-    const { videoId, videoIds, insertPosition } = ctx.req.valid('json');
-    controller.addSongToQueue(videoIds ?? [videoId!], insertPosition);
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-  app.openapi(routes.moveSongInQueue, (ctx) => {
-    const index = Number(ctx.req.param('index'));
-    const { toIndex } = ctx.req.valid('json');
-    controller.moveSongInQueue(index, toIndex);
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-  app.openapi(routes.removeSongFromQueue, (ctx) => {
-    const index = Number(ctx.req.param('index'));
-    controller.removeSongFromQueue(index);
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-  app.openapi(routes.setQueueIndex, (ctx) => {
-    const { index } = ctx.req.valid('json');
-    controller.setQueueIndex(index);
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
-  app.openapi(routes.clearQueue, (ctx) => {
-    controller.clearQueue();
-
-    ctx.status(204);
-    return ctx.body(null);
-  });
   app.openapi(routes.search, async (ctx) => {
     const { query, params, continuation } = ctx.req.valid('json');
     const response = await controller.search(query, params, continuation);
-
-    ctx.status(200);
-    return ctx.json(response as object);
+    return ctx.json(response ?? {}, 200);
   });
 };

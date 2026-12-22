@@ -41,9 +41,7 @@
         "thumbnail": {
           "thumbnails": [
             {
-              "url": "https://i.ytimg.com/vi/U6R-twDkrcI/hq720.jpg?sqp=-oaymwEKCNUGEN8DIABIWg&rs=AMzJL3nYlcrqkK0HJBCJe2fod",
-              "width": 853,
-              "height": 479
+              "url": "https://i.ytimg.com/vi/U6R-twDkrcI/hq720.jpg?sqp=-oaymwEKCNUGEN8DIABIWg&rs=AMzJL3nYlcrqkK0HJBCJe2fod"
             }
           ]
         },
@@ -63,7 +61,6 @@
             "playlistSetVideoId": "96E0CCD447DC4DDB",
             "watchEndpointMusicSupportedConfigs": {
               "watchEndpointMusicConfig": {
-                "hasPersistentPlaylistPanel": true,
                 "musicVideoType": "MUSIC_VIDEO_TYPE_OMV"
               }
             }
@@ -77,8 +74,7 @@
             }
           ]
         },
-        "playlistSetVideoId": "96E0CCD447DC4DDB",
-        "canReorder": true
+        "playlistSetVideoId": "96E0CCD447DC4DDB"
       }
     },
     {
@@ -122,9 +118,7 @@
         "thumbnail": {
           "thumbnails": [
             {
-              "url": "https://i.ytimg.com/vi/oWfGOVWrueo/hq720.jpg?sqp=-oaymwEKCNUGEN8DIABIWg&rs=AMzJL3lAqHcUMx6o-wG2ws5Pc",
-              "width": 853,
-              "height": 479
+              "url": "https://i.ytimg.com/vi/oWfGOVWrueo/hq720.jpg?sqp=-oaymwEKCNUGEN8DIABIWg&rs=AMzJL3lAqHcUMx6o-wG2ws5Pc"
             }
           ]
         },
@@ -144,7 +138,6 @@
             "playlistSetVideoId": "78AC3D8DB3DFA4F8",
             "watchEndpointMusicSupportedConfigs": {
               "watchEndpointMusicConfig": {
-                "hasPersistentPlaylistPanel": true,
                 "musicVideoType": "MUSIC_VIDEO_TYPE_OMV"
               }
             }
@@ -158,8 +151,7 @@
             }
           ]
         },
-        "playlistSetVideoId": "78AC3D8DB3DFA4F8",
-        "canReorder": true
+        "playlistSetVideoId": "78AC3D8DB3DFA4F8"
       }
     },
     {
@@ -203,9 +195,7 @@
         "thumbnail": {
           "thumbnails": [
             {
-              "url": "https://i.ytimg.com/vi/zsCD5XCu6CM/hq720.jpg?sqp=-oaymwEKCNUGEN8DIABIWg&rs=AMzJL3niQa8Bhs60GjeWp9Q3-",
-              "width": 853,
-              "height": 479
+              "url": "https://i.ytimg.com/vi/zsCD5XCu6CM/hq720.jpg?sqp=-oaymwEKCNUGEN8DIABIWg&rs=AMzJL3niQa8Bhs60GjeWp9Q3-"
             }
           ]
         },
@@ -225,7 +215,6 @@
             "playlistSetVideoId": "5F06E02DCCE52CE9",
             "watchEndpointMusicSupportedConfigs": {
               "watchEndpointMusicConfig": {
-                "hasPersistentPlaylistPanel": true,
                 "musicVideoType": "MUSIC_VIDEO_TYPE_OMV"
               }
             }
@@ -239,12 +228,10 @@
             }
           ]
         },
-        "playlistSetVideoId": "5F06E02DCCE52CE9",
-        "canReorder": true
+        "playlistSetVideoId": "5F06E02DCCE52CE9"
       }
     }
   ],
-  "autoPlaying": false,
   "automixItems": [
     {
       "playlistPanelVideoRenderer": {
@@ -297,9 +284,7 @@
         "thumbnail": {
           "thumbnails": [
             {
-              "url": "https://yt3.googleusercontent.com/dNfpEZtqYYsrHaHpSE9ik5vGgUSVLKE5DycRz8VMLdIQV_GYz7GpGUkMnU9I0926zL",
-              "width": 544,
-              "height": 544
+              "url": "https://yt3.googleusercontent.com/dNfpEZtqYYsrHaHpSE9ik5vGgUSVLKE5DycRz8VMLdIQV_GYz7GpGUkMnU9I0926zL"
             }
           ]
         },
@@ -319,7 +304,6 @@
             "playlistSetVideoId": "56B44F6D10557CC6",
             "watchEndpointMusicSupportedConfigs": {
               "watchEndpointMusicConfig": {
-                "hasPersistentPlaylistPanel": true,
                 "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
               }
             }
@@ -333,8 +317,7 @@
             }
           ]
         },
-        "playlistSetVideoId": "56B44F6D10557CC6",
-        "canReorder": true
+        "playlistSetVideoId": "56B44F6D10557CC6"
       }
     },
     {
@@ -388,9 +371,7 @@
         "thumbnail": {
           "thumbnails": [
             {
-              "url": "https://yt3.googleusercontent.com/DMgrzZ84TP0DawBf7NwNbqzQg2-TY_prMUPh7WvjTOOPLxyiTryNgzxBFCkyZhKG0H",
-              "width": 544,
-              "height": 544
+              "url": "https://yt3.googleusercontent.com/DMgrzZ84TP0DawBf7NwNbqzQg2-TY_prMUPh7WvjTOOPLxyiTryNgzxBFCkyZhKG0H"
             }
           ]
         },
@@ -410,7 +391,6 @@
             "playlistSetVideoId": "289F4A46DF0A30D2",
             "watchEndpointMusicSupportedConfigs": {
               "watchEndpointMusicConfig": {
-                "hasPersistentPlaylistPanel": true,
                 "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
               }
             }
@@ -424,8 +404,7 @@
             }
           ]
         },
-        "playlistSetVideoId": "289F4A46DF0A30D2",
-        "canReorder": true
+        "playlistSetVideoId": "289F4A46DF0A30D2"
       }
     }
   ]

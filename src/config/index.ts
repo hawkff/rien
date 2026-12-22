@@ -35,37 +35,13 @@ export const setMenuOption = (key: string, value: unknown) => {
 
 // MAGIC OF TYPESCRIPT
 
-type Prev = [
-  never,
-  0,
-  1,
-  2,
-  3,
-  4,
-  5,
-  6,
-  7,
-  8,
-  9,
-  10,
-  11,
-  12,
-  13,
-  14,
-  15,
-  16,
-  17,
-  18,
-  19,
-  20,
-  ...0[],
-];
+type Prev = [never, 0, 1, 2, 3, 4];
 type Join<K, P> = K extends string | number
   ? P extends string | number
     ? `${K}${'' extends P ? '' : '.'}${P}`
     : never
   : never;
-type Paths<T, D extends number = 10> = [D] extends [never]
+type Paths<T, D extends number = 5> = [D] extends [never]
   ? never
   : T extends object
     ? {

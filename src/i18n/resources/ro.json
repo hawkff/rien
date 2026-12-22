@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Meniul este ascuns, folositi tasta 'Alt' pentru a-l face sa apara (sau tasta 'Esc' daca folositi meniul din aplicatie)",
         "message": "Ascunderea meniului este activata",
         "title": "Ascunderea meniului activata"
       },
@@ -66,16 +65,6 @@
         "detail": "Ne cerem scuze pentru incovenient! va rugam alegeti ce doriti sa faceti:",
         "message": "Applicatia nu raspunde",
         "title": "Fereastra nu raspunde"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Dezactiveaza actualizarile",
-          "download": "Descarca",
-          "ok": "OK"
-        },
-        "detail": "O noua versiune este disponibila si poate fi descarcata pe {{downloadLink}}",
-        "message": "O noua versiune este disponibila",
-        "title": "Actualizare disponibila"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Mereu deasupra",
-          "auto-update": "Actualizare automata",
           "hide-menu": {
             "dialog": {
               "message": "Meniul va fi ascuns la urmatoarea pornire, folositi [Alt] pentru a-l face sa apara (sau ghilimea intoarsa [`] daca folositi meniul applicatiei)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Reclamele au sunetul dezactivat si viteza de redare este x16",
-      "name": "Accelerare reclame"
-    },
     "album-actions": {
       "description": "Adauga butoane pentru Undislike, Like si Unlike pentru toate piesele dintr-un playlist sau album",
       "name": "Actiuni pentru album"
@@ -374,10 +358,6 @@
       "description": "Face bara de navigare semi-transparentă și difuză",
       "name": "Estompează Bara de Navigație"
     },
-    "bypass-age-restrictions": {
-      "description": "Treci peste verificarea de vârstă a Music Player",
-      "name": "Ignoră restricțiile de vârstă"
-    },
     "captions-selector": {
       "description": "Selector de subtitrări pentru piesele audio de pe {{applicationName}}",
       "menu": {
@@ -408,10 +388,6 @@
         }
       },
       "name": "Ceas"
-    },
-    "compact-sidebar": {
-      "description": "Păstrează bara laterală mereu în modul compact",
-      "name": "Bara Laterală Compactă"
     },
     "crossfade": {
       "description": "Tranziționează între melodii",
@@ -509,7 +485,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Conversie: {{percent}}%",
           "converting": "Se convertește…",
           "done": "Descărcat: {{filePath}}",
           "download-info": "Se descarcă {{artist}} -{{title}} [{{videoId}}",
@@ -520,12 +495,10 @@
           "error-while-downloading": "Eroare la descarcareă piesei \"{{author}} - {{title}}\":{{error}}",
           "folder-already-exists": "Dosarul {{playlistFolder}} există deja",
           "getting-playlist-info": "Se adună informațiile despre lista de redare…",
-          "loading": "Se incarcă…",
           "playlist-has-only-one-song": "Lista de redare are doar un element, acesta va fi descărcat direct",
           "playlist-id-not-found": "Niciun ID al listei de redare nu a fost gasit",
           "playlist-is-empty": "Lista de redare este goală",
           "playlist-is-mix-or-private": "Eroare la colectarea informațiilor despre lista de redare: asigurați-vă că nu este privat sau o listă de redare \"Mixed for you\"\n\n{{error}}",
-          "preparing-file": "Se pregătește fișierul…",
           "saving": "Se salvează…",
           "trying-to-get-playlist-id": "Se încearcă obținerea ID-ului listei de redare: {{playlistId}}",
           "video-id-not-found": "Videoclipul nu a fost găsit",
@@ -555,9 +528,6 @@
         "skip-existing": "Treci peste fișierele existente"
       },
       "name": "Descărcător",
-      "renderer": {
-        "can-not-update-progress": "Nu se poate actualiza progresul"
-      },
       "templates": {
         "button": "Descarcă"
       }
@@ -631,7 +601,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Adăugarea piesei a eșuat",
         "closed": "Music Together închis",
         "disconnected": "Music Together deconectat",
         "host-failed": "Nu s-a reușit găzduirea Music Together",
@@ -640,7 +609,6 @@
         "join-failed": "Nu s-a reușit alăturarea la Music Together",
         "joined": "V-ați alăturat Music Together",
         "permission-changed": "Permisiunile Music Together s-au schimbat la \"{{permission}}\"",
-        "remove-song-failed": "Eroare la îndepărtarea melodiei",
         "user-connected": "{{name}} s-a alăturat la Music Together",
         "user-disconnected": "{{name}} a părăsit Music Together"
       }
@@ -656,10 +624,6 @@
           "title": "Urmatoarea pagina"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Elimină butonul de autentificare Google și link-urile din interfață",
-      "name": "Nicio autentificare Google"
     },
     "notifications": {
       "description": "Afișează o notificare când începe să cânte o piesă (notificările interactive sunt disponibile pe Windows)",

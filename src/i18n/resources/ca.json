@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "El menú es troba amagat, premi «Alt» per mostrar-lo (o «Escapament» si utilitza el menú integrat In-App)",
         "message": "S'ha habilitat l'amagament del menú",
         "title": "Amagament del menú habilitat"
       },
@@ -66,16 +65,6 @@
         "detail": "Ho sentim per les molèsties! si us plau, tria què fer:",
         "message": "L'aplicació ha deixat de respondre",
         "title": "La finestra ha deixat de respondre"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Deshabilita les actualitzacions",
-          "download": "Descarrega",
-          "ok": "D'acord"
-        },
-        "detail": "Hi ha una nova versió disponible i pot ser descarregada a {{downloadLink}}",
-        "message": "Hi ha una nova versió disponible",
-        "title": "Actualització disponible"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Mostra sempre per sobre",
-          "auto-update": "Actualitza automàticament",
           "hide-menu": {
             "dialog": {
               "message": "El menú s'amagarà la següent vegada que s'iniciï l'aplicació, prem «Alt» per mostrar-lo (o accent obert « ` » si utilitza el menú integrat In-App)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Si es reprodueix un anunci, silencia l'àudio i el reprodueix a la velocitat 16x",
-      "name": "Accelera els anuncis"
-    },
     "album-actions": {
       "description": "Afegeix botons de «no m'agrada / retirar el no m'agrada» i «m'agrada / retirar el m'agrada» per aplicar-ho a totes les cançons en una llista de reproducció o àlbum",
       "name": "Accions a l'àlbum"
@@ -379,10 +363,6 @@
       "description": "Desenfoca i aplica transparència a la barra de navegació",
       "name": "Desenfoca la barra de navegació"
     },
-    "bypass-age-restrictions": {
-      "description": "Esquiva la verificació d'edat de Music Player",
-      "name": "Esquiva les restriccions d'edat"
-    },
     "captions-selector": {
       "description": "Selector de subtítols per les pistes d'àudio de {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Rellotge"
-    },
-    "compact-sidebar": {
-      "description": "Sempre mostrar la barra lateral en mode compacte",
-      "name": "Barra lateral compacta"
     },
     "crossfade": {
       "description": "Transició creuada (crossfade) entre cançons",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Conversió: {{percent}}%",
           "converting": "Convertint…",
           "done": "Fet: {{filePath}}",
           "download-info": "Descarregant {{artist}} - {{title}} [{{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Error al descarregar «{{author}} - {{title}}»: {{error}}",
           "folder-already-exists": "La carpeta {{playlistFolder}} ja existeix",
           "getting-playlist-info": "Obtenint la informació de la llista de reproducció…",
-          "loading": "Carregant…",
           "playlist-has-only-one-song": "La llista de reproducció té un sol element, descarregant-lo directament",
           "playlist-id-not-found": "No s'ha trobat cap ID de llista de reproducció",
           "playlist-is-empty": "La llista de reproducció és buida",
           "playlist-is-mix-or-private": "Error obtenint la informació de la llista de reproducció: assegura't que no és una llista de reproducció privada o de «Mixos per a tu»\n\n{{error}}",
-          "preparing-file": "Preparant arxiu…",
           "saving": "Desant…",
           "trying-to-get-playlist-id": "Intentant obtenir l'ID de la llista de reproducció: {{playlistId}}",
           "video-id-not-found": "Vídeo no trobat",
@@ -570,9 +543,6 @@
         "skip-existing": "Omet els arxius existents"
       },
       "name": "Descàrregues",
-      "renderer": {
-        "can-not-update-progress": "No es pot actualitzar el progrés"
-      },
       "templates": {
         "button": "Descarrega"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Error al afegir la cançó",
         "closed": "Music Together tancat",
         "disconnected": "Music Together desconnectat",
         "host-failed": "No s'ha pogut començar el Music Together",
@@ -655,7 +624,6 @@
         "join-failed": "Error al unir-se al Music Together",
         "joined": "T'has unit al Music Together",
         "permission-changed": "Els permisos de Music Together han canviat a «{{permission}}»",
-        "remove-song-failed": "Error al eliminar la cançó",
         "user-connected": "{{name}} s'ha unit al Music Together",
         "user-disconnected": "{{name}} s'ha desconnectat del Music Together"
       }
@@ -671,10 +639,6 @@
           "title": "Pàgina següent"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Elimina els botons d'inici de sessió de Google de la interfície",
-      "name": "Amaga l'inici de sessió de Google"
     },
     "notifications": {
       "description": "Mostra una notificació quan una cançó es comença a reproduir (les notificacions interactives estan disponibles a Windows)",

@@ -52,9 +52,17 @@ export const setMuteAndVolume = (
 };
 
 export const toggleMute = (api: MusicPlayer) => {
-  // After a volume of 0 the store still has the volume before it
-  const volume = api.getVolume() || (appStore()?.getState().player.volume ?? 0);
-  setMuteAndVolume(api, !api.isMuted(), volume);
+  const muted = !api.isMuted();
+  if (api.getVolume() === 0) {
+    // After a volume of 0 the store still has the volume before it
+    const volume = appStore()?.getState().player.volume ?? 0;
+    setMuteAndVolume(api, muted, volume);
+    return;
+  }
+  if (muted) api.mute();
+  else api.unMute();
+  // The older bar's slider can stand elsewhere than the player's volume
+  appStore()?.dispatch({ type: 'SET_MUTED', payload: muted });
 };
 
 // Both bars' layouts mark fullscreen on ytmusic-app-layout

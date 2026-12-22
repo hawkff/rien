@@ -2,23 +2,12 @@ import { APPLICATION_NAME, t } from '@/i18n';
 import { createPlugin } from '@/utils';
 
 import backend from './back';
-import renderer, {
-  type CaptionsSelectorConfig,
-  type LanguageOptions,
-} from './renderer';
-
-import type { MusicPlayer } from '@/types/music-player';
+import renderer, { type CaptionsSelectorConfig } from './renderer';
 
 export default createPlugin<
   unknown,
   unknown,
-  {
-    captionsSettingsButton?: HTMLElement;
-    captionTrackList: LanguageOptions[] | null;
-    api: MusicPlayer | null;
-    config: CaptionsSelectorConfig | null;
-    videoChangeListener: () => void;
-  },
+  typeof renderer,
   CaptionsSelectorConfig
 >({
   name: () => t('plugins.captions-selector.name'),

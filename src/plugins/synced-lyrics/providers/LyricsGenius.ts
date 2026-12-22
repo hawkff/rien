@@ -107,42 +107,17 @@ interface Response {
 }
 
 interface Section {
-  hits: {
-    highlights: unknown[];
-    index: string;
-    type: string;
-    result: Result;
-  }[];
+  hits: { result: Result }[];
 }
 
 interface Result {
-  api_path: string;
-  artist_names: string;
-  full_title: string;
-  id: number;
-  instrumental: boolean;
   path: string;
-  release_date_components: ReleaseDateComponents;
   title: string;
-  title_with_featured: string;
-  updated_by_human_at: number;
-  url: string;
-  featured_artists: Artist[];
   primary_artist: Artist;
   primary_artists: Artist[];
 }
 
 interface Artist {
-  api_path: string;
-  id: number;
-  image_url: string;
   name: string;
-  slug: string;
   url: string;
-}
-
-interface ReleaseDateComponents {
-  year: number;
-  month: number;
-  day: number;
 }

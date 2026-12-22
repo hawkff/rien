@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "'Alt' 키를 눌러 숨겨진 메뉴를 표시할 수 있습니다 (인앱 메뉴를 사용하는 경우 'Esc' 키를 사용)",
         "message": "메뉴 숨기기가 활성화되어 있음",
         "title": "메뉴 숨기기 활성화됨"
       },
@@ -66,16 +65,6 @@
         "detail": "불편을 드려 죄송합니다! 다음 중 하나를 선택해 주세요.",
         "message": "애플리케이션이 응답하지 않습니다",
         "title": "창이 응답하지 않음"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "업데이트 비활성화하기",
-          "download": "다운로드",
-          "ok": "확인"
-        },
-        "detail": "새 버전을 {{downloadLink}}에서 설치할 수 있습니다",
-        "message": "새 버전을 사용할 수 있습니다",
-        "title": "업데이트 사용 가능"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "항상 최상단에 표시하기",
-          "auto-update": "자동 업데이트",
           "hide-menu": {
             "dialog": {
               "message": "다음 실행 시 메뉴가 숨겨집니다. 표시하려면 [Alt] 키를 사용하세요 (인앱 메뉴를 사용하는 경우 백틱 [`] 키를 사용하세요)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "광고가 재생될 때 소리를 음소거하고 재생 속도를 16배로 설정합니다",
-      "name": "광고 배속"
-    },
     "album-actions": {
       "description": "좋아요, 싫어요 버튼을 추가하고, 결과를 재생 목록 또는 앨범의 모든 노래에 적용합니다",
       "name": "앨범 액션"
@@ -379,10 +363,6 @@
       "description": "탐색 바를 투명하고 흐릿하게 만듭니다",
       "name": "탐색 바 흐림 효과"
     },
-    "bypass-age-restrictions": {
-      "description": "플레이어의 연령 확인 인증 우회",
-      "name": "나이 제한 우회"
-    },
     "captions-selector": {
       "description": "{{applicationName}} 트랙용 자막 선택기입니다",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "시계"
-    },
-    "compact-sidebar": {
-      "description": "사이드바를 항상 컴팩트 모드로 설정합니다",
-      "name": "컴팩트 사이드바"
     },
     "crossfade": {
       "description": "노래 사이에 크로스페이드 효과를 적용합니다",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "변환율: {{percent}}%",
           "converting": "변환 중…",
           "done": "완료: {{filePath}}",
           "download-info": "{{artist}} - {{title}} [{{videoId}} 다운로드 중",
@@ -535,12 +510,10 @@
           "error-while-downloading": "\"{{author}} - {{title}}\" 다운로드 중 오류 발생: {{error}}",
           "folder-already-exists": "{{playlistFolder}} 폴더가 이미 존재합니다",
           "getting-playlist-info": "재생목록 정보를 가져오는 중…",
-          "loading": "로딩 중…",
           "playlist-has-only-one-song": "재생목록에 한 항목만 존재합니다. 직접 다운로드합니다",
           "playlist-id-not-found": "재생목록 ID를 찾을 수 없습니다",
           "playlist-is-empty": "재생목록이 비어있습니다",
           "playlist-is-mix-or-private": "재생목록 정보 가져오는 중 오류 발생: 비공개 재생목록 또는 \"나만을 위한 맞춤 믹스\" 재생목록이 아닌지 확인하세요\n\n{{error}}",
-          "preparing-file": "파일 준비 중…",
           "saving": "저장 중…",
           "trying-to-get-playlist-id": "재생목록 ID를 가져오는 중: {{playlistId}}",
           "video-id-not-found": "영상을 찾을 수 없습니다",
@@ -570,9 +543,6 @@
         "skip-existing": "이미 존재하는 파일 넘기기"
       },
       "name": "다운로더",
-      "renderer": {
-        "can-not-update-progress": "진행 상황을 업데이트 할 수 없음"
-      },
       "templates": {
         "button": "다운로드"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Music Together [베타]",
       "toast": {
-        "add-song-failed": "노래 추가 실패",
         "closed": "Music Together가 닫혔습니다",
         "disconnected": "Music Together 연결이 끊어졌습니다",
         "host-failed": "Music Together를 열 수 없습니다",
@@ -655,7 +624,6 @@
         "join-failed": "Music Together에 참여할 수 없습니다",
         "joined": "Music Together에 참여했습니다",
         "permission-changed": "Music Together 제어 권한이 \"{{permission}}\"(으)로 변경되었습니다",
-        "remove-song-failed": "노래 제거 실패",
         "user-connected": "{{name}}님이 Music Together에 참여했습니다",
         "user-disconnected": "{{name}}님이 Music Together에서 나갔습니다"
       }
@@ -671,10 +639,6 @@
           "title": "다음 페이지로 이동"
         }
       }
-    },
-    "no-google-login": {
-      "description": "UI에서 Google 로그인 버튼 및 링크 제거하기",
-      "name": "Google 로그인 제거"
     },
     "notifications": {
       "description": "노래 재생이 시작되면 알림을 표시 (Windows에서는 대화형 알림 사용 가능)",

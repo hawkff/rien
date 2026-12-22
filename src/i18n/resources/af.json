@@ -34,7 +34,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Kieslys is versteek, gebruik 'Alt' om dit te wys (of 'Escape' as die In-Toep Kieslys gebruik word)",
         "message": "Wegsteek Kieslys is aangesit",
         "title": "Wegsteek Kieslys Aangesit"
       },
@@ -56,16 +55,6 @@
         "detail": "Ons is jammer vir die ongerief! kies asseblief wat om te doen:",
         "message": "Die applikasie is onreagerend",
         "title": "Venster Onreagerend"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Deaktiveer Bywerkings",
-          "download": "Laai af",
-          "ok": "Ok"
-        },
-        "detail": "n Nuwe weergawe is beskikbaar en kan afgelaai word by {{downloadLink}}",
-        "message": "n Nuwe weergawe is beskikbaar",
-        "title": "Bywerking Beskikbaar"
       }
     },
     "menu": {

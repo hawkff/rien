@@ -1,12 +1,9 @@
 import type { GetState, QueueItem } from '@/types/datahost-get-state';
-import type { MusicPlayer } from '@/types/music-player';
 
-type StoreState = GetState;
 export type Store = {
   dispatch: (obj: { type: string; payload?: unknown }) => void;
 
-  getState: () => StoreState;
-  replaceReducer: (param1: unknown) => unknown;
+  getState: () => GetState;
   subscribe: (callback: () => void) => unknown;
 };
 
@@ -34,12 +31,6 @@ export type AddToToastAction = {
   };
 };
 
-export type AppElement = HTMLElement & AppAPI;
-export type AppAPI = {
-  queue: QueueAPI;
-  playerApi: MusicPlayer;
-
+export type AppElement = HTMLElement & {
   handleAddToToastAction?: (action: AddToToastAction) => void;
-
-  // TODO: Add more
 };

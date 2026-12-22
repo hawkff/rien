@@ -24,7 +24,7 @@ import electronDebug from 'electron-debug';
 import is from 'electron-is';
 import unhandled from 'electron-unhandled';
 import { deepEqual } from 'fast-equals';
-import { languageResources } from 'virtual:i18n';
+import { languageNames } from 'virtual:i18n';
 import { allPlugins, mainPlugins } from 'virtual:plugins';
 
 import * as config from '@/config';
@@ -684,9 +684,6 @@ app.on('activate', async () => {
   }
 });
 
-const getDefaultLocale = async (locale: string) =>
-  Object.keys(await languageResources()).includes(locale) ? locale : null;
-
 app.whenReady().then(async () => {
   // The version number stays at the upstream release, so the About panel also
   // names the commit and date of the build. The build replaces both values.
@@ -701,8 +698,8 @@ app.whenReady().then(async () => {
   );
 
   if (!config.get('options.language')) {
-    const locale = await getDefaultLocale(app.getLocale());
-    if (locale) {
+    const locale = app.getLocale();
+    if (Object.hasOwn(languageNames, locale)) {
       config.set('options.language', locale);
     }
   }

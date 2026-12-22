@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Меню скрыто, используйте 'Alt' чтобы показать его ('Escape' если используете внутреннее меню приложения)",
         "message": "Скрытие меню включено",
         "title": "Включено скрытие меню"
       },
@@ -66,16 +65,6 @@
         "detail": "Извините за причиненные неудобства! Пожалуйста, выберите, что делать:",
         "message": "Приложение не отвечает",
         "title": "Окно не отвечает"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Отключить обновления",
-          "download": "Скачать",
-          "ok": "OK"
-        },
-        "detail": "Новая версия доступна для загрузки на {{downloadLink}}",
-        "message": "Доступна новая версия",
-        "title": "Доступно обновление"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Поверх остальных окон",
-          "auto-update": "Автообновление",
           "hide-menu": {
             "dialog": {
               "message": "Меню будет скрыто при следующем запуске, используйте [Alt] чтобы показать его (или [`] если используйте меню внутри приложения)",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Если воспроизводится реклама, аудио заглушается и скорость воспроизведения устанавливается на 16х",
-      "name": "Ускоренная перемотка"
-    },
     "album-actions": {
       "description": "Добавляет кнопки Undislike, Dislike и Unlike, чтобы применять их на все композиции в плейлисте или альбоме",
       "name": "Действия с альбомом"
@@ -379,10 +363,6 @@
       "description": "Делает панель навигации прозрачной и размытой",
       "name": "Размытие панели навигации"
     },
-    "bypass-age-restrictions": {
-      "description": "Обход проверки возраста на Music Player",
-      "name": "Обход возрастных ограничений"
-    },
     "captions-selector": {
       "description": "Выбор субтитров для аудиотреков в {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Часы"
-    },
-    "compact-sidebar": {
-      "description": "Боковая панель всегда в компактном режиме",
-      "name": "Компактная боковая панель"
     },
     "crossfade": {
       "description": "Плавный переход между песнями",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Конвертация: {{percent}}%",
           "converting": "Конвертация…",
           "done": "Выполнено: {{filePath}}",
           "download-info": "Скачиваем {{artist}}-{{title}} {{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Ошибка при скачивании \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Папка {{playlistFolder}} уже существует",
           "getting-playlist-info": "Получаем информацию о плейлисте…",
-          "loading": "Загрузка…",
           "playlist-has-only-one-song": "В плейлисте только одна песня, скачиваем напрямую",
           "playlist-id-not-found": "Плейлист не найден",
           "playlist-is-empty": "Плейлист пуст",
           "playlist-is-mix-or-private": "Ошибка при получении данных о плейлисте: убедитесь что он не приватный или \"Только для вас\" плейлист\n\n{{error}}",
-          "preparing-file": "Подготавливаем файл…",
           "saving": "Сохраняем…",
           "trying-to-get-playlist-id": "Пытаемся получить ID плейлиста: {{playlistId}}",
           "video-id-not-found": "Видео не найдено",
@@ -570,9 +543,6 @@
         "skip-existing": "Пропускать уже существующие файлы"
       },
       "name": "Загрузчик",
-      "renderer": {
-        "can-not-update-progress": "Невозможно обновить прогресс"
-      },
       "templates": {
         "button": "Скачать"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Не удалось добавить песню",
         "closed": "Music Together закрыт",
         "disconnected": "Music Together отключен",
         "host-failed": "Не удалось запустить Music Together",
@@ -655,7 +624,6 @@
         "join-failed": "Не удалось присоединиться к Music Together",
         "joined": "Присоединился к Music Together",
         "permission-changed": "Разрешения Music Together изменены на \"{{permission}}\"",
-        "remove-song-failed": "Не удалось удалить песню",
         "user-connected": "{{name}} присоединился к Music Together",
         "user-disconnected": "{{name}} отключился от Music Together"
       }
@@ -671,10 +639,6 @@
           "title": "Следующая страница"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Убрать из интерфейса кнопки и ссылки для входа через Google",
-      "name": "Без входа в систему Google"
     },
     "notifications": {
       "description": "Показывать уведомления о начале воспроизведения песни (интерактивные уведомления доступны в Windows)",

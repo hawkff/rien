@@ -1,185 +1,85 @@
-import { basename, resolve, extname, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-import { globSync } from 'glob';
-import { Project } from 'ts-morph';
+import { existsSync, readdirSync } from 'node:fs';
+import { parse, resolve } from 'node:path';
 
 // HACK: DO NOT USE @ ALIAS IN THIS FILE, IT WILL CAUSE PROBLEMS
 import { Platform } from '../src/types/plugins';
 
-const kebabToCamel = (text: string) =>
-  text.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase());
+const folder = resolve('src/plugins');
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const globalProject = new Project({
-  tsConfigFilePath: resolve(__dirname, '..', 'tsconfig.json'),
-  skipAddingFilesFromTsConfig: true,
-  skipLoadingLibFiles: true,
-  skipFileDependencyResolution: true,
-});
+// A plugin is a file, or a folder with an index file
+const plugins = () =>
+  readdirSync(folder, { withFileTypes: true })
+    .filter(({ name }) => name !== 'utils')
+    // Not what macOS leaves behind: .DS_Store, ._name.ts
+    .filter((entry) =>
+      entry.isFile() ? /^[^.].*\.tsx?$/.test(entry.name) : !entry.name.startsWith('.'),
+    )
+    .map((entry) => {
+      const path = `${folder}/${entry.name}`;
+      if (entry.isFile()) return { id: parse(entry.name).name, path };
+      const index = ['index.ts', 'index.tsx'].find((file) =>
+        existsSync(`${path}/${file}`),
+      );
+      if (!index) throw new Error(`No index file in ${path}`);
+      return { id: entry.name, path: `${path}/${index}` };
+    })
+    .sort((a, b) => (a.path < b.path ? -1 : 1));
 
 export const pluginVirtualModuleGenerator = (
   mode: 'main' | 'preload' | 'renderer',
 ) => {
-  const srcPath = resolve(__dirname, '..', 'src');
-  const plugins = globSync([
-    'src/plugins/*/index.{js,ts,jsx,tsx}',
-    'src/plugins/*.{js,ts,jsx,tsx}',
-    '!src/plugins/utils/**/*',
-    '!src/plugins/utils/*',
-  ]).map((path) => {
-    let name = basename(path);
-    if (
-      name === 'index.ts' ||
-      name === 'index.js' ||
-      name === 'index.jsx' ||
-      name === 'index.tsx'
-    ) {
-      name = basename(resolve(path, '..'));
-    }
+  const all = plugins();
+  const entries = (value: (plugin: (typeof all)[number], at: number) => string) =>
+    all.map((plugin, at) => `  "${plugin.id}": ${value(plugin, at)},`).join('\n');
 
-    name = name.replace(extname(name), '');
-
-    return { name, path };
-  });
-  // glob's order depends on the file system and the runtime.
-  plugins.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
-
-  const src = globalProject.createSourceFile(
-    'vm:pluginIndexes',
-    (writer) => {
-      for (const { name, path } of plugins) {
-        const absolutePath = resolve(srcPath, '..', path).replace(/\\/g, '/');
-        if (mode === 'main' || mode === 'renderer') {
-          // dynamic import (for main, and for the page, where each plugin
-          // becomes its own chunk that is only injected when it is enabled)
-          writer.writeLine(
-            `const ${kebabToCamel(name)}PluginImport = () => import('${absolutePath}');`,
-          );
-          writer.writeLine(
-            `const ${kebabToCamel(name)}Plugin = async () => (await ${kebabToCamel(name)}PluginImport()).default;`,
-          );
-          writer.writeLine(
-            `const ${kebabToCamel(name)}PluginStub = async () => (await ${kebabToCamel(name)}PluginImport()).pluginStub;`,
-          );
-        } else {
-          // static import (preload does not support dynamic import)
-          writer.writeLine(
-            `import ${kebabToCamel(name)}PluginImport, { pluginStub as ${kebabToCamel(name)}PluginStubImport } from "${absolutePath}";`,
-          );
-          writer.writeLine(
-            `const ${kebabToCamel(name)}Plugin = () => Promise.resolve(${kebabToCamel(name)}PluginImport);`,
-          );
-          writer.writeLine(
-            `const ${kebabToCamel(name)}PluginStub = () => Promise.resolve(${kebabToCamel(name)}PluginStubImport);`,
-          );
-        }
-      }
-
-      writer.blankLine();
-      if (mode === 'main' || mode === 'preload') {
-        writer.writeLine("import is from 'electron-is';");
-        writer.writeLine('globalThis.electronIs = is;');
-      }
-      writer.write(supportsPlatform.toString());
-      writer.blankLine();
-
-      // Context-specific exports
-      writer.writeLine(`let ${mode}PluginsCache = null;`);
-      writer.writeLine(`export const ${mode}Plugins = async () => {`);
-      writer.writeLine(
-        `  if (${mode}PluginsCache) return await ${mode}PluginsCache;`,
-      );
-      writer.writeLine(
-        '  const { promise, resolve } = Promise.withResolvers();',
-      );
-      writer.writeLine('  ' + `${mode}PluginsCache = promise;`);
-      writer.writeLine('  const pluginEntries = await Promise.all([');
-      for (const { name } of plugins) {
-        const checkMode = mode === 'main' ? 'backend' : mode;
-        // HACK: To avoid situation like importing renderer plugins in main
-        writer.writeLine(
-          `    ${kebabToCamel(name)}Plugin().then((plg) => plg['${checkMode}'] ? ["${name}", plg] : null),`,
-        );
-      }
-      writer.writeLine('  ]);');
-      writer.writeLine(
-        '  resolve(pluginEntries.filter((entry) => entry && supportsPlatform(entry[1])).reduce((acc, [name, plg]) => { acc[name] = plg; return acc; }, {}));',
-      );
-      writer.writeLine(`  return await ${mode}PluginsCache;`);
-      writer.writeLine('};');
-      writer.blankLine();
-
-      if (mode === 'renderer') {
-        writer.writeLine('const rendererPluginLoaders = {');
-        for (const { name } of plugins) {
-          writer.writeLine(`  "${name}": ${kebabToCamel(name)}Plugin,`);
-        }
-        writer.writeLine('};');
-        writer.writeLine(
-          'export const rendererPluginIds = Object.keys(rendererPluginLoaders);',
-        );
-        writer.writeLine('export const rendererPlugin = async (id) => {');
-        writer.writeLine(
-          '  if (!Object.hasOwn(rendererPluginLoaders, id)) return undefined;',
-        );
-        writer.writeLine('  const plugin = await rendererPluginLoaders[id]();');
-        writer.writeLine(
-          '  return plugin.renderer && supportsPlatform(plugin) ? plugin : undefined;',
-        );
-        writer.writeLine('};');
-        writer.blankLine();
-      }
-
-      if (mode === 'preload') {
-        writer.writeLine('export const pluginStubs = {');
-        for (const { name } of plugins) {
-          writer.writeLine(`  "${name}": ${kebabToCamel(name)}PluginStubImport,`);
-        }
-        writer.writeLine('};');
-        writer.blankLine();
-      }
-
-      // All plugins export (stub only) // Omit<Plugin, 'backend' | 'preload' | 'renderer'>
-      writer.writeLine('let allPluginsCache = null;');
-      writer.writeLine('export const allPlugins = async () => {');
-      writer.writeLine('  if (allPluginsCache) return await allPluginsCache;');
-      writer.writeLine(
-        '  const { promise, resolve } = Promise.withResolvers();',
-      );
-      writer.writeLine('  allPluginsCache = promise;');
-      writer.writeLine('  const stubEntries = await Promise.all([');
-      for (const { name } of plugins) {
-        writer.writeLine(
-          `    ${kebabToCamel(name)}PluginStub().then((stub) => ["${name}", stub]),`,
-        );
-      }
-      writer.writeLine('  ]);');
-      writer.writeLine(
-        '  resolve(stubEntries.filter(entry => entry && supportsPlatform(entry[1])).reduce((acc, [name, plg]) => { acc[name] = plg; return acc; }, {}));',
-      );
-      writer.writeLine('  return await promise;');
-      writer.writeLine('};');
-      writer.blankLine();
-    },
-    { overwrite: true },
-  );
-
-  return src.getText();
-};
-
-function supportsPlatform({ platform }: { platform: string }) {
+  const head = `${mode === 'renderer' ? '' : "import is from 'electron-is';\nglobalThis.electronIs = is;\n"}
+const supportsPlatform = ({ platform }) => {
   if (typeof platform !== 'number') return true;
-
-  const is = (globalThis as typeof globalThis & {
-    electronIs: typeof import('electron-is');
-  }).electronIs;
-
-  if (is.windows()) return (platform & Platform.Windows) !== 0;
-  if (is.macOS()) return (platform & Platform.macOS) !== 0;
-  if (is.linux()) return (platform & Platform.Linux) !== 0;
-  if (is.freebsd()) return (platform & Platform.Freebsd) !== 0;
-
-  // unknown platform
+  const is = globalThis.electronIs;
+  if (is.windows()) return (platform & ${Platform.Windows}) !== 0;
+  if (is.macOS()) return (platform & ${Platform.macOS}) !== 0;
+  if (is.linux()) return (platform & ${Platform.Linux}) !== 0;
+  if (is.freebsd()) return (platform & ${Platform.Freebsd}) !== 0;
   return false;
-}
+};
+`;
+
+  // For the page each plugin becomes its own chunk, which is only injected when
+  // the plugin is enabled
+  if (mode === 'renderer') {
+    return `${head}
+const loaders = {
+${entries(({ path }) => `() => import('${path}')`)}
+};
+export const rendererPluginIds = Object.keys(loaders);
+export const rendererPlugin = async (id) => {
+  if (!Object.hasOwn(loaders, id)) return undefined;
+  const plugin = (await loaders[id]()).default;
+  return plugin.renderer && supportsPlatform(plugin) ? plugin : undefined;
+};
+`;
+  }
+
+  // The preload script can't import at run time
+  const preload = mode === 'preload';
+  const imports = preload
+    ? all.map(({ path }, at) => `import * as plugin${at} from '${path}';`).join('\n')
+    : '';
+  return `${imports}
+${head}
+const loaders = {
+${entries(({ path }, at) => (preload ? `() => plugin${at}` : `() => import('${path}')`))}
+};
+const load = (name, wanted) => {
+  let loaded;
+  return () => (loaded ??= Promise.all(
+    Object.entries(loaders).map(async ([id, load]) => [id, (await load())[name]]),
+  ).then((all) => Object.fromEntries(
+    all.filter(([, plugin]) => wanted(plugin) && supportsPlatform(plugin)),
+  )));
+};
+export const allPlugins = load('pluginStub', () => true);
+export const ${mode}Plugins = load('default', (plugin) => plugin.${preload ? 'preload' : 'backend'});
+${preload ? `export const pluginStubs = {\n${entries((_, at) => `plugin${at}.pluginStub`)}\n};` : ''}
+`;
+};

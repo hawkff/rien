@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Menyn är dold. Tryck på Alt för att visa den (eller Esc om du använder Meny i appen)",
         "message": "Menyn är dold",
         "title": "Menyn är dold"
       },
@@ -66,16 +65,6 @@
         "detail": "Vi beklagar besväret! Välj vad du vill göra:",
         "message": "Programmet svarar inte",
         "title": "Fönstret svarar inte"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Stäng av uppdateringar",
-          "download": "Ladda ned",
-          "ok": "OK"
-        },
-        "detail": "En ny version är tillgänglig och kan laddas ned via {{downloadLink}}",
-        "message": "En ny version är tillgänglig",
-        "title": "Uppdatering tillgänglig"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Alltid överst",
-          "auto-update": "Automatiska uppdateringar",
           "hide-menu": {
             "dialog": {
               "message": "Menyn döljs nästa gång appen startas. Tryck på Alt för att visa den (eller ` om du använder Meny i appen).",
@@ -215,10 +203,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Om en annons spelas, tystas ljudet och uppspelningshastigheten sätts till 16×",
-      "name": "Snabba upp annonser"
-    },
     "album-actions": {
       "description": "Lägger till knappar för Ta bort ogilla-markering, Ogilla, Gilla och Ta bort gilla-markering för alla låtar i en spellista eller ett album",
       "name": "Albumåtgärder"
@@ -379,10 +363,6 @@
       "description": "Gör navigeringsfältet genomskinligt och oskarpt",
       "name": "Oskarpt navigeringsfält"
     },
-    "bypass-age-restrictions": {
-      "description": "Kringgå musikspelarens åldersverifiering",
-      "name": "Kringgå åldersbegränsningar"
-    },
     "captions-selector": {
       "description": "Välj undertexter för ljudspår i {{applicationName}}",
       "menu": {
@@ -416,10 +396,6 @@
         }
       },
       "name": "Klocka"
-    },
-    "compact-sidebar": {
-      "description": "Visa alltid sidofältet i kompakt läge",
-      "name": "Kompakt sidofält"
     },
     "crossfade": {
       "description": "Övertona mellan låtar",
@@ -524,7 +500,6 @@
           }
         },
         "feedback": {
-          "conversion-progress": "Konvertering: {{percent}}%",
           "converting": "Konverterar…",
           "done": "Klart: {{filePath}}",
           "download-info": "Laddar ned {{artist}} - {{title}} [{{videoId}}",
@@ -535,12 +510,10 @@
           "error-while-downloading": "Fel vid nedladdning av \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Mappen {{playlistFolder}} finns redan",
           "getting-playlist-info": "Hämtar information om spellistan…",
-          "loading": "Laddar…",
           "playlist-has-only-one-song": "Spellistan innehåller endast ett objekt. Det hämtas direkt.",
           "playlist-id-not-found": "Inget spelliste-ID hittades",
           "playlist-is-empty": "Spellistan är tom",
           "playlist-is-mix-or-private": "Det gick inte att hämta spellisteinformationen. Kontrollera att spellistan inte är privat eller en \"Mixat för dig\"-spellista.\n\n{{error}}",
-          "preparing-file": "Förbereder fil…",
           "saving": "Sparar…",
           "trying-to-get-playlist-id": "Försöker hämta spelliste-ID:t: {{playlistId}}",
           "video-id-not-found": "Videon hittades inte",
@@ -570,9 +543,6 @@
         "skip-existing": "Hoppa över befintliga filer"
       },
       "name": "Nedladdning",
-      "renderer": {
-        "can-not-update-progress": "Kan inte uppdatera förlopp"
-      },
       "templates": {
         "button": "Ladda ned"
       }
@@ -646,7 +616,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Det gick inte att lägga till låten",
         "closed": "Music Together stängdes",
         "disconnected": "Anslutningen till Music Together bröts",
         "host-failed": "Det gick inte att starta Music Together som värd",
@@ -655,7 +624,6 @@
         "join-failed": "Det gick inte att gå med i Music Together",
         "joined": "Gick med i Music Together",
         "permission-changed": "Behörigheten för Music Together ändrades till \"{{permission}}\"",
-        "remove-song-failed": "Det gick inte att ta bort låten",
         "user-connected": "{{name}} gick med i Music Together",
         "user-disconnected": "{{name}} lämnade Music Together"
       }
@@ -671,10 +639,6 @@
           "title": "Gå till nästa sida"
         }
       }
-    },
-    "no-google-login": {
-      "description": "Ta bort Google-inloggningsknappar och länkar från gränssnittet",
-      "name": "Ingen Google-inloggning"
     },
     "notifications": {
       "description": "Visa en notis när en låt börjar spelas (interaktiva notiser finns på Windows)",

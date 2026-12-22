@@ -44,7 +44,6 @@
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Menuen er gemt, brug 'Alt' knappen for at vise den igen (eller 'Escape' hvis In-App menuen bruges)",
         "message": "Skjul menuen er aktiveret",
         "title": "Skjult menu aktiveret"
       },
@@ -66,16 +65,6 @@
         "detail": "Vi undskylder for ubelejligheden! Vælg næste handling:",
         "message": "Appen svarer ikke",
         "title": "Vindue svarer ikke"
-      },
-      "update-available": {
-        "buttons": {
-          "disable": "Slå opdateringer fra",
-          "download": "Hent",
-          "ok": "OK"
-        },
-        "detail": "En ny version er tilgængelig og kan downloades her: {{downloadLink}}",
-        "message": "En ny version er tilgængelig",
-        "title": "Opdatering tilgængelig"
       }
     },
     "menu": {
@@ -113,7 +102,6 @@
             }
           },
           "always-on-top": "Altid øverst",
-          "auto-update": "Automatisk opdatering",
           "hide-menu": {
             "dialog": {
               "message": "Menuen vil være lukket næste gang appen starter. Brug [Alt] for at vise den (Eller backtick [`] hvis in-app-menu bruges)",
@@ -212,10 +200,6 @@
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Hvis en reklame afspilles, slår den lyden fra og sætter hastigheden til 16x",
-      "name": "Spol igennem reklamen"
-    },
     "album-color-theme": {
       "menu": {
         "color-mix-ratio": {
