@@ -20,6 +20,8 @@ export default createPlugin<
     loadObserver?: MutationObserver;
     changeObserver?: MutationObserver;
     waiting: boolean;
+    dispose?: () => void;
+    removeButtons(): void;
     onPageChange(): void;
     loadFullList: (event: MouseEvent) => void;
     applyToList(id: string, loader: HTMLElement): void;
@@ -70,42 +72,6 @@ export default createPlugin<
       const [likeMaskSize, setLikeMaskSize] = createSignal(DEFAULT_MASK_SIZE);
       const [unLikeMaskSize, setUnLikeMaskSize] =
         createSignal(DEFAULT_MASK_SIZE);
-
-      const buttonContainer = document.createElement('div');
-      buttonContainer.style.display = 'flex';
-      buttonContainer.style.flexDirection = 'row';
-
-      render(
-        () => (
-          <>
-            <Show when={showUnDislike()}>
-              <UnDislikeButton
-                maskSize={unDislikeMaskSize()}
-                onClick={this.loadFullList}
-              />
-            </Show>
-            <Show when={showDislike()}>
-              <DislikeButton
-                maskSize={dislikeMaskSize()}
-                onClick={this.loadFullList}
-              />
-            </Show>
-            <Show when={showLike()}>
-              <LikeButton
-                maskSize={likeMaskSize()}
-                onClick={this.loadFullList}
-              />
-            </Show>
-            <Show when={showUnLike()}>
-              <UnLikeButton
-                maskSize={unLikeMaskSize()}
-                onClick={this.loadFullList}
-              />
-            </Show>
-          </>
-        ),
-        buttonContainer,
-      );
 
       //Finds the playlist
       const playlist =
@@ -193,7 +159,46 @@ export default createPlugin<
       }
       const menuParent =
         document.querySelector('#action-buttons')?.parentElement;
+      // The page changes many times while it loads: draw the buttons once
       if (menuParent && !document.querySelector('.like-menu')) {
+        this.removeButtons();
+
+        const buttonContainer = document.createElement('div');
+        buttonContainer.style.display = 'flex';
+        buttonContainer.style.flexDirection = 'row';
+
+        this.dispose = render(
+          () => (
+            <>
+              <Show when={showUnDislike()}>
+                <UnDislikeButton
+                  maskSize={unDislikeMaskSize()}
+                  onClick={this.loadFullList}
+                />
+              </Show>
+              <Show when={showDislike()}>
+                <DislikeButton
+                  maskSize={dislikeMaskSize()}
+                  onClick={this.loadFullList}
+                />
+              </Show>
+              <Show when={showLike()}>
+                <LikeButton
+                  maskSize={likeMaskSize()}
+                  onClick={this.loadFullList}
+                />
+              </Show>
+              <Show when={showUnLike()}>
+                <UnLikeButton
+                  maskSize={unLikeMaskSize()}
+                  onClick={this.loadFullList}
+                />
+              </Show>
+            </>
+          ),
+          buttonContainer,
+        );
+
         const menu = document.createElement('div');
         menu.id = 'ytmd-album-action-buttons';
         menu.className =
@@ -262,9 +267,12 @@ export default createPlugin<
     stop() {
       this.observer?.disconnect();
       this.changeObserver?.disconnect();
-      for (const button of document.querySelectorAll('.like-menu')) {
-        button.remove();
-      }
+      this.removeButtons();
+    },
+    removeButtons() {
+      this.dispose?.();
+      this.dispose = undefined;
+      document.querySelector('#ytmd-album-action-buttons')?.remove();
     },
   },
 });

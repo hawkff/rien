@@ -47,7 +47,9 @@ export interface SongInfo {
 
 // Grab the native image using the src
 export const getImage = async (src: string): Promise<Electron.NativeImage> => {
-  const result = await net.fetch(src);
+  // Song changes wait for the cover, so a stalled request must end
+  const result = await net.fetch(src, { signal: AbortSignal.timeout(5000) });
+  if (!result.ok) throw new Error(`The image answered ${result.status}`);
   const output = nativeImage.createFromBuffer(
     Buffer.from(await result.arrayBuffer()),
   );
@@ -99,7 +101,7 @@ const handleData = async (
     }
     // Used for options.resumeOnStart
     config.set('url', microformat.urlCanonical);
-    songInfo.alternativeTitle = microformat.linkAlternates.find(
+    songInfo.alternativeTitle = microformat.linkAlternates?.find(
       (link) => link.title,
     )?.title;
     songInfo.tags = Array.isArray(microformat.tags) ? microformat.tags : [];
@@ -131,7 +133,7 @@ const handleData = async (
         // HACK: Podcast's participant is not the artist
         if (!config.get('options.usePodcastParticipantAsArtist')) {
           songInfo.artist = cleanupName(
-            data.microformat.microformatDataRenderer.pageOwnerDetails.name,
+            microformat?.pageOwnerDetails?.name ?? videoDetails.author,
           );
         }
         break;
@@ -140,28 +142,32 @@ const handleData = async (
         // HACK: This is a workaround for "podcast" types where "musicVideoType" doesn't exist. Google :facepalm:
         if (
           !config.get('options.usePodcastParticipantAsArtist') &&
-          (data.responseContext.serviceTrackingParams
+          (data.responseContext?.serviceTrackingParams
             ?.at(0)
             ?.params?.find((it) => it.key === 'ipcc')?.value ?? '1') != '0'
         ) {
           songInfo.artist = cleanupName(
-            data.microformat.microformatDataRenderer.pageOwnerDetails.name,
+            microformat?.pageOwnerDetails?.name ?? videoDetails.author,
           );
         }
         break;
     }
 
     const thumbnails = videoDetails.thumbnail?.thumbnails;
-    songInfo.imageSrc = thumbnails?.at(-1)?.url?.split('?')?.at(0);
-
-    if (
-      songInfo.imageSrc &&
-      !(await net.fetch(songInfo.imageSrc, { method: 'HEAD' })).ok
-    ) {
-      songInfo.imageSrc = thumbnails.at(-1)?.url;
+    const cover = thumbnails?.at(-1)?.url;
+    songInfo.imageSrc = cover;
+    // The address without its parameters has the larger image, where it exists.
+    // A song without a cover is still the song that plays: a failed request
+    // must not leave the song before it in place.
+    for (const src of new Set(cover ? [cover.split('?')[0], cover] : [])) {
+      try {
+        songInfo.image = await getImage(src);
+        songInfo.imageSrc = src;
+        break;
+      } catch (error) {
+        console.warn('Could not get the cover:', error);
+      }
     }
-
-    if (songInfo.imageSrc) songInfo.image = await getImage(songInfo.imageSrc);
 
     win.webContents.send('peard:update-song-info', songInfo);
   }

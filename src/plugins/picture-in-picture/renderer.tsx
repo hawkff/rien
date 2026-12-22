@@ -15,6 +15,7 @@ import { PictureInPictureButton } from './templates/picture-in-picture-button';
 import type { PictureInPicturePluginConfig } from './index';
 import type { RendererContext } from '@/types/contexts';
 import type { MusicPlayer } from '@/types/music-player';
+import type { PlayerController, PlayerElement } from '@/types/player-element';
 
 export const onPlayerApiReady = async (
   _: MusicPlayer,
@@ -65,18 +66,16 @@ export const onPlayerApiReady = async (
   const expandMenu = document.querySelector<HTMLElement>('#expanding-menu');
   const middleControls =
     document.querySelector<HTMLButtonElement>('.middle-controls');
-  const playerPage = document.querySelector<
-    HTMLElement & { playerPageOpen_: boolean }
-  >('ytmusic-player-page');
   const togglePlayerPageButton = document.querySelector<HTMLButtonElement>(
     '.toggle-player-page-button',
   );
-  const fullScreenButton =
-    document.querySelector<HTMLButtonElement>('.fullscreen-button');
-  const player = document.querySelector<
-    HTMLVideoElement & { onDoubleClick_: (() => void) | undefined }
-  >('#player');
-  const onPlayerDblClick = player?.onDoubleClick_;
+  // The site's double-click handler, which enters and leaves fullscreen
+  const playerController =
+    document.querySelector<PlayerElement>('#player')?.polymerController;
+  const controls = playerController
+    ? (Object.getPrototypeOf(playerController) as PlayerController)
+    : undefined;
+  const onPlayerDblClick = controls?.onDoubleClick;
   const mouseLeaveEventListener = () => middleControls?.click();
 
   const titleBar = document.querySelector<HTMLElement>(
@@ -92,49 +91,46 @@ export const onPlayerApiReady = async (
   // The newer bar's layout has no exit button and no button for the player
   // page: the store opens the page, and the page's own fullscreen is left
   ipc.on('peard:pip-toggle', (isPip: boolean) => {
-    if (player) {
-      if (isPip) {
-        exitFullScreenButton?.addEventListener('click', pipClickEventListener);
-        getPlayMinimizeButton()?.removeEventListener(
-          'click',
-          pipClickEventListener,
-        );
-        player.onDoubleClick_ = () => {};
+    if (isPip) {
+      exitFullScreenButton?.addEventListener('click', pipClickEventListener);
+      getPlayMinimizeButton()?.removeEventListener(
+        'click',
+        pipClickEventListener,
+      );
+      if (controls) controls.onDoubleClick = () => {};
 
-        expandMenu?.addEventListener('mouseleave', mouseLeaveEventListener);
-        if (!playerPage?.playerPageOpen_) {
-          if (togglePlayerPageButton) togglePlayerPageButton.click();
-          else {
-            appStore()?.dispatch({
-              type: 'SET_PLAYER_PAGE_INFO',
-              payload: { open: true },
-            });
-          }
+      expandMenu?.addEventListener('mouseleave', mouseLeaveEventListener);
+      if (!appLayout?.hasAttribute('player-page-open')) {
+        if (togglePlayerPageButton) togglePlayerPageButton.click();
+        else {
+          appStore()?.dispatch({
+            type: 'SET_PLAYER_PAGE_INFO',
+            payload: { open: true },
+          });
         }
+      }
 
-        if (fullScreenButton) fullScreenButton.click();
-        else setFullscreen(true);
-        appLayout?.classList.add('pip');
-        if (titleBar) {
-          titleBar.style.display = 'none';
-        }
-      } else {
-        exitFullScreenButton?.removeEventListener(
-          'click',
-          pipClickEventListener,
-        );
-        getPlayMinimizeButton()?.addEventListener(
-          'click',
-          pipClickEventListener,
-        );
-        player.onDoubleClick_ = onPlayerDblClick;
-        expandMenu?.removeEventListener('mouseleave', mouseLeaveEventListener);
-        if (exitFullScreenButton) exitFullScreenButton.click();
-        else setFullscreen(false);
-        appLayout?.classList.remove('pip');
-        if (titleBar) {
-          titleBar.style.display = 'flex';
-        }
+      setFullscreen(true);
+      appLayout?.classList.add('pip');
+      if (titleBar) {
+        titleBar.style.display = 'none';
+      }
+    } else {
+      exitFullScreenButton?.removeEventListener('click', pipClickEventListener);
+      getPlayMinimizeButton()?.addEventListener('click', pipClickEventListener);
+      if (controls) controls.onDoubleClick = onPlayerDblClick;
+      expandMenu?.removeEventListener('mouseleave', mouseLeaveEventListener);
+      if (exitFullScreenButton) exitFullScreenButton.click();
+      else setFullscreen(false);
+      // The site hides the bars in fullscreen and can leave them hidden
+      for (const bar of document.querySelectorAll<HTMLElement>(
+        'ytmusic-nav-bar, ytmusic-player-bar',
+      )) {
+        bar.style.removeProperty('visibility');
+      }
+      appLayout?.classList.remove('pip');
+      if (titleBar) {
+        titleBar.style.display = 'flex';
       }
     }
   });

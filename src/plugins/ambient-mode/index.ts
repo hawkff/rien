@@ -35,6 +35,7 @@ export default createPlugin({
     isFullscreen: defaultConfig.fullscreen,
 
     unregister: null as (() => void) | null,
+    observer: null as MutationObserver | null,
     update: null as (() => void) | null,
     interval: null as NodeJS.Timeout | null,
     lastMediaType: null as 'video' | 'image' | null,
@@ -140,6 +141,14 @@ export default createPlugin({
           });
         };
 
+        // Nothing draws while paused, so a new picture or a cleared canvas gets
+        // one frame, unblended
+        const drawPaused = () => {
+          if (!video.paused) return;
+          lastImageData = null;
+          onSync();
+        };
+
         this.update = () => {
           const rect = video.getBoundingClientRect();
 
@@ -160,19 +169,19 @@ export default createPlugin({
           blurCanvas.style.setProperty('--height', `${this.size}%`);
           blurCanvas.style.setProperty('--blur', `${this.blur}px`);
           blurCanvas.style.setProperty('--opacity', `${this.opacity}`);
+          // Setting the size cleared the canvas
+          drawPaused();
         };
         this.update();
 
         /* hooking */
         let canvasInterval: NodeJS.Timeout | null = null;
-        canvasInterval = setInterval(
-          onSync,
-          Math.max(1, Math.ceil(1000 / this.buffer)),
-        );
 
         const onPause = () => {
           if (canvasInterval) clearInterval(canvasInterval);
           canvasInterval = null;
+          // Paused before the first frame
+          if (!lastImageData) drawPaused();
         };
         const onPlay = () => {
           if (canvasInterval) clearInterval(canvasInterval);
@@ -181,8 +190,12 @@ export default createPlugin({
             Math.max(1, Math.ceil(1000 / this.buffer)),
           );
         };
-        songVideo.addEventListener('pause', onPause);
-        songVideo.addEventListener('play', onPlay);
+        // On the video itself, since media events don't bubble
+        video.addEventListener('pause', onPause);
+        video.addEventListener('play', onPlay);
+        video.addEventListener('seeked', drawPaused);
+        video.addEventListener('loadeddata', drawPaused);
+        if (!video.paused) onPlay();
 
         /* injecting */
         videoWrapper.prepend(blurCanvas);
@@ -191,8 +204,10 @@ export default createPlugin({
         return () => {
           if (canvasInterval) clearInterval(canvasInterval);
 
-          songVideo.removeEventListener('pause', onPause);
-          songVideo.removeEventListener('play', onPlay);
+          video.removeEventListener('pause', onPause);
+          video.removeEventListener('play', onPlay);
+          video.removeEventListener('seeked', drawPaused);
+          video.removeEventListener('loadeddata', drawPaused);
 
           if (blurCanvas.isConnected) blurCanvas.remove();
         };
@@ -239,7 +254,7 @@ export default createPlugin({
       };
 
       /* needed for switching between different views (e.g. miniplayer) */
-      const observer = new MutationObserver((mutationsList) => {
+      this.observer = new MutationObserver((mutationsList) => {
         for (const mutation of mutationsList) {
           if (mutation.type === 'attributes') {
             injectBlurElement(true);
@@ -249,7 +264,7 @@ export default createPlugin({
       });
 
       if (playerPage) {
-        observer.observe(playerPage, { attributes: true });
+        this.observer.observe(playerPage, { attributes: true });
 
         /* fallback ticker for when the observer isn't triggered */
         this.interval = setInterval(injectBlurElement, 1000);
@@ -267,8 +282,10 @@ export default createPlugin({
       this.update?.();
     },
     stop() {
+      this.observer?.disconnect();
       this.update = null;
       this.unregister?.();
+      this.unregister = null;
       if (this.interval) clearInterval(this.interval);
     },
   },

@@ -2,13 +2,13 @@ import { createSignal, Show } from 'solid-js';
 import { render } from 'solid-js/web';
 
 import { t } from '@/i18n';
+import { showToast } from '@/plugins/utils/renderer';
 import { playerBar } from '@/providers/player-bar';
 import { createRenderer } from '@/utils';
 
 import { CaptionsSettingButton } from './templates/captions-settings-template';
 
 import type { MusicPlayer } from '@/types/music-player';
-import type { AppElement } from '@/types/queue';
 
 export interface LanguageOptions {
   displayName: string;
@@ -89,8 +89,6 @@ export default createRenderer<
     this.api = playerApi;
 
     const chooseCaptions = async () => {
-      const appApi = document.querySelector<AppElement>('ytmusic-app');
-
       if (this.captionTrackList?.length) {
         const currentCaptionTrack = playerApi.getOption<LanguageOptions>(
           'captions',
@@ -126,23 +124,19 @@ export default createRenderer<
           playerApi.setOption('captions', 'track', {
             languageCode: newCaptions.languageCode,
           });
-          appApi?.toastService?.show(
+          showToast(
             t('plugins.captions-selector.toast.caption-changed', {
               language: newCaptions.displayName,
             }),
           );
         } else {
           playerApi.setOption('captions', 'track', {});
-          appApi?.toastService?.show(
-            t('plugins.captions-selector.toast.caption-disabled'),
-          );
+          showToast(t('plugins.captions-selector.toast.caption-disabled'));
         }
 
         setTimeout(() => playerApi.playVideo());
       } else {
-        appApi?.toastService?.show(
-          t('plugins.captions-selector.toast.no-captions'),
-        );
+        showToast(t('plugins.captions-selector.toast.no-captions'));
       }
     };
 

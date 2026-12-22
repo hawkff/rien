@@ -140,28 +140,12 @@ const ensureInnertube = () => {
   return innertubeReady;
 };
 let win: BrowserWindow;
-let playingUrl: string;
+let playingUrl: string | undefined;
 
 const isPremium = async () => {
-  // If signed out, it is understood as non-premium
-  const isSignedIn = (await win.webContents.executeJavaScript(
-    '!!yt.config_.LOGGED_IN',
-  )) as boolean;
-
-  if (!isSignedIn) return false;
-
-  // If signed in, check if the upgrade button is present
-  const upgradeBtnIconPathData = (await win.webContents.executeJavaScript(
-    'document.querySelector(\'iron-iconset-svg[name="yt-sys-icons"] #\u0079\u006f\u0075\u0074\u0075\u0062\u0065_music_monochrome\')?.firstChild?.getAttribute("d")?.substring(0, 15)',
-  )) as string | null;
-
-  // Fallback to non-premium if the icon is not found
-  if (!upgradeBtnIconPathData) return false;
-
-  const upgradeButton = `ytmusic-guide-entry-renderer:has(> tp-yt-paper-item > yt-icon path[d^="${upgradeBtnIconPathData}"])`;
-
+  // The flag that the site's own player reads; false when signed out
   return (await win.webContents.executeJavaScript(
-    `!document.querySelector('${upgradeButton}')`,
+    '!!yt.config_.IS_SUBSCRIBER',
   )) as boolean;
 };
 
@@ -212,7 +196,7 @@ export const onMainLoad = async ({
 
   ipc.handle('download-song', (url: string) => downloadSong(url));
   ipc.on('peard:video-src-changed', (data: GetPlayerResponse) => {
-    playingUrl = data.microformat.microformatDataRenderer.urlCanonical;
+    playingUrl = data.microformat?.microformatDataRenderer?.urlCanonical;
   });
   ipc.handle('download-playlist-request', async (url: string) =>
     downloadPlaylist(url),
@@ -254,11 +238,7 @@ const setUpInnertube = async () => {
   const visitorData = yt.session.context.client.visitorData;
 
   if (visitorData) {
-    const cleanUp = (context: Partial<typeof globalThis>) => {
-      delete context.window;
-      delete context.document;
-    };
-
+    let dom: { close(): Promise<void> } | undefined;
     try {
       const [width, height] = win.getSize();
       // emulate jsdom using linkedom
@@ -269,6 +249,7 @@ const setUpInnertube = async () => {
         // BotGuard creates an iframe. happy-dom 21 blocks iframes by default.
         settings: { enableIframePageLoading: true },
       });
+      dom = window.happyDOM;
       const document = window.document;
 
       Object.assign(globalThis, {
@@ -300,15 +281,16 @@ const setUpInnertube = async () => {
           requestKey,
           identifier: visitorData,
           fetch,
-        }).finally(() => {
-          cleanUp(globalThis);
         });
-      } else {
-        cleanUp(globalThis);
       }
     } catch (error: unknown) {
       console.warn('Could not generate a PO token:', error);
-      cleanUp(globalThis);
+    } finally {
+      const context: Partial<typeof globalThis> = globalThis;
+      delete context.window;
+      delete context.document;
+      // Ends the timers and frames that BotGuard leaves in it
+      dom?.close().catch(console.warn);
     }
   }
 
@@ -616,13 +598,7 @@ async function iterableStreamToProcessedUint8Array(
 
   if (extension === 'm4a' || extension === 'mp4') {
     sendFeedback(t('plugins.downloader.backend.feedback.saving'), 2);
-    // The file is still worth saving without a cover.
-    const cover = await getCoverBuffer(metadata.imageSrc ?? '').catch(
-      (error: unknown) => {
-        console.warn('Could not get the cover:', error);
-        return null;
-      },
-    );
+    const cover = await getCoverBuffer(metadata.imageSrc ?? '');
     return native.tagMp4(input, {
       title: metadata.title,
       artist: metadata.artist,
@@ -635,9 +611,15 @@ async function iterableStreamToProcessedUint8Array(
   return input;
 }
 
+// The file is still worth saving without a cover.
 const getCoverBuffer = async (url: string) => {
-  const nativeImage = cropMaxWidth(await getImage(url));
-  return nativeImage && !nativeImage.isEmpty() ? nativeImage.toPNG() : null;
+  try {
+    const nativeImage = cropMaxWidth(await getImage(url));
+    return nativeImage && !nativeImage.isEmpty() ? nativeImage.toPNG() : null;
+  } catch (error: unknown) {
+    console.warn('Could not get the cover:', error);
+    return null;
+  }
 };
 
 async function writeID3(
@@ -688,7 +670,8 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
   }
 
   const playlistId =
-    getPlaylistID(givenUrl) || getPlaylistID(new URL(playingUrl));
+    getPlaylistID(givenUrl) ||
+    getPlaylistID(URL.parse(playingUrl ?? '') ?? undefined);
 
   if (!playlistId) {
     sendError(
@@ -755,15 +738,20 @@ export async function downloadPlaylist(givenUrl?: string | URL) {
     'NO_TITLE';
   const isAlbum = !normalPlaylistTitle;
 
-  while (playlist.has_continuation) {
-    playlist = await playlist.getContinuation();
+  try {
+    while (playlist.has_continuation) {
+      playlist = await playlist.getContinuation();
 
-    const filteredItems = playlist.items.filter(
-      (item): item is YTNodes.MusicResponsiveListItem =>
-        item instanceof YTNodes.MusicResponsiveListItem,
-    );
+      const filteredItems = playlist.items.filter(
+        (item): item is YTNodes.MusicResponsiveListItem =>
+          item instanceof YTNodes.MusicResponsiveListItem,
+      );
 
-    items.push(...filteredItems);
+      items.push(...filteredItems);
+    }
+  } catch (error: unknown) {
+    sendError(error as Error, playlistTitle);
+    return;
   }
 
   if (items.length === 1) {

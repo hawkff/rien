@@ -8,6 +8,7 @@ type Endpoint = { browseEndpoint?: { browseId?: string } };
 type GuideEntry = HTMLElement & {
   data?: {
     navigationEndpoint?: Endpoint;
+    icon?: { iconType?: string };
     formattedTitle?: { runs?: { text: string }[] };
   };
 };
@@ -155,6 +156,34 @@ const showCovers = (miniGuide: Element) => {
       if (fetched) showCovers(miniGuide);
       // A failed request is sent again on the guide's next change
       else coversAskedFor = '';
+    });
+  }
+};
+
+/**
+ * Hides the guide's Upgrade entry. The guide renders its entries anew, as after
+ * a sign-in, and only their data tells which one it is.
+ */
+export const hideUpgradeEntry = () => {
+  const hide = () => {
+    for (const entry of document.querySelectorAll<GuideEntry>(
+      'ytmusic-guide-entry-renderer',
+    )) {
+      const upgrade =
+        browseIdOf(entry) === 'SPunlimited' ||
+        entry.data?.icon?.iconType ===
+          '\u0059\u004f\u0055\u0054\u0055\u0042\u0045_MUSIC_MONOCHROME';
+      entry.style.display = upgrade ? 'none' : '';
+    }
+  };
+  // The page can make the folded guide later
+  for (const guide of ['#guide', '#mini-guide']) {
+    waitForElement(guide, { retryInterval: 500 }).then((element) => {
+      new MutationObserver(hide).observe(element, {
+        childList: true,
+        subtree: true,
+      });
+      hide();
     });
   }
 };

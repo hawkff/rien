@@ -1,3 +1,4 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 
@@ -343,6 +344,56 @@ test('A click on the guide empty space folds it, and the folded guide shows the 
     await window.mouse.click(36, last.y + last.height + 40);
     await expect.poll(collapsed).toBe(false);
     expect(libraryRequests).toBe(1);
+  } finally {
+    await app.close();
+  }
+});
+
+test('Remove upgrade button hides the Upgrade entry and no other', async () => {
+  test.setTimeout(120_000);
+  const profile = test.info().outputPath('profile');
+  mkdirSync(profile, { recursive: true });
+  writeFileSync(
+    path.join(profile, 'config.json'),
+    JSON.stringify({ options: { removeUpgradeButton: true } }),
+  );
+  const app = await electron.launch({
+    cwd: appPath,
+    args: [
+      appPath,
+      `--user-data-dir=${profile}`,
+      '--no-sandbox',
+      '--disable-gpu',
+      '--disable-dev-shm-usage',
+    ],
+  });
+  try {
+    const window = await app.firstWindow();
+    const withUpgrade = structuredClone(guide);
+    withUpgrade.items[0].guideSectionRenderer.items.push(
+      tab('SPunlimited', 'MUSIC_PREMIUM', 'Upgrade'),
+    );
+    await window.route(/\/v1\/guide\b/, (route) =>
+      route.fulfill({ json: withUpgrade }),
+    );
+    await window.setViewportSize({ width: 1418, height: 842 });
+    await window.goto(
+      'https://music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com/',
+    );
+    const entry = (title) =>
+      window.locator('#guide-renderer ytmusic-guide-entry-renderer', {
+        hasText: title,
+      });
+    await expect(async () => {
+      await window.evaluate(() =>
+        document.querySelector('ytmusic-app')?.fetchTabsData(),
+      );
+      await expect(entry('Upgrade')).toHaveCount(1, { timeout: 2000 });
+    }).toPass({ timeout: 60_000 });
+    await expect(entry('Upgrade')).toBeHidden();
+    await expect(entry('Library')).toBeVisible();
+    // The last playlist, which the option hid before
+    await expect(entry('Late Shift')).toBeVisible();
   } finally {
     await app.close();
   }
