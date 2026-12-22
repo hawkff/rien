@@ -46,7 +46,11 @@ import {
   handleProtocol,
   setupProtocolHandler,
 } from '@/providers/protocol-handler';
-import { setupProxyExits, startupProxy } from '@/providers/proxy-exits';
+import {
+  leaveSilentExits,
+  setupProxyExits,
+  startupProxy,
+} from '@/providers/proxy-exits';
 import {
   getRendererPluginScripts,
   getRendererScripts,
@@ -562,6 +566,7 @@ async function createMainWindow() {
     }
   });
 
+  leaveSilentExits(win);
   win.webContents.loadURL(urlToLoad);
 
   return win;

@@ -206,12 +206,16 @@
               "set-proxy": {
                 "label": "Set proxy",
                 "prompt": {
-                  "label": "Enter Proxy Address: (leave empty to disable)",
+                  "label": "Enter Proxy Address: (proxy exits that are on replace it)",
                   "placeholder": "Example: SOCKS5://127.0.0.1:9999",
                   "title": "Set proxy"
                 }
               },
-              "toggle-dev-tools": "Toggle DevTools"
+              "toggle-dev-tools": "Toggle DevTools",
+              "use-proxy": {
+                "label": "Use proxy",
+                "tooltip": "Off connects without the proxy and the proxy exits, and keeps both"
+              }
             }
           },
           "always-on-top": "Always on top",

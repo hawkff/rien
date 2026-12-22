@@ -4,6 +4,7 @@
 // cleaner exit gets through.
 import path from 'node:path';
 
+import ErrorHtmlAsset from '@assets/error.html?asset';
 import { deepmerge } from 'deepmerge-ts';
 import {
   BrowserWindow,
@@ -28,7 +29,12 @@ import { socksRelay } from '@/utils/socks-relay';
 
 import type { AddressInfo, Server } from 'node:net';
 
-export type ExitReason = 'bot-check' | 'refused' | 'region' | 'manual';
+export type ExitReason =
+  | 'bot-check'
+  | 'refused'
+  | 'region'
+  | 'silent'
+  | 'manual';
 export type ExitChange = {
   exit: number;
   of: number;
@@ -38,6 +44,7 @@ export type ExitChange = {
 
 // The exits that are on; the ones switched off keep their place in the list
 const exits = () => activeExits(config.get('options.proxyExits') ?? []);
+export const hasProxy = () => !!config.get('options.proxy') || !!exits().length;
 const position = (count: number) => {
   const at = config.get('options.proxyExit') ?? 0;
   return count ? ((at % count) + count) % count : 0;
@@ -76,6 +83,7 @@ const ruleExits = async (list: string[]) => {
 
 /** The proxy rules Rien starts with: its exits from the one in use, or its one proxy */
 export const startupProxy = async () => {
+  if (config.get('options.proxyOff')) return '';
   const list = exits();
   if (list.length)
     return exitRules(await ruleExits(list), position(list.length));
@@ -90,6 +98,22 @@ export const startupProxy = async () => {
     return `socks5://${hostname}:${port}`;
   }
   return proxy;
+};
+
+/** Opens the window's page again, also when it never opened */
+export const reopen = ({ webContents }: BrowserWindow) => {
+  const url = webContents.getURL();
+  return webContents
+    .loadURL(url.startsWith('https:') ? url : config.get('url'))
+    .catch(() => {}); // The window shows the error page
+};
+
+/** Puts the proxy settings to use without a restart */
+export const applyProxy = async () => {
+  const proxyRules = await startupProxy();
+  await session.defaultSession.setProxy(
+    proxyRules ? { mode: 'fixed_servers', proxyRules } : { mode: 'system' },
+  );
 };
 
 const useExit = async (list: string[], at: number, reason?: ExitReason) => {
@@ -116,6 +140,7 @@ const allow = pacer(10 * 60 * 1000);
 
 /** Moves to the next exit; false when there is none to move to */
 export const nextExit = async (reason: ExitReason) => {
+  if (config.get('options.proxyOff')) return false;
   const list = exits();
   const count = list.length;
   // The regional block is a whole page. Don't reload the first blocked exit.
@@ -126,23 +151,59 @@ export const nextExit = async (reason: ExitReason) => {
 };
 
 /**
+ * An exit that hangs gives no error: the window would stay black until Chromium
+ * gives up, minutes later. A page without an answer moves on to the next exit,
+ * and to the error page when there is none.
+ */
+export const leaveSilentExits = (win: BrowserWindow) => {
+  let timer: NodeJS.Timeout | undefined;
+  let waits = 0;
+  const stop = () => {
+    waits++;
+    clearTimeout(timer);
+  };
+  const { webContents } = win;
+  webContents.on(
+    'did-start-navigation',
+    ({ url, isMainFrame, isSameDocument }) => {
+      if (!isMainFrame || isSameDocument) return;
+      stop();
+      if (!url.startsWith('https:')) return;
+      if (config.get('options.proxyOff') || !hasProxy()) return;
+      const wait = waits;
+      timer = setTimeout(async () => {
+        const moved = await nextExit('silent');
+        // The page came, or the window closed, during the move
+        if (wait !== waits) return;
+        if (moved) {
+          webContents.loadURL(url).catch(() => {});
+          return;
+        }
+        timer = setTimeout(() => webContents.loadFile(ErrorHtmlAsset), 20_000);
+      }, 5000);
+    },
+  );
+  webContents.on('did-navigate', stop);
+  webContents.on('did-stop-loading', stop);
+  win.on('closed', stop);
+};
+
+/**
  * Keeps a new list, and the exit in use if it is still on, or else `use`, or
  * else the first. Says whether the exit in use changed: the song's stream is
  * tied to the exit's address.
  */
 const saveExits = async (list: string[], use?: string) => {
-  const before = inUse();
+  const before = config.get('options.proxyOff') ? undefined : inUse();
   config.set('options.proxyExits', list);
   const active = activeExits(list);
   if (active.length === 0) {
     config.set('options.proxyExit', 0);
     await ruleExits([]);
-    const proxy = await startupProxy();
-    await session.defaultSession.setProxy(
-      proxy ? { mode: 'fixed_servers', proxyRules: proxy } : { mode: 'system' },
-    );
+    await applyProxy();
     return { changed: before !== undefined, inUse: null };
   }
+  config.set('options.proxyOff', false);
   const target =
     use && active.includes(use)
       ? use
@@ -166,7 +227,10 @@ const fromEditor = (event: IpcMainEvent | IpcMainInvokeEvent) =>
   event.sender === editor.webContents;
 
 /** Opens the exits editor, or brings it to the front */
-export const openExitsEditor = (parent: BrowserWindow) => {
+export const openExitsEditor = (
+  parent: BrowserWindow,
+  onClosed: () => void,
+) => {
   if (editor && !editor.isDestroyed()) return editor.focus();
   // Built next to the main process's code by build:exits
   const folder = path.join(import.meta.dirname, '..', 'exits');
@@ -192,6 +256,7 @@ export const openExitsEditor = (parent: BrowserWindow) => {
   editor.once('ready-to-show', () => editor?.show());
   editor.on('closed', () => {
     editor = undefined;
+    onClosed();
   });
   editor.loadFile(path.join(folder, 'index.html'));
 };
@@ -235,7 +300,7 @@ export const setupProxyExits = () => {
         typeof use === 'string' ? use : undefined,
       );
       if (saved.changed && music && !music.isDestroyed()) {
-        music.webContents.reload();
+        reopen(music);
       }
       return { list: checked, inUse: saved.inUse };
     },

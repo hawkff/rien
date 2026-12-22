@@ -22,7 +22,13 @@ import { relaunch, restart } from './providers/app-controls';
 import { openCookieEditor } from './providers/cookie-editor';
 import { startingPages } from './providers/extracted-data';
 import promptOptions from './providers/prompt-options';
-import { nextExit, openExitsEditor } from './providers/proxy-exits';
+import {
+  applyProxy,
+  hasProxy,
+  nextExit,
+  openExitsEditor,
+  reopen,
+} from './providers/proxy-exits';
 import { installYtmpc } from './providers/ytmpc';
 import { cleanLink } from './utils/clean-link';
 import {
@@ -461,11 +467,27 @@ export const mainMenuTemplate = async (
           submenu: [
             {
               label: t(
+                'main.menu.options.submenu.advanced-options.submenu.use-proxy.label',
+              ),
+              toolTip: t(
+                'main.menu.options.submenu.advanced-options.submenu.use-proxy.tooltip',
+              ),
+              type: 'checkbox',
+              enabled: hasProxy(),
+              checked: hasProxy() && !config.get('options.proxyOff'),
+              async click({ checked }) {
+                config.set('options.proxyOff', !checked);
+                await applyProxy();
+                await innerRefreshMenu();
+                await reopen(win);
+              },
+            },
+            {
+              label: t(
                 'main.menu.options.submenu.advanced-options.submenu.set-proxy.label',
               ),
-              type: 'normal',
-              async click(item: MenuItem) {
-                await setProxy(item, win);
+              async click() {
+                await setProxy(win);
               },
             },
             {
@@ -473,7 +495,7 @@ export const mainMenuTemplate = async (
                 'main.menu.options.submenu.advanced-options.submenu.proxy-exits.label',
               ),
               click() {
-                openExitsEditor(win);
+                openExitsEditor(win, innerRefreshMenu);
               },
             },
             {
@@ -483,10 +505,11 @@ export const mainMenuTemplate = async (
               toolTip: t(
                 'main.menu.options.submenu.advanced-options.submenu.next-exit.tooltip',
               ),
+              enabled: !config.get('options.proxyOff'),
               async click() {
                 // The song's stream is tied to the exit's address: it starts again
                 if (await nextExit('manual')) {
-                  win.webContents.reload();
+                  await reopen(win);
                 } else {
                   await dialog.showMessageBox(win, {
                     message: t('main.dialog.proxy-exits.none'),
@@ -707,7 +730,7 @@ export const setApplicationMenu = async (win: Electron.BrowserWindow) => {
   Menu.setApplicationMenu(menu);
 };
 
-async function setProxy(item: Electron.MenuItem, win: BrowserWindow) {
+async function setProxy(win: BrowserWindow) {
   const output = await prompt(
     {
       title: t(
@@ -730,11 +753,11 @@ async function setProxy(item: Electron.MenuItem, win: BrowserWindow) {
     win,
   );
 
-  if (typeof output === 'string') {
-    config.setMenuOption('options.proxy', output);
-    item.checked = output !== '';
-  } else {
-    // User pressed cancel
-    item.checked = !item.checked; // Reset checkbox
-  }
+  // null: the box was canceled
+  if (typeof output !== 'string') return;
+  if (output) config.set('options.proxyOff', false);
+  config.setMenuOption('options.proxy', output);
+  await applyProxy();
+  await refreshMenu(win);
+  await reopen(win);
 }

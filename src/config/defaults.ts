@@ -30,6 +30,8 @@ export interface DefaultConfig {
     resumeOnStart: boolean;
     likeButtons: string;
     swapLikeButtonsOrder: boolean;
+    /** Connects without the proxy and the exits, and keeps both */
+    proxyOff: boolean;
     proxy: string;
     /** Proxies Rien moves along when YouTube distrusts the one in use */
     proxyExits: string[];
@@ -71,6 +73,7 @@ export const defaultConfig: DefaultConfig = {
     resumeOnStart: true,
     likeButtons: '',
     swapLikeButtonsOrder: false,
+    proxyOff: false,
     proxy: '',
     proxyExits: [],
     proxyExit: 0,
