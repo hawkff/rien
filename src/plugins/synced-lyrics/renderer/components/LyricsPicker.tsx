@@ -218,9 +218,10 @@ export const LyricsPicker = (props: {
   const searchOther = async () => {
     const info = getSongInfo();
     const text = await askSong(`${info.artist} - ${info.title}`);
-    const [artist, ...title] = text?.split(' - ') ?? [];
-    if (!artist || !title.length) return;
-    searchAs({ ...info, artist, title: title.join(' - ') });
+    const [artist, ...rest] = text?.split(' - ') ?? [];
+    const title = rest.join(' - ').trim();
+    if (!artist?.trim() || !title) return;
+    searchAs({ ...info, artist: artist.trim(), title });
   };
   const toggleFullscreen = () => {
     if (document.fullscreenElement) document.exitFullscreen();

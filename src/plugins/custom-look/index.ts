@@ -1,0 +1,134 @@
+import { t } from '@/i18n';
+import { albumColor, coverUrl } from '@/plugins/utils/renderer/album-color';
+import { createPlugin } from '@/utils';
+
+import { readForPage } from './files';
+import { menu } from './menu';
+import style from './style.css?inline';
+
+import type { MusicPlayer } from '@/types/music-player';
+
+export type CustomLookConfig = {
+  enabled: boolean;
+  // The name of an installed font, or a font file
+  font: string;
+  fontFile: string;
+  logo: 'site' | 'none' | 'image';
+  logoFile: string;
+  bar: 'site' | 'album' | 'color';
+  barColor: string;
+  // `blended` melts the cover into the player page
+  cover: 'site' | 'blended';
+};
+
+let config: CustomLookConfig | undefined;
+let api: MusicPlayer | undefined;
+let read: ((file: string) => Promise<string | undefined>) | undefined;
+let face: FontFace | undefined;
+
+const mark = (name: string, value?: string) => {
+  if (value === undefined) document.body.removeAttribute(`rien-${name}`);
+  else document.body.setAttribute(`rien-${name}`, value);
+};
+const setVariable = (name: string, value: string) =>
+  document.body.style.setProperty(`--rien-${name}`, value);
+
+// What follows the song
+const onSong = async () => {
+  const now = config;
+  if (!now || !api) return;
+  if (now.cover === 'blended') {
+    setVariable('cover', `url("${coverUrl(api) ?? ''}")`);
+  }
+  if (now.bar === 'album') {
+    const color = await albumColor(api);
+    if (config === now && color) setVariable('bar', color);
+  }
+};
+
+const apply = async () => {
+  const now = config;
+  if (!now) return;
+  mark('bar', now.bar === 'site' ? undefined : now.bar);
+  if (now.bar === 'color') {
+    const color = parseInt(now.barColor.slice(1), 16);
+    setVariable('bar', [16, 8, 0].map((by) => (color >> by) & 255).join(', '));
+  }
+  mark('cover', now.cover);
+  onSong();
+
+  const logo = now.logo === 'image' ? await read?.(now.logoFile) : undefined;
+  if (config !== now) return;
+  if (logo) setVariable('logo', `url("${logo}")`);
+  // A picture that is gone leaves the site's
+  mark('logo', now.logo === 'image' && !logo ? undefined : now.logo);
+
+  const file = now.fontFile && (await read?.(now.fontFile));
+  if (config !== now) return;
+  if (face) document.fonts.delete(face);
+  face = undefined;
+  if (file) {
+    const loaded = await new FontFace('Rien Custom', `url("${file}")`)
+      .load()
+      .catch((): undefined => undefined);
+    if (config !== now) return;
+    if (loaded) document.fonts.add((face = loaded));
+  }
+  const font = face ? 'Rien Custom' : now.font;
+  if (font) setVariable('font', JSON.stringify(font));
+  mark('font', font ? '' : undefined);
+};
+
+export default createPlugin({
+  name: () => t('plugins.custom-look.name'),
+  description: () => t('plugins.custom-look.description'),
+  restartNeeded: false,
+  // oxlint-disable-next-line typescript/no-unnecessary-type-assertion -- the cast sets the config type that createPlugin infers
+  config: {
+    enabled: false,
+    font: '',
+    fontFile: '',
+    logo: 'site',
+    logoFile: '',
+    bar: 'album',
+    barColor: '#1a1a2e',
+    cover: 'blended',
+  } as CustomLookConfig,
+  stylesheets: [style],
+  menu,
+  backend: {
+    start({ ipc, getConfig }) {
+      // Only the files that the listener chose
+      ipc.handle('custom-look:file', async (file: string) => {
+        const { fontFile, logoFile } = await getConfig();
+        return [fontFile, logoFile].includes(file)
+          ? readForPage(file)
+          : undefined;
+      });
+    },
+    stop({ ipc }) {
+      ipc.removeHandler('custom-look:file');
+    },
+  },
+  renderer: {
+    async onPlayerApiReady(player: MusicPlayer, { getConfig, ipc }) {
+      api = player;
+      read = (file) =>
+        ipc.invoke('custom-look:file', file) as Promise<string | undefined>;
+      config = await getConfig();
+      document.addEventListener('videodatachange', onSong);
+      apply();
+    },
+    onConfigChange(newConfig) {
+      config = newConfig;
+      apply();
+    },
+    stop() {
+      config = undefined;
+      document.removeEventListener('videodatachange', onSong);
+      for (const name of ['font', 'logo', 'bar', 'cover']) mark(name);
+      if (face) document.fonts.delete(face);
+      face = undefined;
+    },
+  },
+});

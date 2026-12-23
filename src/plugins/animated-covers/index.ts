@@ -3,10 +3,18 @@ import { getSongInfo } from '@/providers/song-info-front';
 import { createPlugin, LoggerPrefix } from '@/utils';
 
 import { findAnimatedCover } from './find';
+import { findCanvas, isSignedIn, signIn, signOut } from './spotify';
 import style from './style.css?inline';
 
 import type { MusicPlayer } from '@/types/music-player';
 import type { Song } from '@/utils/song-match';
+
+export type AnimatedCoversConfig = {
+  enabled: boolean;
+  apple: boolean;
+  // Spotify's Canvas, which comes first where a song has one
+  spotify: boolean;
+};
 
 let running = false;
 // The cover's box holds its video in a shadow root: the page's first `video` must
@@ -14,6 +22,7 @@ let running = false;
 let box: HTMLElement | undefined;
 let video: HTMLVideoElement | undefined;
 let shown: string | undefined;
+let again: (() => void) | undefined;
 let observer: MutationObserver | undefined;
 
 // Plays only while it can be seen
@@ -38,23 +47,79 @@ export default createPlugin({
   name: () => t('plugins.animated-covers.name'),
   description: () => t('plugins.animated-covers.description'),
   restartNeeded: false,
-  config: { enabled: false },
+  // oxlint-disable-next-line typescript/no-unnecessary-type-assertion -- the cast sets the config type that createPlugin infers
+  config: {
+    enabled: false,
+    apple: true,
+    spotify: false,
+  } as AnimatedCoversConfig,
+  menu: async ({ getConfig, setConfig, window, refresh }) => {
+    const saved = await getConfig();
+    const signedIn = await isSignedIn();
+    return [
+      {
+        label: t('plugins.animated-covers.menu.apple'),
+        type: 'checkbox',
+        checked: saved.apple,
+        click({ checked }) {
+          setConfig({ apple: checked });
+        },
+      },
+      {
+        label: t('plugins.animated-covers.menu.spotify'),
+        type: 'checkbox',
+        checked: saved.spotify && signedIn,
+        async click({ checked }) {
+          const spotify = checked && (signedIn || (await signIn(window)));
+          setConfig({ spotify });
+          refresh();
+        },
+      },
+      {
+        label: t('plugins.animated-covers.menu.sign-out'),
+        visible: signedIn,
+        async click() {
+          await signOut();
+          setConfig({ spotify: false });
+          refresh();
+        },
+      },
+    ];
+  },
   stylesheets: [style],
   backend: {
-    // By artist and album: an album's songs share the cover
+    // Canvases go by song; Apple's covers by album, which its songs share
     found: new Map<string, Promise<string | undefined>>(),
-    start({ ipc }) {
-      ipc.handle('animated-covers:find', (song: Song) => {
-        const key = `${song.artist}\n${song.album || song.title}`;
+    start({ ipc, getConfig }) {
+      const once = (
+        key: string,
+        find: (song: Song) => Promise<string | undefined>,
+        song: Song,
+      ) => {
         const known = this.found.get(key);
         if (known) return known;
-        const asked = findAnimatedCover(song).catch((error: unknown) => {
+        const asked = find(song).catch((error: unknown) => {
           console.warn(LoggerPrefix, 'No animated cover:', error);
           this.found.delete(key);
           return undefined;
         });
         this.found.set(key, asked);
         return asked;
+      };
+      ipc.handle('animated-covers:find', async (song: Song) => {
+        const { apple, spotify } = await getConfig();
+        const { artist, title, album } = song;
+        return (
+          (spotify &&
+            (await once(`${artist}\n${title}\ncanvas`, findCanvas, song))) ||
+          (apple &&
+            (await once(
+              `${artist}\n${album || title}`,
+              findAnimatedCover,
+              song,
+            ))) ||
+          undefined
+        );
       });
     },
     stop({ ipc }) {
@@ -62,6 +127,10 @@ export default createPlugin({
     },
   },
   renderer: {
+    onConfigChange() {
+      shown = undefined;
+      again?.();
+    },
     onPlayerApiReady(api: MusicPlayer, { ipc }) {
       const show = async () => {
         const id = api.getVideoData()?.video_id;
@@ -99,6 +168,7 @@ export default createPlugin({
         cover.append(host);
         playOrPause();
       };
+      again = show;
       running = true;
       // The song's info comes a little after the song
       ipc.on('peard:update-song-info', () => setTimeout(show));
@@ -115,6 +185,7 @@ export default createPlugin({
     },
     stop() {
       running = false;
+      again = undefined;
       shown = undefined;
       observer?.disconnect();
       document.removeEventListener('visibilitychange', playOrPause);

@@ -442,7 +442,12 @@
     },
     "animated-covers": {
       "name": "Animated Covers",
-      "description": "Shows Apple Music's moving covers in Song mode, for albums that have one. Apple gets the title, artist and album of the songs you play"
+      "description": "Shows Apple Music's moving covers and Spotify's Canvas in Song mode, for songs that have one. Apple, and ListenBrainz and Spotify for Canvas, get the title, artist and album of the songs you play",
+      "menu": {
+        "apple": "Apple Music covers",
+        "spotify": "Spotify Canvas (needs a Spotify account)",
+        "sign-out": "Sign out of Spotify"
+      }
     },
     "api-server": {
       "description": "Adds an API server to control the player",
@@ -588,6 +593,37 @@
             "seconds-before-end": "Crossfade N seconds before end"
           },
           "title": "Crossfade options"
+        }
+      }
+    },
+    "custom-look": {
+      "name": "Custom Look",
+      "description": "Your own font, logo and player bar color, and a cover that melts into the page",
+      "menu": {
+        "font": {
+          "label": "Font",
+          "site": "The site's",
+          "name": "An installed font…",
+          "prompt": "Name of an installed font",
+          "file": "A font file…"
+        },
+        "logo": {
+          "label": "Logo",
+          "site": "The site's",
+          "none": "None",
+          "image": "A picture…"
+        },
+        "bar": {
+          "label": "Player bar color",
+          "site": "The site's",
+          "album": "The cover's color",
+          "color": "A color…",
+          "prompt": "A color, such as #1a1a2e"
+        },
+        "cover": {
+          "label": "Cover on the player page",
+          "site": "The site's",
+          "blended": "Melts into the page"
         }
       }
     },
@@ -745,13 +781,15 @@
     },
     "hide-page-parts": {
       "name": "Hide Page Parts",
-      "description": "Hides parts of Home, the guide and the menus",
+      "description": "Hides parts of Home, the guide, the player bar and the menus",
       "parts": {
         "mood-chips": "Hide the mood buttons on Home",
         "taste-builder": "Hide \"Tell us which artists you like\"",
         "home-background": "Hide Home's background picture",
         "explore": "Hide Explore",
-        "sign-in": "Hide the invitation to sign in"
+        "sign-in": "Hide the invitation to sign in",
+        "gradients": "Hide color gradients behind pages",
+        "logo": "Hide the logo"
       },
       "shelves": {
         "label": "Hide shelves on Home…",
@@ -770,6 +808,15 @@
         "not-interested": "Not interested",
         "report": "Report",
         "stats": "Stats for nerds"
+      },
+      "player": {
+        "label": "Hide in the player bar",
+        "like": "Like and dislike",
+        "shuffle": "Shuffle",
+        "repeat": "Repeat",
+        "volume": "Volume",
+        "time": "Time",
+        "menu": "Menu"
       }
     },
     "in-app-menu": {
@@ -778,6 +825,17 @@
         "hide-dom-window-controls": "Hide DOM window controls"
       },
       "name": "In-App Menu"
+    },
+    "liquid-glass": {
+      "name": "Liquid Glass",
+      "description": "Turns the player bar and the menus into floating glass that bends what is behind it",
+      "menu": {
+        "dark": "Dark glass",
+        "light": "Light glass",
+        "album": "Glass in the cover's color",
+        "blur": "Blur",
+        "refraction": "Bend the light at the rim"
+      }
     },
     "loudness": {
       "name": "Loudness",
@@ -1292,6 +1350,22 @@
     "unobtrusive-player": {
       "description": "Prevents the player from popping up when playing a song",
       "name": "Unobtrusive Player"
+    },
+    "video-effects": {
+      "name": "Video Effects",
+      "description": "Changes the colors of videos",
+      "menu": {
+        "black-and-white": "Black and white",
+        "sepia": "Sepia",
+        "vivid": "Vivid",
+        "warm": "Warm",
+        "cool": "Cool",
+        "faded": "Faded",
+        "high-contrast": "High contrast",
+        "inverted": "Inverted",
+        "dimmed": "Dimmed",
+        "blurred": "Blurred"
+      }
     },
     "video-toggle": {
       "description": "Adds a button to switch between Video/Song mode. can also optionally remove the whole video tab",

@@ -14,8 +14,25 @@ const parts = {
   'home-background': '.immersive-background',
   'explore': 'TAB_EXPLORE',
   'sign-in': 'ytmusic-guide-signin-promo-renderer',
+  'gradients': '.background-gradient',
+  'logo': 'ytmusic-logo',
 } as const;
 type Part = keyof typeof parts;
+
+// Buttons and texts of the player bar, the newer one and the older one
+const playerParts = {
+  'like':
+    'like-button-view-model, dislike-button-view-model, ytmusic-player-bar #like-button-renderer',
+  'shuffle': '.ytmusicPlayerControlsShuffleButton, ytmusic-player-bar .shuffle',
+  'repeat':
+    '.ytmusicPlayerControlsRepeatButton, .ytmusicPlayerControlsLoopButton, ytmusic-player-bar .repeat',
+  'volume':
+    '.ytMusicMiniPlayerVolumeWrapper, ytmusic-player-bar .volume, ytmusic-player-bar #volume-slider',
+  'time': '.ytMusicMiniPlayerTimeInfo, ytmusic-player-bar .time-info',
+  'menu':
+    '.ytMusicMiniPlayerMenuButton, ytmusic-player-bar .middle-controls-buttons > .menu',
+} as const;
+type PlayerPart = keyof typeof playerParts;
 
 // Entries of the site's menus, by their icon
 const menuIcons = {
@@ -36,6 +53,7 @@ type MenuEntry = keyof typeof menuIcons;
 export type HidePagePartsConfig = {
   enabled: boolean;
   parts: Partial<Record<Part, boolean>>;
+  player: Partial<Record<PlayerPart, boolean>>;
   menu: Partial<Record<MenuEntry, boolean>>;
   // Words in the titles of the shelves to hide
   shelves: string[];
@@ -63,6 +81,11 @@ const update = (): void => {
   hide(parts['taste-builder'], () => !!on?.parts['taste-builder']);
   hide(parts['home-background'], () => !!on?.parts['home-background']);
   hide(parts['sign-in'], () => !!on?.parts['sign-in']);
+  hide(parts.gradients, () => !!on?.parts.gradients);
+  hide(parts.logo, () => !!on?.parts.logo);
+  for (const [key, selector] of Object.entries(playerParts)) {
+    hide(selector, () => !!on?.player[key as PlayerPart]);
+  }
   hide(
     'ytmusic-guide-entry-renderer[is-primary]',
     ({ data }) => !!on?.parts.explore && data?.icon?.iconType === parts.explore,
@@ -90,13 +113,14 @@ export default createPlugin({
   config: {
     enabled: false,
     parts: {},
+    player: {},
     menu: {},
     shelves: [],
   } as HidePagePartsConfig,
   stylesheets: [style],
   menu: async ({ getConfig, setConfig, window }) => {
     const saved = await getConfig();
-    const checkboxes = (group: 'parts' | 'menu', keys: string[]) =>
+    const checkboxes = (group: 'parts' | 'player' | 'menu', keys: string[]) =>
       keys.map((key): Electron.MenuItemConstructorOptions => ({
         label: t(`plugins.hide-page-parts.${group}.${key}`),
         type: 'checkbox',
@@ -131,6 +155,10 @@ export default createPlugin({
         },
       },
       {
+        label: t('plugins.hide-page-parts.player.label'),
+        submenu: checkboxes('player', Object.keys(playerParts)),
+      },
+      {
         label: t('plugins.hide-page-parts.menu.label'),
         submenu: checkboxes('menu', Object.keys(menuIcons)),
       },
@@ -144,7 +172,7 @@ export default createPlugin({
         frame = requestAnimationFrame(update);
       });
       for (const root of document.querySelectorAll(
-        '#browse-page, #guide, #mini-guide, ytmusic-popup-container',
+        '#browse-page, #guide, #mini-guide, ytmusic-popup-container, ytmusic-player-bar, ytmusic-miniplayer',
       )) {
         observer.observe(root, { childList: true, subtree: true });
       }

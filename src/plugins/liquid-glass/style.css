@@ -1,0 +1,87 @@
+/* A pane: what is behind it shows through, bent at the rim by the filter that
+   the script makes for the player bar */
+body[rien-glass] {
+  --rien-glass: rgb(
+    var(--rien-glass-tint, 24, 24, 28),
+    var(--rien-glass-fill, 0.42)
+  );
+  --rien-glass-blur: blur(var(--rien-glass-radius, 8px)) saturate(1.7);
+  --rien-glass-rim:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.38),
+    inset 0 -1px 0.5px rgb(255 255 255 / 0.1),
+    inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 14px 44px rgb(0 0 0 / 0.42);
+
+  /* The player bar floats over the page */
+  & #player-bar-background {
+    background: none !important;
+    pointer-events: none;
+  }
+
+  & ytmusic-app-layout > :is(ytmusic-miniplayer, ytmusic-player-bar) {
+    right: 16px !important;
+    bottom: 10px !important;
+    left: 16px !important;
+    width: auto !important;
+    border-radius: 24px;
+    background: var(--rien-glass) !important;
+    backdrop-filter: var(--rien-glass-blur) var(--rien-glass-lens,);
+    box-shadow: var(--rien-glass-rim);
+  }
+
+  /* The progress line follows the pane's straight part */
+  & .ytMusicMiniPlayerProgressBarWrapper,
+  & ytmusic-player-bar #progress-bar {
+    right: 24px;
+    left: 24px !important;
+    width: auto !important;
+  }
+
+  & #nav-bar-background {
+    background: rgb(
+      var(--rien-glass-tint, 3, 3, 3),
+      calc(var(--rien-glass-fill, 0.42) * 0.7)
+    ) !important;
+    backdrop-filter: var(--rien-glass-blur);
+  }
+
+  & #nav-bar-divider {
+    display: none;
+  }
+
+  /* Menus, dialogs and the search's suggestions */
+  & ytmusic-menu-popup-renderer,
+  & ytmusic-multi-page-menu-renderer,
+  & tp-yt-paper-dialog,
+  & #suggestion-list.ytmusic-search-box,
+  & .ytMusicMiniPlayerVolumePopup {
+    border: 0 !important;
+    border-radius: 20px !important;
+    background: var(--rien-glass) !important;
+    backdrop-filter: var(--rien-glass-blur);
+    box-shadow: var(--rien-glass-rim) !important;
+  }
+
+  & ytmusic-menu-popup-renderer :is(tp-yt-paper-listbox, #items),
+  & tp-yt-paper-dialog > :first-child {
+    background: transparent !important;
+  }
+
+  & ytmusic-menu-popup-renderer [role='menuitem']:hover {
+    border-radius: 12px;
+  }
+
+  /* Pills */
+  & ytmusic-search-box:not([opened]) .search-box,
+  & ytmusic-chip-cloud-renderer a:not([aria-selected='true']) {
+    background: rgb(255 255 255 / 0.1) !important;
+    box-shadow:
+      inset 0 1px 0.5px rgb(255 255 255 / 0.25),
+      inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body[rien-glass] {
+    --rien-glass-fill: 0.94 !important;
+  }
+}

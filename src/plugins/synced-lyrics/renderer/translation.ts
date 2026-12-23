@@ -37,10 +37,10 @@ export const setupTranslation = () =>
         asked = translateInMain(lines, to).then(
           (translated) =>
             new Map(
-              translated?.map((line, index): [string, string] => [
-                lines[index],
-                line,
-              ]),
+              translated
+                ?.map((line, index): [string, string] => [lines[index], line])
+                // Names and "oh" stay as they are
+                .filter(([line, other]) => line !== other.trim()),
             ),
         );
         known.set(key, asked);
