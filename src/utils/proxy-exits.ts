@@ -159,3 +159,15 @@ export const pacer = (windowMs: number) => {
     return true;
   };
 };
+
+/**
+ * The page of `site` that Google's "unusual traffic" page stands in for, or
+ * undefined for any other address
+ */
+export const trafficPage = (address: string, site: string) => {
+  const url = URL.parse(address);
+  if (!url || !/^(www|ipv[46])\.google\.com$/.test(url.hostname)) return;
+  if (!url.pathname.startsWith('/sorry/')) return;
+  const page = URL.parse(url.searchParams.get('continue') ?? '');
+  return page?.origin === site ? page.href : undefined;
+};

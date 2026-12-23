@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 
 import {
   activeExits,
+  trafficPage,
   checkedList,
   exitAddress,
   hasLogin,
@@ -180,4 +181,15 @@ test('an exit may have a login, kept as written and shown without it', () => {
   expect(
     checkedList(['socks5://a:b@x.example:1080', '#http://c:d@y.example:8080']),
   ).toEqual(['socks5://a:b@x.example:1080', '#http://c:d@y.example:8080']);
+});
+
+test('the unusual traffic page names the page it stands in for', () => {
+  const site = 'https://music.example';
+  const sorry = (page: string) =>
+    `https://www.google.com/sorry/index?continue=${encodeURIComponent(page)}&q=x`;
+  expect(trafficPage(sorry(`${site}/watch?v=a&list=b`), site)).toBe(
+    `${site}/watch?v=a&list=b`,
+  );
+  expect(trafficPage(sorry('https://other.example/'), site)).toBeUndefined();
+  expect(trafficPage(`${site}/sorry/index`, site)).toBeUndefined();
 });

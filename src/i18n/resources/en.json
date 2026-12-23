@@ -162,6 +162,12 @@
         "local-bin": "If your shell can't find it, add ~/.local/bin to PATH.",
         "missing": "This build of Rien doesn't carry ytmpc.",
         "sandbox": "This Rien runs in a sandbox, which keeps it from putting a command where your shell finds it."
+      },
+      "tor": {
+        "missing": "Tor isn't installed.",
+        "missing-detail": "Install it with your package manager, such as \"brew install tor\", or install Tor Browser, and turn on Use Tor again. If you have it, choose its program, named \"tor\".",
+        "choose": "Choose…",
+        "cancel": "Cancel"
       }
     },
     "menu": {
@@ -215,6 +221,10 @@
               "use-proxy": {
                 "label": "Use proxy",
                 "tooltip": "Off connects without the proxy and the proxy exits, and keeps both"
+              },
+              "use-tor": {
+                "label": "Use Tor",
+                "tooltip": "Goes through Tor instead of the proxy and the exits. It is slower, and the music site refuses many Tor connections: Rien tries others until one gets in"
               }
             }
           },

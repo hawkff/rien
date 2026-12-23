@@ -30,6 +30,10 @@ export interface DefaultConfig {
     resumeOnStart: boolean;
     likeButtons: string;
     swapLikeButtonsOrder: boolean;
+    /** Goes through Tor instead of the proxy and the exits */
+    tor: boolean;
+    /** Tor's program, when Rien can't find it itself */
+    torPath: string;
     /** Connects without the proxy and the exits, and keeps both */
     proxyOff: boolean;
     proxy: string;
@@ -73,6 +77,8 @@ export const defaultConfig: DefaultConfig = {
     resumeOnStart: true,
     likeButtons: '',
     swapLikeButtonsOrder: false,
+    tor: false,
+    torPath: '',
     proxyOff: false,
     proxy: '',
     proxyExits: [],

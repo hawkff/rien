@@ -34,6 +34,7 @@ import {
 import { addPlayerPageButton } from './providers/player-page-button';
 import { retryBlockedRequests } from './providers/retry-blocked';
 import { setupSongInfo } from './providers/song-info-front';
+import { leaveStuckSongs } from './providers/stuck-song';
 
 import type { RepeatMode } from '@/types/datahost-get-state';
 import type { MusicPlayer } from '@/types/music-player';
@@ -377,6 +378,15 @@ async function onApiLoaded() {
 
   video.addEventListener('loadstart', loadstartListener, { passive: true });
 
+  if (api) {
+    const check = leaveStuckSongs(
+      api,
+      () => window.ipcRenderer.invoke('peard:next-exit', 'stuck').then(Boolean),
+      () => location.reload(),
+    );
+    setInterval(check, 1000);
+  }
+
   window.ipcRenderer.send('peard:player-api-loaded');
 
   // Navigate to "Starting page"
@@ -529,6 +539,7 @@ const init = async () => {
     );
     if (playerApi) {
       observer.disconnect();
+      window.ipcRenderer.send('peard:player-there');
 
       // Inject song-info provider
       setupSongInfo(playerApi);

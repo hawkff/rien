@@ -1,4 +1,5 @@
 export interface GetPlayerResponse {
+  playabilityStatus?: { status: string };
   responseContext: ResponseContext;
   videoDetails: GetPlayerResponseVideoDetails;
   microformat: Microformat;

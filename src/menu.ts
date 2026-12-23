@@ -29,6 +29,7 @@ import {
   openExitsEditor,
   reopen,
 } from './providers/proxy-exits';
+import { findTor, stopTor } from './providers/tor';
 import { installYtmpc } from './providers/ytmpc';
 import { cleanLink } from './utils/clean-link';
 import {
@@ -473,11 +474,32 @@ export const mainMenuTemplate = async (
                 'main.menu.options.submenu.advanced-options.submenu.use-proxy.tooltip',
               ),
               type: 'checkbox',
-              enabled: hasProxy(),
+              enabled: hasProxy() && !config.get('options.tor'),
               checked: hasProxy() && !config.get('options.proxyOff'),
               async click({ checked }) {
                 config.set('options.proxyOff', !checked);
                 await applyProxy();
+                await innerRefreshMenu();
+                await reopen(win);
+              },
+            },
+            {
+              label: t(
+                'main.menu.options.submenu.advanced-options.submenu.use-tor.label',
+              ),
+              toolTip: t(
+                'main.menu.options.submenu.advanced-options.submenu.use-tor.tooltip',
+              ),
+              type: 'checkbox',
+              checked: config.get('options.tor'),
+              async click({ checked }) {
+                if (checked && !findTor() && !(await chooseTor(win))) {
+                  await innerRefreshMenu();
+                  return;
+                }
+                config.set('options.tor', checked);
+                await applyProxy();
+                if (!checked) stopTor();
                 await innerRefreshMenu();
                 await reopen(win);
               },
@@ -505,7 +527,8 @@ export const mainMenuTemplate = async (
               toolTip: t(
                 'main.menu.options.submenu.advanced-options.submenu.next-exit.tooltip',
               ),
-              enabled: !config.get('options.proxyOff'),
+              enabled:
+                config.get('options.tor') || !config.get('options.proxyOff'),
               async click() {
                 // The song's stream is tied to the exit's address: it starts again
                 if (await nextExit('manual')) {
@@ -729,6 +752,23 @@ export const setApplicationMenu = async (win: Electron.BrowserWindow) => {
   const menu = Menu.buildFromTemplate(menuTemplate);
   Menu.setApplicationMenu(menu);
 };
+
+// Tor Browser on Linux can lie in any folder
+async function chooseTor(win: BrowserWindow) {
+  const { response } = await dialog.showMessageBox(win, {
+    message: t('main.dialog.tor.missing'),
+    detail: t('main.dialog.tor.missing-detail'),
+    buttons: [t('main.dialog.tor.choose'), t('main.dialog.tor.cancel')],
+    cancelId: 1,
+  });
+  if (response !== 0) return false;
+  const { filePaths } = await dialog.showOpenDialog(win, {
+    properties: ['openFile'],
+  });
+  if (!filePaths.length) return false;
+  config.set('options.torPath', filePaths[0]);
+  return true;
+}
 
 async function setProxy(win: BrowserWindow) {
   const output = await prompt(

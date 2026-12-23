@@ -5,6 +5,7 @@
 import path from 'node:path';
 
 import ErrorHtmlAsset from '@assets/error.html?asset';
+import { Mutex } from 'async-mutex';
 import { deepmerge } from 'deepmerge-ts';
 import {
   BrowserWindow,
@@ -17,15 +18,21 @@ import {
 import * as config from '@/config';
 import { t } from '@/i18n';
 import { defaultAuthProxyConfig } from '@/plugins/auth-proxy-adapter/config';
+import { LoggerPrefix } from '@/utils';
+import { exitLookup } from '@/utils/exit-dns';
 import {
   activeExits,
   checkedList,
+  exitAddress,
   exitRules,
   hasLogin,
   pacer,
+  trafficPage,
   withoutLogin,
 } from '@/utils/proxy-exits';
 import { socksRelay } from '@/utils/socks-relay';
+
+import { startTor, torExits, torReady } from './tor';
 
 import type { AddressInfo, Server } from 'node:net';
 
@@ -34,6 +41,7 @@ export type ExitReason =
   | 'refused'
   | 'region'
   | 'silent'
+  | 'stuck'
   | 'manual';
 export type ExitChange = {
   exit: number;
@@ -42,26 +50,39 @@ export type ExitChange = {
   reason: ExitReason;
 };
 
+const viaTor = () => config.get('options.tor') ?? false;
+const isOff = () => !viaTor() && config.get('options.proxyOff');
 // The exits that are on; the ones switched off keep their place in the list
-const exits = () => activeExits(config.get('options.proxyExits') ?? []);
-export const hasProxy = () => !!config.get('options.proxy') || !!exits().length;
+const listed = () => activeExits(config.get('options.proxyExits') ?? []);
+const exits = () => (viaTor() ? torExits() : listed());
+export const hasProxy = () =>
+  !!config.get('options.proxy') || listed().length > 0;
+// Tor's circuits are new on every start, so their place isn't kept
+let torAt = 0;
 const position = (count: number) => {
-  const at = config.get('options.proxyExit') ?? 0;
+  const at = viaTor() ? torAt : (config.get('options.proxyExit') ?? 0);
   return count ? ((at % count) + count) % count : 0;
 };
 const inUse = (list = exits()) => list[position(list.length)];
 
-// Exits with a login, each through a relay of its own on this computer
+// SOCKS5 exits and those with a login, each through a relay of its own on this
+// computer, which logs in and has the exit connect over IPv4
+const needsRelay = (exit: string) =>
+  hasLogin(exit) || exit.startsWith('socks5:');
 const relays = new Map<string, { server: Server; port: number }>();
 const startRelay = (exit: string) =>
   new Promise<{ server: Server; port: number }>((resolve, reject) => {
-    const server = socksRelay(() => exit);
+    const server = socksRelay(
+      () => exit,
+      // Tor looks names up itself, over IPv4 only
+      viaTor() ? undefined : exitLookup(exit),
+    );
     server.once('error', reject);
     server.listen(0, '127.0.0.1', () =>
       resolve({ server, port: (server.address() as AddressInfo).port }),
     );
   });
-/** The exits as Chromium's proxy rules name them: an exit with a login by its relay */
+/** The exits as Chromium's proxy rules name them */
 const ruleExits = async (list: string[]) => {
   const active = new Set(list);
   for (const [exit, relay] of relays) {
@@ -71,7 +92,7 @@ const ruleExits = async (list: string[]) => {
     }
   }
   for (const exit of active) {
-    if (hasLogin(exit) && !relays.has(exit)) {
+    if (needsRelay(exit) && !relays.has(exit)) {
       relays.set(exit, await startRelay(exit));
     }
   }
@@ -83,7 +104,13 @@ const ruleExits = async (list: string[]) => {
 
 /** The proxy rules Rien starts with: its exits from the one in use, or its one proxy */
 export const startupProxy = async () => {
-  if (config.get('options.proxyOff')) return '';
+  if (viaTor()) {
+    await startTor().catch((error: unknown) =>
+      console.error(LoggerPrefix, 'Could not start Tor:', error),
+    );
+    // Never a direct connection: without Tor nothing listens here
+    if (!torExits().length) return 'socks5://127.0.0.1:9';
+  } else if (isOff()) return '';
   const list = exits();
   if (list.length)
     return exitRules(await ruleExits(list), position(list.length));
@@ -97,7 +124,9 @@ export const startupProxy = async () => {
     ) as typeof defaultAuthProxyConfig;
     return `socks5://${hostname}:${port}`;
   }
-  return proxy;
+  // Chromium's own notation, such as several proxies at once, stays as it is
+  const address = exitAddress(proxy);
+  return address ? (await ruleExits([address]))[0] : proxy;
 };
 
 /** Opens the window's page again, also when it never opened */
@@ -108,16 +137,22 @@ export const reopen = ({ webContents }: BrowserWindow) => {
     .catch(() => {}); // The window shows the error page
 };
 
+// Changes of the route one after another, each by the settings of its turn: a
+// slow start of Tor must not end after Tor was turned off
+const routing = new Mutex();
+
 /** Puts the proxy settings to use without a restart */
-export const applyProxy = async () => {
-  const proxyRules = await startupProxy();
-  await session.defaultSession.setProxy(
-    proxyRules ? { mode: 'fixed_servers', proxyRules } : { mode: 'system' },
-  );
-};
+export const applyProxy = () =>
+  routing.runExclusive(async () => {
+    const proxyRules = await startupProxy();
+    await session.defaultSession.setProxy(
+      proxyRules ? { mode: 'fixed_servers', proxyRules } : { mode: 'system' },
+    );
+  });
 
 const useExit = async (list: string[], at: number, reason?: ExitReason) => {
-  config.set('options.proxyExit', at);
+  if (viaTor()) torAt = at;
+  else config.set('options.proxyExit', at);
   // New requests go through it; the sockets of the exit before stay in a
   // pool of their own
   await session.defaultSession.setProxy({
@@ -135,57 +170,100 @@ const useExit = async (list: string[], at: number, reason?: ExitReason) => {
   ipcMain.emit('peard:exit-changed', {}, change);
 };
 
-// Each exit at most once every 10 minutes when Rien moves by itself
-const allow = pacer(10 * 60 * 1000);
+// Each exit at most once every 10 minutes when Rien moves by itself, counted
+// for each reason: dead exits must not use up the tries for blocked ones
+const pacers = new Map<ExitReason, ReturnType<typeof pacer>>();
+const allow = (reason: ExitReason, limit: number) => {
+  const paced = pacers.get(reason) ?? pacer(10 * 60 * 1000);
+  pacers.set(reason, paced);
+  return paced(limit);
+};
 
 /** Moves to the next exit; false when there is none to move to */
-export const nextExit = async (reason: ExitReason) => {
-  if (config.get('options.proxyOff')) return false;
+export const nextExit = (reason: ExitReason) =>
+  routing.runExclusive(() => moveOn(reason));
+const moveOn = async (reason: ExitReason) => {
+  if (isOff()) return false;
   const list = exits();
   const count = list.length;
   // The regional block is a whole page. Don't reload the first blocked exit.
   const limit = reason === 'region' ? count - 1 : count;
-  if (count < 2 || (reason !== 'manual' && !allow(limit))) return false;
+  if (count < 2 || (reason !== 'manual' && !allow(reason, limit))) return false;
   await useExit(list, (position(count) + 1) % count, reason);
   return true;
 };
 
+// Ends the wait for the page that loads: it is there, or Rien gave up on it
+let pageSettled = () => {};
+
 /**
  * An exit that hangs gives no error: the window would stay black until Chromium
- * gives up, minutes later. A page without an answer moves on to the next exit,
- * and to the error page when there is none.
+ * gives up, minutes later. A page without an answer, or whose player never
+ * comes, moves on to the next exit, and to the error page when there is none.
  */
 export const leaveSilentExits = (win: BrowserWindow) => {
   let timer: NodeJS.Timeout | undefined;
   let waits = 0;
+  const { webContents } = win;
   const stop = () => {
     waits++;
     clearTimeout(timer);
   };
-  const { webContents } = win;
+  // Leaves the exit unless `stop` comes first
+  const leaveAfter = (ms: number, url: string) => {
+    stop();
+    if (isOff() || !(viaTor() || hasProxy())) return;
+    const wait = waits;
+    const torDeadline = Date.now() + 90_000;
+    const leave = async () => {
+      // Tor holds requests until it is connected
+      if (viaTor() && !torReady()) {
+        if (Date.now() < torDeadline) timer = setTimeout(leave, 5000);
+        else webContents.loadFile(ErrorHtmlAsset);
+        return;
+      }
+      const moved = await nextExit('silent');
+      // The page came, or the window closed, during the move
+      if (wait !== waits) return;
+      if (moved) {
+        webContents.loadURL(url).catch(() => {});
+      } else {
+        timer = setTimeout(() => webContents.loadFile(ErrorHtmlAsset), 20_000);
+      }
+    };
+    timer = setTimeout(leave, ms);
+  };
   webContents.on(
     'did-start-navigation',
     ({ url, isMainFrame, isSameDocument }) => {
       if (!isMainFrame || isSameDocument) return;
-      stop();
-      if (!url.startsWith('https:')) return;
-      if (config.get('options.proxyOff') || !hasProxy()) return;
-      const wait = waits;
-      timer = setTimeout(async () => {
-        const moved = await nextExit('silent');
-        // The page came, or the window closed, during the move
-        if (wait !== waits) return;
-        if (moved) {
-          webContents.loadURL(url).catch(() => {});
-          return;
-        }
-        timer = setTimeout(() => webContents.loadFile(ErrorHtmlAsset), 20_000);
-      }, 5000);
+      // Calls between pages, as Music Together makes, would go around Tor
+      webContents.setWebRTCIPHandlingPolicy(
+        viaTor() ? 'disable_non_proxied_udp' : 'default',
+      );
+      if (url.startsWith('https:')) {
+        leaveAfter(viaTor() ? 12_000 : 7000, url);
+      } else stop();
     },
   );
-  webContents.on('did-navigate', stop);
-  webContents.on('did-stop-loading', stop);
-  win.on('closed', stop);
+  webContents.on('did-navigate', async (_, url) => {
+    if (url.startsWith(config.defaultConfig.url)) {
+      leaveAfter(viaTor() ? 30_000 : 20_000, url);
+      return;
+    }
+    stop();
+    const page = trafficPage(url, config.defaultConfig.url);
+    const wait = waits;
+    if (page && (await nextExit('refused')) && wait === waits) {
+      webContents.loadURL(page).catch(() => {});
+    }
+  });
+  pageSettled = stop;
+  ipcMain.on('peard:player-there', stop);
+  win.on('closed', () => {
+    stop();
+    ipcMain.removeListener('peard:player-there', stop);
+  });
 };
 
 /**
@@ -194,8 +272,11 @@ export const leaveSilentExits = (win: BrowserWindow) => {
  * tied to the exit's address.
  */
 const saveExits = async (list: string[], use?: string) => {
-  const before = config.get('options.proxyOff') ? undefined : inUse();
+  const previous = inUse();
   config.set('options.proxyExits', list);
+  // The list waits until Tor is off
+  if (viaTor()) return { changed: false, inUse: null };
+  const before = isOff() ? undefined : previous;
   const active = activeExits(list);
   if (active.length === 0) {
     config.set('options.proxyExit', 0);
@@ -210,10 +291,12 @@ const saveExits = async (list: string[], use?: string) => {
       : before && active.includes(before)
         ? before
         : active[0];
-  await useExit(
-    active,
-    active.indexOf(target),
-    target === before ? undefined : 'manual',
+  await routing.runExclusive(() =>
+    useExit(
+      active,
+      active.indexOf(target),
+      target === before ? undefined : 'manual',
+    ),
   );
   return { changed: target !== before, inUse: target };
 };
@@ -267,17 +350,19 @@ export const setupProxyExits = () => {
     if (
       event.senderFrame !== event.sender.mainFrame ||
       event.senderFrame.origin !== config.defaultConfig.url ||
-      (reason !== 'region' && reason !== 'refused' && reason !== 'bot-check')
+      !['region', 'refused', 'bot-check', 'stuck'].includes(String(reason))
     ) {
       return false;
     }
-    return nextExit(reason);
+    // The page is the site's regional block, not one without its player
+    if (reason === 'region') pageSettled();
+    return nextExit(reason as ExitReason);
   });
   ipcMain.handle('peard:exits-load', (event) => {
     if (!fromEditor(event)) throw new Error('Not the exits editor');
     return {
       list: config.get('options.proxyExits') ?? [],
-      inUse: inUse() ?? null,
+      inUse: viaTor() ? null : (inUse() ?? null),
       // Raw, for the editor to fill in
       text: t('main.dialog.proxy-exits.editor', {
         returnObjects: true,

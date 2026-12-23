@@ -70,10 +70,11 @@ for (const allBlocked of [false, true]) {
         ).toBe(false);
       }
       expect(page.url()).toBe(song);
-      expect(rules).toEqual([
-        'SOCKS5 127.0.0.1:10001;SOCKS5 127.0.0.1:10003',
-        'SOCKS5 127.0.0.1:10003;SOCKS5 127.0.0.1:10001',
-      ]);
+      // Two exits, each behind its relay, in the other order the second time
+      expect(rules).toHaveLength(2);
+      const [first, second] = rules[0].split(';');
+      expect(second).toMatch(/^SOCKS5 127\.0\.0\.1:\d+$/);
+      expect(rules[1]).toBe(`${second};${first}`);
       expect(
         await page.evaluate(() => window.mainConfig.get('options.proxyExit')),
       ).toBe(1);

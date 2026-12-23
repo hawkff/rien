@@ -146,6 +146,23 @@ test('the relay logs in to a SOCKS5 or an HTTP proxy for its clients', async () 
   }
 });
 
+test('the relay asks its proxy for the address the lookup gives', async () => {
+  const echo = net.createServer((socket) => socket.pipe(socket));
+  const echoPort = await listen(echo);
+  const proxy = socksProxy('alice:pw', []);
+  const proxyPort = await listen(proxy);
+  const relay = socksRelay(
+    () => `socks5://alice:pw@127.0.0.1:${proxyPort}`,
+    (host) => Promise.resolve(host === 'localhost' ? '127.0.0.1' : host),
+  );
+  const relayPort = await listen(relay);
+  try {
+    expect(await echoThrough(relayPort, echoPort)).toBe('ping');
+  } finally {
+    for (const server of [relay, echo, proxy]) server.close();
+  }
+});
+
 test('a proxy that closes or keeps quiet fails the tunnel instead of holding it', async () => {
   // Reads the CONNECT first: closing on unread data can send a reset
   const closing = net.createServer((socket) =>

@@ -138,8 +138,14 @@ export const throughProxy = async (
   return socket;
 };
 
-/** The relay: a server to listen with, for the proxy `upstream` gives */
-export const socksRelay = (upstream: () => string) =>
+/**
+ * The relay: a server to listen with, for the proxy `upstream` gives. `lookup`
+ * may turn a name into the address the proxy is asked for.
+ */
+export const socksRelay = (
+  upstream: () => string,
+  lookup: (host: string) => Promise<string> = (host) => Promise.resolve(host),
+) =>
   net.createServer((client) => {
     client.on('error', () => client.destroy());
     client.once('data', (hello: Buffer) => {
@@ -155,8 +161,16 @@ export const socksRelay = (upstream: () => string) =>
           client.end(reply(0x07));
           return;
         }
-        throughProxy(upstream(), target.host, target.port).then(
+        const connected = lookup(target.host).then((host) =>
+          throughProxy(upstream(), host, target.port),
+        );
+        connected.then(
           (tunnel) => {
+            // The browser gave up during the lookup or the connection
+            if (client.destroyed) {
+              tunnel.destroy();
+              return;
+            }
             client.write(reply(0x00));
             tunnel.pipe(client);
             client.pipe(tunnel);
