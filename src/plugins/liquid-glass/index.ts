@@ -8,12 +8,16 @@ import { createPlugin } from '@/utils';
 import { colorItem, sliderItem } from '@/utils/menu-view';
 
 import {
+  chooseLook,
   createLens,
   defaultGlass,
+  type GlassLook,
   glassParts,
   glassStyles,
   glassVariables,
+  hasLook,
   type LiquidGlassConfig,
+  lookOf,
 } from './look';
 import style from './style.css?inline';
 
@@ -87,9 +91,31 @@ export default createPlugin({
   restartNeeded: false,
   config: defaultGlass,
   stylesheets: [style],
-  menu: async ({ getConfig, setConfig, window }) => {
+  menu: async ({ getConfig, setConfig, window, refresh }) => {
     const saved = await getConfig();
     const label = (key: string) => t(`plugins.liquid-glass.menu.${key}`);
+    const ask = async (title: string, question: string, value = '') => {
+      const text = await prompt(
+        { title, label: question, type: 'input', value, ...promptOptions() },
+        window,
+      );
+      return typeof text === 'string' ? text.trim() : undefined;
+    };
+    const own = Object.entries(saved.saved).filter(
+      (entry): entry is [string, GlassLook] => entry[1] !== null,
+    );
+    const sameLook = (a: GlassLook, b: GlassLook) =>
+      hasLook({ ...saved, ...a }, b);
+    const choice = (name: string, look: Partial<GlassLook>) => ({
+      label: name,
+      type: 'radio' as const,
+      checked: hasLook(saved, look),
+      async click() {
+        // Not `saved`: the menu bar's items can be older than the look
+        await setConfig(chooseLook(await getConfig(), look));
+        await refresh();
+      },
+    });
     const slider = (
       key:
         | 'opacity'
@@ -124,17 +150,37 @@ export default createPlugin({
     return [
       {
         label: label('style'),
-        submenu: Object.entries(glassStyles).map(([name, look]) => ({
-          label: label(`styles.${name}`),
-          type: 'radio',
-          checked: Object.entries(look).every(
-            ([key, value]) => saved[key as keyof typeof look] === value,
+        submenu: [
+          ...Object.entries(glassStyles).map(([name, look]) =>
+            choice(label(`styles.${name}`), look),
           ),
-          click() {
-            setConfig(look);
+          ...own.map(([name, look]) => choice(name, look)),
+          // The way back to a look that was made and not saved
+          ...(saved.unsaved &&
+          !hasLook(saved, saved.unsaved) &&
+          !own.some(([, look]) => sameLook(look, saved.unsaved!))
+            ? [choice(label('unsaved'), saved.unsaved)]
+            : []),
+        ],
+      },
+      {
+        label: label('save'),
+        async click() {
+          const name = await ask(label('save'), label('save-prompt'));
+          if (!name) return;
+          await setConfig({ saved: { [name]: lookOf(await getConfig()) } });
+          await refresh();
+        },
+      },
+      ...own
+        .filter(([, look]) => hasLook(saved, look))
+        .map(([name]) => ({
+          label: t('plugins.liquid-glass.menu.delete', { name }),
+          async click() {
+            await setConfig({ saved: { [name]: null } });
+            await refresh();
           },
         })),
-      },
       {
         label: label('tint'),
         submenu: (['dark', 'light', 'album', 'color'] as const).map((tint) => ({
@@ -153,18 +199,13 @@ export default createPlugin({
           set: (color) => setConfig({ color, tint: 'color' }),
         },
         async () => {
-          const text = await prompt(
-            {
-              title: label('color'),
-              label: label('color-prompt'),
-              type: 'input',
-              value: saved.color,
-              ...promptOptions(),
-            },
-            window,
+          const text = await ask(
+            label('color'),
+            label('color-prompt'),
+            saved.color,
           );
-          if (typeof text === 'string' && /^#[\da-f]{6}$/i.test(text.trim())) {
-            setConfig({ color: text.trim(), tint: 'color' });
+          if (text && /^#[\da-f]{6}$/i.test(text)) {
+            setConfig({ color: text, tint: 'color' });
           }
         },
       ),

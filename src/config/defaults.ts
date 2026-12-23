@@ -46,8 +46,18 @@ export interface DefaultConfig {
     usePodcastParticipantAsArtist: boolean;
     themes: string[];
     customWindowTitle?: string;
-    /** The window's side that the settings panel stands at */
-    settingsSide: 'left' | 'right';
+    settingsPanel: {
+      /** The window's side that it stands at */
+      side: 'left' | 'right';
+      width: number;
+      /** Takes the window's width and height, down to the player */
+      full: boolean;
+      /** The size of its text, in percent */
+      zoom: number;
+      background: string;
+      /** Switches, sliders and what is chosen */
+      accent: string;
+    };
   };
   'plugins': Record<string, unknown>;
 }
@@ -89,7 +99,14 @@ export const defaultConfig: DefaultConfig = {
     overrideUserAgent: false,
     usePodcastParticipantAsArtist: false,
     themes: [],
-    settingsSide: 'right',
+    settingsPanel: {
+      side: 'right',
+      width: 460,
+      full: false,
+      zoom: 100,
+      background: '#000000',
+      accent: '#30d158',
+    },
   },
   'plugins': {},
 };

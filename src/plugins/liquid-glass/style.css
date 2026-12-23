@@ -87,56 +87,36 @@ body[rien-glass~='top'] {
   }
 }
 
-/* The sidebar, folded and unfolded, as a pane between the top and the player */
+/* The sidebar, folded and unfolded: a pane as tall as what stands in it */
 body[rien-glass~='side'] {
-  --rien-side-end: calc(82px + var(--rien-glass-lift, 10px));
-
   & #mini-guide-background {
-    top: 90px !important;
-    bottom: var(--rien-side-end) !important;
-    left: 4px !important;
-    width: 64px !important;
-    height: auto !important;
-    border: 0 !important;
-    /* The site shows it only over a page that was scrolled */
-    opacity: 1 !important;
-  }
-
-  /* The unfolded sidebar has a pane of its own */
-  & ytmusic-app:not([guide-collapsed]) #mini-guide-background {
     display: none;
   }
 
-  & #mini-guide ytmusic-guide-signin-promo-renderer {
-    border: 0 !important;
-  }
-
-  & #guide-wrapper tp-yt-paper-item {
-    margin-inline: 4px;
-    width: auto !important;
-  }
-
-  & #guide-wrapper {
+  & #guide-wrapper,
+  & #guide-renderer {
     border: 0 !important;
     background: none !important;
   }
 
-  & #guide-wrapper::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    top: 90px;
-    right: 6px;
-    left: 6px;
-    height: calc(100vh - 90px - var(--rien-side-end));
-  }
-
-  & #mini-guide-background,
-  & #guide-wrapper::before {
+  & :is(#mini-guide-renderer, #guide-renderer) > #sections {
+    box-sizing: border-box;
+    height: fit-content !important;
+    max-height: calc(100% - 24px - var(--rien-glass-lift, 10px));
+    margin: 0 4px;
+    padding-block: 4px 8px !important;
     border-radius: 20px;
     background: var(--rien-glass) !important;
     backdrop-filter: var(--rien-glass-blur);
     box-shadow: var(--rien-glass-rim);
+  }
+
+  & #mini-guide-renderer #items {
+    padding-inline: 0 !important;
+  }
+
+  & #mini-guide ytmusic-guide-signin-promo-renderer {
+    border: 0 !important;
   }
 
   & ytmusic-guide-entry-renderer tp-yt-paper-item {

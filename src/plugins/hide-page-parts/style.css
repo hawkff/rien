@@ -1,3 +1,14 @@
 [rien-hidden] {
   display: none !important;
 }
+
+/* The page is laid out from the folded sidebar's width. The menu button still
+   unfolds the sidebar. */
+body[rien-no-sidebar] ytmusic-app[guide-collapsed] {
+  --ytmusic-guide-width: 0px;
+
+  /* Its left end holds the menu button and the logo */
+  & ytmusic-nav-bar {
+    --ytmusic-guide-width: 72px;
+  }
+}

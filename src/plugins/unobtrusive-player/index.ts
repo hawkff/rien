@@ -1,5 +1,5 @@
 import { t } from '@/i18n';
-import { appStore, newerBar } from '@/providers/player-bar';
+import { newerBar, openPlayerPage } from '@/providers/player-bar';
 import { IconType, type MenuItemRenderer } from '@/types/datahost-get-state';
 import { createPlugin } from '@/utils';
 
@@ -54,12 +54,7 @@ const handleVideoDataChange = () => {
       '.toggle-player-page-button',
     );
     if (toggle) toggle.click();
-    else {
-      appStore()?.dispatch({
-        type: 'SET_PLAYER_PAGE_INFO',
-        payload: { open: false },
-      });
-    }
+    else openPlayerPage(false);
 
     // prevent animation flickering
     setTimeout(() => {

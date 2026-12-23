@@ -35,6 +35,16 @@ export const skip = (direction: 'previous' | 'next', api: MusicPlayer) => {
 export const appStore = () =>
   document.querySelector<QueueElement>('#queue')?.queue?.store?.store;
 
+// As a click on the newer bar's cover does. Without the first, the page opens
+// around a player that stays small and out of sight.
+export const openPlayerPage = (open: boolean) => {
+  appStore()?.dispatch({
+    type: 'SET_PLAYER_UI_STATE',
+    payload: open ? 'PLAYER_PAGE_OPEN' : 'MINIPLAYER',
+  });
+  appStore()?.dispatch({ type: 'SET_PLAYER_PAGE_INFO', payload: { open } });
+};
+
 // What the site's player controller does for the bars: the player sounds, the
 // store shows.
 export const setMuteAndVolume = (

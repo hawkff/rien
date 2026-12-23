@@ -7,29 +7,60 @@
       content="default-src 'none'; script-src file:; style-src file: 'unsafe-inline'; img-src https: data:"
     />
     <title>Settings</title>
-    <link rel="stylesheet" href="editor-window.css" />
     <link rel="stylesheet" href="panel.css" />
   </head>
 
   <body>
-    <header>
-      <h1 id="title"></h1>
-      <button type="button" id="side" class="icon">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 7 3 11l4 4v-3h10v3l4-4-4-4v3H7z" />
-        </svg>
-      </button>
-      <button type="button" id="close" class="icon">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"
-          />
-        </svg>
-      </button>
-      <input type="search" id="search" autocomplete="off" spellcheck="false" />
-      <nav id="chips"></nav>
-    </header>
+    <div
+      id="resize"
+      role="separator"
+      aria-orientation="vertical"
+      tabindex="0"
+    ></div>
+    <div id="top">
+      <header>
+        <h1 id="title"></h1>
+        <button type="button" id="side" class="icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5h16v14H4zM14.500 5v14" />
+          </svg>
+        </button>
+        <button type="button" id="full" class="icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              class="grow-icon"
+              d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"
+            />
+            <path
+              class="shrink-icon"
+              d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"
+            />
+          </svg>
+        </button>
+        <button type="button" id="close" class="icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <input
+          type="search"
+          id="search"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </header>
+      <nav id="sections"></nav>
+    </div>
     <main id="list"></main>
+    <div id="undo" role="status" hidden>
+      <span id="undo-text"></span>
+      <button type="button" id="undo-do"></button>
+      <button type="button" id="undo-close" class="icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
     <script type="module" src="panel.js"></script>
   </body>
 </html>

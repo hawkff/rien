@@ -187,6 +187,16 @@ test('The newer player bar takes the page background and follows commands from o
     await seekedTo(0.35);
     expect((await state()).video).toBe(video);
     expect(await pageOpen()).toBe(true);
+
+    // The arrow changes the page and the player in it together
+    const player = window.locator('ytmusic-player');
+    const arrow = window.locator(`${bar} .player-page-button`);
+    await arrow.click();
+    await expect(player).toHaveAttribute('player-ui-state', 'MINIPLAYER');
+    expect(await pageOpen()).toBe(false);
+    await arrow.click();
+    await expect(player).toHaveAttribute('player-ui-state', 'PLAYER_PAGE_OPEN');
+    expect(await pageOpen()).toBe(true);
   } finally {
     await app.close();
   }

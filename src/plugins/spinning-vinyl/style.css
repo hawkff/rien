@@ -1,0 +1,137 @@
+/* A round cover with grooves and a hole, that turns while the song plays */
+@keyframes rien-vinyl {
+  to {
+    rotate: 1turn;
+  }
+}
+
+body[rien-vinyl~='bar']
+  :is(
+    ytmusic-miniplayer .ytmusicTrackInfoThumbnailWrapper,
+    ytmusic-player-bar .thumbnail-image-wrapper
+  ),
+body[rien-vinyl~='page']
+  ytmusic-player:not([player-ui-state='FULLSCREEN'])
+  #song-image {
+  overflow: hidden;
+  border-radius: 50% !important;
+  background: none !important;
+  /* A layer of its own: a turn redraws nothing else, and the grooves keep to it */
+  will-change: rotate;
+}
+
+body[rien-vinyl~='bar']
+  :is(
+    ytmusic-miniplayer .ytmusicTrackInfoThumbnailWrapper,
+    ytmusic-player-bar .thumbnail-image-wrapper
+  ) {
+  aspect-ratio: 1;
+
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+body[rien-vinyl~='page']
+  ytmusic-player:not([player-ui-state='FULLSCREEN'], [video-mode]) {
+  /* As tall as its cover made it. Where the page is wide it ends up wider than
+     tall, and the record is as big as its shorter side. */
+  aspect-ratio: 1;
+  container-type: size;
+  background: none !important;
+
+  & #song-image {
+    position: absolute;
+    inset: 0;
+    width: 100cqmin;
+    height: 100cqmin;
+    margin: auto;
+    padding: 0 !important;
+  }
+
+  & .top-row-buttons {
+    justify-content: center;
+  }
+
+  /* The floating one on other pages is nothing but the record */
+  &.ytmusic-player-page[player-ui-state='MINIPLAYER'] {
+    border-radius: 50% !important;
+  }
+}
+
+body[rien-vinyl~='spin'] {
+  &[rien-vinyl~='bar']
+    :is(
+      ytmusic-miniplayer .ytmusicTrackInfoThumbnailWrapper,
+      ytmusic-player-bar .thumbnail-image-wrapper
+    ),
+  &[rien-vinyl~='page'] ytmusic-player #song-image {
+    animation: rien-vinyl var(--rien-vinyl-turn, 12s) linear infinite paused;
+  }
+
+  &[rien-playing]
+    :is(
+      ytmusic-miniplayer .ytmusicTrackInfoThumbnailWrapper,
+      ytmusic-player-bar .thumbnail-image-wrapper,
+      ytmusic-player #song-image
+    ) {
+    animation-play-state: running;
+  }
+}
+
+body[rien-vinyl~='grooves'] {
+  &[rien-vinyl~='bar']
+    :is(
+      ytmusic-miniplayer .ytmusicTrackInfoThumbnailWrapper,
+      ytmusic-player-bar .thumbnail-image-wrapper
+    )::after,
+  &[rien-vinyl~='page']
+    ytmusic-player:not([player-ui-state='FULLSCREEN'])
+    #song-image::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        circle closest-side,
+        #030303 0 6%,
+        rgb(255 255 255 / 0.4) 6.6% 7.6%,
+        transparent 8.2%
+      ),
+      conic-gradient(
+        from 20deg,
+        rgb(255 255 255 / 0.18),
+        transparent 12% 38%,
+        rgb(255 255 255 / 0.14) 50%,
+        transparent 62% 88%,
+        rgb(255 255 255 / 0.18)
+      ),
+      repeating-radial-gradient(
+        circle closest-side,
+        transparent 0 3.2%,
+        rgb(0 0 0 / 0.24) 3.5% 3.9%,
+        transparent 4.2%
+      );
+    pointer-events: none;
+  }
+
+  /* No record is left where Hide Cover hides the cover */
+  &[hide-cover][hide-cover-song] ytmusic-player #song-image::after {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[rien-vinyl~='spin']
+    :is(
+      ytmusic-miniplayer .ytmusicTrackInfoThumbnailWrapper,
+      ytmusic-player-bar .thumbnail-image-wrapper,
+      ytmusic-player #song-image
+    ) {
+    animation: none !important;
+  }
+}

@@ -175,16 +175,26 @@
         "search": "Search settings",
         "all": "All",
         "on": "Turned on",
-        "nothing": "Nothing found",
+        "nothing": "Nothing found for “{{words}}”",
         "restarts": "Takes effect after a restart",
         "reset": "Back to defaults",
-        "reset-sure": "Really? This also clears lists you made here",
-        "side": "Move to the other side",
         "close": "Close",
         "preview-song": "Preview",
         "preview-menu-1": "Play next",
         "preview-menu-2": "Add to queue",
-        "preview-menu-3": "Share"
+        "preview-menu-3": "Share",
+        "off": "Turned off. Changes here show once you turn it on.",
+        "found-in": "In its options: {{options}}",
+        "undone-style": "Several settings changed.",
+        "undone-reset": "Back to defaults.",
+        "undo": "Undo",
+        "dismiss": "Dismiss",
+        "move-left": "Move to the left side",
+        "move-right": "Move to the right side",
+        "maximize": "Maximize",
+        "restore": "Back to its size",
+        "resize": "Width of the panel",
+        "sections": "Sections"
       }
     },
     "menu": {
@@ -348,7 +358,15 @@
         }
       },
       "settings": "All settings…",
-      "settings-entry": "Rien settings"
+      "settings-entry": "Rien settings",
+      "settings-panel": {
+        "label": "Settings panel",
+        "zoom": "Text size",
+        "accent": "Color of switches",
+        "background": "Background color",
+        "color-prompt": "A color, such as #30d158",
+        "site-colors": "Black and green again"
+      }
     },
     "player-bar": {
       "close-player": "Close the player",
@@ -616,7 +634,7 @@
     },
     "custom-look": {
       "name": "Custom Look",
-      "description": "Your own font, logo and colors, covers that melt into the page or turn like a record",
+      "description": "Your own font, logo and colors, and a cover that melts into the page",
       "menu": {
         "font": {
           "label": "Font",
@@ -641,14 +659,7 @@
         "cover": {
           "label": "Cover on the player page",
           "site": "The site's",
-          "blended": "Melts into the page",
-          "record": "Spinning record"
-        },
-        "smallCover": {
-          "label": "Cover in the player bar",
-          "site": "The site's",
-          "round": "Round",
-          "record": "Spinning record"
+          "blended": "Melts into the page"
         },
         "background": {
           "label": "Background color",
@@ -832,7 +843,8 @@
         "explore": "Hide Explore",
         "sign-in": "Hide the invitation to sign in",
         "gradients": "Hide color gradients behind pages",
-        "logo": "Hide the logo"
+        "logo": "Hide the logo",
+        "sidebar": "Hide the folded sidebar, and give its space to the page"
       },
       "shelves": {
         "label": "Hide shelves on Home…",
@@ -908,7 +920,11 @@
           "menus": "Menus",
           "dialogs": "Dialogs",
           "buttons": "Buttons and chips"
-        }
+        },
+        "unsaved": "My last look",
+        "save": "Save this look…",
+        "save-prompt": "A name for it",
+        "delete": "Delete the look “{{name}}”"
       }
     },
     "loudness": {
@@ -1268,6 +1284,17 @@
       "toast": {
         "set": "This song starts at {{time}} from now on",
         "removed": "This song starts at its beginning again"
+      }
+    },
+    "spinning-vinyl": {
+      "name": "Spinning Vinyl",
+      "description": "Turns the cover into a record that spins while the song plays, in the player bar and on the player page",
+      "menu": {
+        "bar": "In the player bar",
+        "page": "On the player page",
+        "spin": "Spin while the song plays",
+        "grooves": "Grooves and a hole",
+        "turn": "Time for a turn"
       }
     },
     "sponsorblock": {

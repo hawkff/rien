@@ -29,7 +29,10 @@ import {
   openExitsEditor,
   reopen,
 } from './providers/proxy-exits';
-import { toggleSettingsPanel } from './providers/settings-panel';
+import {
+  settingsPanelMenu,
+  toggleSettingsPanel,
+} from './providers/settings-panel';
 import { findTor, isTor, stopTor } from './providers/tor';
 import { installYtmpc } from './providers/ytmpc';
 import { cleanLink } from './utils/clean-link';
@@ -141,6 +144,10 @@ export const mainMenuTemplate = async (
     {
       label: t('main.menu.options.label'),
       submenu: [
+        {
+          label: t('main.menu.settings-panel.label'),
+          submenu: settingsPanelMenu(win),
+        },
         optionItem(
           'main.menu.options.submenu.resume-on-start',
           'options.resumeOnStart',

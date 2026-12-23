@@ -44,6 +44,7 @@ export const pluginSections = {
     'hide-cover',
     'hide-page-parts',
     'liquid-glass',
+    'spinning-vinyl',
     'transparent-player',
     'video-effects',
     'view-count',

@@ -37,7 +37,7 @@ export const menu = async ({
     });
     return filePaths.at(0);
   };
-  const radio = <K extends 'logo' | 'bar' | 'cover' | 'smallCover'>(
+  const radio = <K extends 'logo' | 'bar' | 'cover'>(
     key: K,
     value: CustomLookConfig[K],
     // Asks for what the choice needs; nothing when the listener gave up
@@ -135,19 +135,7 @@ export const menu = async ({
     })),
     {
       label: label('cover.label'),
-      submenu: [
-        radio('cover', 'site'),
-        radio('cover', 'blended'),
-        radio('cover', 'record'),
-      ],
-    },
-    {
-      label: label('smallCover.label'),
-      submenu: [
-        radio('smallCover', 'site'),
-        radio('smallCover', 'round'),
-        radio('smallCover', 'record'),
-      ],
+      submenu: [radio('cover', 'site'), radio('cover', 'blended')],
     },
     { type: 'separator' },
     ...(['background', 'accent'] as const).flatMap((key) => [

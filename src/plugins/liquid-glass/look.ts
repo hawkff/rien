@@ -11,6 +11,13 @@ export const glassParts = [
 ] as const;
 export type GlassPart = (typeof glassParts)[number];
 
+// What makes up a look: the parts it is on are no matter of taste
+const lookKeys = [
+  ...(['tint', 'color', 'opacity', 'shine', 'blur', 'bend'] as const),
+  ...(['radius', 'margin', 'lift', 'width'] as const),
+];
+export type GlassLook = Pick<LiquidGlassConfig, (typeof lookKeys)[number]>;
+
 export type LiquidGlassConfig = {
   enabled: boolean;
   tint: 'dark' | 'light' | 'album' | 'color';
@@ -31,6 +38,10 @@ export type LiquidGlassConfig = {
   // The highlight of the page that is open, in the sidebar
   highlight: boolean;
   parts: Record<GlassPart, boolean>;
+  // Looks the listener saved, by name; null where one was deleted
+  saved: Record<string, GlassLook | null>;
+  // The last look that was made and not saved, for the way back to it
+  unsaved: GlassLook | null;
 };
 
 export const defaultGlass: LiquidGlassConfig = {
@@ -50,11 +61,13 @@ export const defaultGlass: LiquidGlassConfig = {
   parts: {
     bar: true,
     top: true,
-    side: true,
+    side: false,
     menus: true,
     dialogs: true,
     buttons: true,
   },
+  saved: {},
+  unsaved: null,
 };
 
 const shape = { radius: 24, margin: 16, lift: 10, width: 100 };
@@ -72,6 +85,36 @@ export const glassStyles = {
     ...{ radius: 0, margin: 0, lift: 0, width: 100 },
   },
 } satisfies Record<string, Partial<LiquidGlassConfig>>;
+
+export const lookOf = (config: LiquidGlassConfig) =>
+  Object.fromEntries(lookKeys.map((key) => [key, config[key]])) as GlassLook;
+
+const fits = (config: LiquidGlassConfig, look: Partial<GlassLook>) =>
+  Object.entries(look).every(
+    ([key, value]) => config[key as keyof GlassLook] === value,
+  );
+const sameTint = (a: GlassLook, b: Partial<GlassLook> | null) =>
+  a.tint === b?.tint && (a.tint !== 'color' || a.color === b.color);
+
+/** What a click on a look changes. A look of one's own is not lost by it. */
+export const chooseLook = (
+  config: LiquidGlassConfig,
+  look: Partial<GlassLook>,
+): Partial<LiquidGlassConfig> => {
+  const saved = Object.values(config.saved).some(
+    (own) => own && fits(config, own),
+  );
+  const styled = Object.values(glassStyles).some((own) => fits(config, own));
+  // Rien's styles leave the tint as it is, a look of one's own brings its own
+  const tintStays =
+    !look.tint ||
+    [look, defaultGlass, config.unsaved].some((own) => sameTint(config, own));
+  return {
+    ...(!saved && !(styled && tintStays) && { unsaved: lookOf(config) }),
+    ...look,
+  };
+};
+export { fits as hasLook };
 
 export const rgbOf = (hex: string) => {
   const color = parseInt(hex.slice(1), 16);

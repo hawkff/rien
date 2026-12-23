@@ -16,6 +16,8 @@ const parts = {
   'sign-in': 'ytmusic-guide-signin-promo-renderer',
   'gradients': '.background-gradient',
   'logo': 'ytmusic-logo',
+  // Its space goes to the page: see the style sheet
+  'sidebar': '#mini-guide, #mini-guide-background',
 } as const;
 type Part = keyof typeof parts;
 
@@ -83,6 +85,8 @@ const update = (): void => {
   hide(parts['sign-in'], () => !!on?.parts['sign-in']);
   hide(parts.gradients, () => !!on?.parts.gradients);
   hide(parts.logo, () => !!on?.parts.logo);
+  hide(parts.sidebar, () => !!on?.parts.sidebar);
+  document.body.toggleAttribute('rien-no-sidebar', !!on?.parts.sidebar);
   for (const [key, selector] of Object.entries(playerParts)) {
     hide(selector, () => !!on?.player[key as PlayerPart]);
   }

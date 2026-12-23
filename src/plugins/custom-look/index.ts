@@ -19,9 +19,7 @@ export type CustomLookConfig = {
   bar: 'site' | 'album' | 'color';
   barColor: string;
   // `blended` melts the cover into the player page
-  cover: 'site' | 'blended' | 'record';
-  // The one in the player bar
-  smallCover: 'site' | 'round' | 'record';
+  cover: 'site' | 'blended';
   // Colors, or empty for the site's
   background: string;
   accent: string;
@@ -52,14 +50,6 @@ const onSong = async () => {
   }
 };
 
-// Records turn while the song plays and can be seen
-const onPlaying = () => {
-  const video = document.querySelector('video');
-  document.body.toggleAttribute(
-    'rien-playing',
-    !!video && !video.paused && !document.hidden,
-  );
-};
 // How far the newer bar's progress line is, for one in another color
 const onProgress = () => {
   if (!config?.accent) return;
@@ -70,17 +60,13 @@ const onProgress = () => {
   const share = Number(line.value) / (Number(line.max) || 1);
   line.style.setProperty('--rien-progress', `${(share * 100).toFixed(2)}%`);
 };
-const videoEvents = ['play', 'playing', 'pause', 'ended'];
 
 const listen = (on: boolean) => {
   const video = document.querySelector('video');
   const change = on ? 'addEventListener' : 'removeEventListener';
   document[change]('videodatachange', onSong);
-  document[change]('visibilitychange', onPlaying);
-  for (const event of videoEvents) video?.[change](event, onPlaying);
   video?.[change]('timeupdate', onProgress);
   document[change]('input', onProgress);
-  if (on) onPlaying();
 };
 
 const apply = async () => {
@@ -92,7 +78,6 @@ const apply = async () => {
     setVariable('bar', [16, 8, 0].map((by) => (color >> by) & 255).join(', '));
   }
   mark('cover', now.cover);
-  mark('small-cover', now.smallCover === 'site' ? undefined : now.smallCover);
   for (const name of ['background', 'accent'] as const) {
     if (now[name]) setVariable(name, now[name]);
     mark(name, now[name] ? '' : undefined);
@@ -136,7 +121,6 @@ export default createPlugin({
     bar: 'album',
     barColor: '#1a1a2e',
     cover: 'blended',
-    smallCover: 'site',
     background: '',
     accent: '',
   } as CustomLookConfig,
@@ -173,8 +157,8 @@ export default createPlugin({
       config = undefined;
       listen(false);
       for (const name of [
-        ...['font', 'logo', 'bar', 'cover', 'small-cover'],
-        ...['background', 'accent', 'playing'],
+        ...['font', 'logo', 'bar', 'cover'],
+        ...['background', 'accent'],
       ]) {
         mark(name);
       }

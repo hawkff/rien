@@ -1,19 +1,18 @@
 import { t } from '@/i18n';
 import { waitForElement } from '@/utils/wait-for-element';
 
-import { appStore, newerBar } from './player-bar';
+import { newerBar, openPlayerPage } from './player-bar';
 
 // The newer player bar (ytmusic-miniplayer) opens the player page only through
 // a click on the song's cover, which is easy to miss. This adds the arrow the
 // older bar has at its end.
 export const addPlayerPageButton = async () => {
   if (document.querySelector('ytmusic-player-bar')) return;
-  const section = await waitForElement<HTMLElement>(
-    `${newerBar} .ytMusicMiniPlayerRightSection`,
-    { retryInterval: 500 },
-  );
+  const end = `${newerBar} .ytMusicMiniPlayerRightSection`;
+  await waitForElement<HTMLElement>(end, { retryInterval: 500 });
+  const bar = document.querySelector(newerBar);
   const layout = document.querySelector('ytmusic-app-layout');
-  if (!layout) return;
+  if (!bar || !layout) return;
 
   const isOpen = () => layout.hasAttribute('player-page-open');
   const button = document.createElement('button');
@@ -28,16 +27,16 @@ export const addPlayerPageButton = async () => {
     );
     button.setAttribute('aria-label', button.title);
   };
-  button.addEventListener('click', () =>
-    appStore()?.dispatch({
-      type: 'SET_PLAYER_PAGE_INFO',
-      payload: { open: !isOpen() },
-    }),
-  );
+  button.addEventListener('click', () => openPlayerPage(!isOpen()));
   new MutationObserver(update).observe(layout, {
     attributes: true,
     attributeFilter: ['player-page-open'],
   });
   update();
-  section.append(button);
+  // The site builds the bar's end again when the window's width changes
+  const add = () => {
+    if (!button.isConnected) document.querySelector(end)?.append(button);
+  };
+  new MutationObserver(add).observe(bar, { childList: true, subtree: true });
+  add();
 };

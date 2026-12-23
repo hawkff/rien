@@ -1,6 +1,13 @@
 import { test, expect } from '@playwright/test';
 
-import { act, colorItem, sliderItem, viewOf, withWords } from './menu-view';
+import {
+  act,
+  colorItem,
+  labelsOf,
+  sliderItem,
+  viewOf,
+  withWords,
+} from './menu-view';
 
 import type { MenuItemConstructorOptions } from 'electron';
 
@@ -71,6 +78,12 @@ test('a search keeps the matching items and their groups', () => {
   expect(found[0].kind === 'group' && found[0].items).toHaveLength(1);
   expect(withWords(viewOf(template([])), ['light'])).toHaveLength(1);
   expect(withWords(viewOf(template([])), ['nowhere'])).toEqual([]);
+});
+
+test('every label can be searched, inside groups too', () => {
+  expect(labelsOf(viewOf(template([])))).toEqual([
+    ...['Dark', 'Light', 'More', 'Box', 'Grey', 'Blur', 'Color', 'Mode', 'A'],
+  ]);
 });
 
 test('an answer runs its item, and nothing that is off or out of range', async () => {

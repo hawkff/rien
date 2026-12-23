@@ -119,6 +119,16 @@ export const viewOf = (template: Item[], at: Path = []): MenuView[] => {
   return views;
 };
 
+/** Every label, for a search */
+export const labelsOf = (views: MenuView[]): string[] =>
+  views
+    .flatMap((view) => [
+      view.label,
+      ...(view.kind === 'choice' ? view.options.map(({ label }) => label) : []),
+      ...(view.kind === 'group' ? labelsOf(view.items) : []),
+    ])
+    .filter(Boolean);
+
 /** The items that hold every word, with the groups they stand in */
 export const withWords = (views: MenuView[], words: string[]): MenuView[] =>
   views.flatMap((view): MenuView[] => {

@@ -21,7 +21,7 @@
     "build:native": "bun native/build.ts",
     "build:exits": "bun build src/proxy-exits/editor.ts --outdir dist/exits --target browser --format iife --minify && cp src/proxy-exits/index.html src/proxy-exits/preload.cjs src/utils/editor-window.css dist/exits/",
     "build:cookies": "bun build src/cookie-editor/editor.ts --outdir dist/cookies --target browser --format iife --minify && cp src/cookie-editor/index.html src/cookie-editor/preload.cjs src/utils/editor-window.css dist/cookies/",
-    "build:settings": "bun build src/settings-panel/panel.ts --outdir dist/settings --target browser --format esm --minify && cp src/settings-panel/index.html src/settings-panel/panel.css src/settings-panel/preload.cjs src/utils/editor-window.css dist/settings/",
+    "build:settings": "bun build src/settings-panel/panel.ts --outdir dist/settings --target browser --format esm --minify && cp src/settings-panel/index.html src/settings-panel/panel.css src/settings-panel/preload.cjs dist/settings/",
     "vite:inspect": "bun run clean && electron-vite build --mode development && bunx serve .vite-inspect",
     "start": "electron-vite preview",
     "start:debug": "ELECTRON_ENABLE_LOGGING=1 bun run start",

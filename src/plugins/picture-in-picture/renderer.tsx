@@ -8,7 +8,7 @@ import {
   isPlayerMenu,
 } from '@/plugins/utils/renderer/check';
 import { getSongMenu } from '@/providers/dom-elements';
-import { appStore, setFullscreen } from '@/providers/player-bar';
+import { openPlayerPage, setFullscreen } from '@/providers/player-bar';
 
 import { PictureInPictureButton } from './templates/picture-in-picture-button';
 
@@ -102,12 +102,7 @@ export const onPlayerApiReady = async (
       expandMenu?.addEventListener('mouseleave', mouseLeaveEventListener);
       if (!appLayout?.hasAttribute('player-page-open')) {
         if (togglePlayerPageButton) togglePlayerPageButton.click();
-        else {
-          appStore()?.dispatch({
-            type: 'SET_PLAYER_PAGE_INFO',
-            payload: { open: true },
-          });
-        }
+        else openPlayerPage(true);
       }
 
       setFullscreen(true);
