@@ -25,15 +25,15 @@ let shown: string | undefined;
 let again: (() => void) | undefined;
 let observer: MutationObserver | undefined;
 
-// Plays only while it can be seen
+// Plays only while it can be seen. With Reduce Motion on too: a moving cover is
+// what this was turned on for.
 const playOrPause = () => {
   if (!video) return;
   const visible =
     !document.hidden &&
     !!document
       .querySelector('ytmusic-app-layout')
-      ?.hasAttribute('player-page-open') &&
-    !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      ?.hasAttribute('player-page-open');
   if (visible) video.play().catch(() => {});
   else video.pause();
 };

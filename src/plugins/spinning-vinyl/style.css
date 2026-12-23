@@ -61,6 +61,7 @@ body[rien-vinyl~='page']
   }
 }
 
+/* With Reduce Motion on too: the turn is a switch of its own */
 body[rien-vinyl~='spin'] {
   &[rien-vinyl~='bar']
     :is(
@@ -122,16 +123,5 @@ body[rien-vinyl~='grooves'] {
   /* No record is left where Hide Cover hides the cover */
   &[hide-cover][hide-cover-song] ytmusic-player #song-image::after {
     visibility: hidden;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body[rien-vinyl~='spin']
-    :is(
-      ytmusic-miniplayer .ytmusicTrackInfoThumbnailWrapper,
-      ytmusic-player-bar .thumbnail-image-wrapper,
-      ytmusic-player #song-image
-    ) {
-    animation: none !important;
   }
 }

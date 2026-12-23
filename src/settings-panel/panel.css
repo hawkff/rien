@@ -589,7 +589,8 @@ input.switch:checked::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
+  /* The preview's record shows what the switch does */
+  :not(.thumb),
   ::after {
     animation: none !important;
     transition: none !important;
