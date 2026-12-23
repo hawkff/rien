@@ -10,6 +10,7 @@ import { downloadPlaylist } from './main';
 import { getFolder } from './main/utils';
 import { DefaultPresetList, presetName } from './types';
 
+import type { OftenConfig } from './main/often';
 import type { MenuTemplate } from '@/menu';
 import type { MenuContext } from '@/types/contexts';
 
@@ -19,7 +20,42 @@ export const onMenu = async ({
 }: MenuContext<DownloaderPluginConfig>): Promise<MenuTemplate> => {
   const config = await getConfig();
 
+  const often = { ...defaultConfig.often!, ...config.often };
+  const choices = (
+    key: 'plays' | 'mostSongs' | 'days',
+    values: number[],
+  ): MenuTemplate[number] => ({
+    label: t(`plugins.downloader.often.${key}`),
+    submenu: values.map((value) => ({
+      label: value ? String(value) : t('plugins.downloader.often.never'),
+      type: 'radio',
+      checked: often[key] === value,
+      click() {
+        setConfig({
+          often: { [key]: value } as Partial<OftenConfig> as OftenConfig,
+        });
+      },
+    })),
+  });
+
   return [
+    {
+      label: t('plugins.downloader.often.label'),
+      submenu: [
+        {
+          label: t('plugins.downloader.often.enabled'),
+          type: 'checkbox',
+          checked: often.enabled,
+          click({ checked }) {
+            setConfig({ often: { ...often, enabled: checked } });
+          },
+        },
+        { type: 'separator' },
+        choices('plays', [2, 3, 5, 10]),
+        choices('mostSongs', [25, 50, 100, 250, 500]),
+        choices('days', [7, 14, 30, 60, 0]),
+      ],
+    },
     {
       label: t('plugins.downloader.menu.download-finish-settings.label'),
       type: 'submenu',

@@ -5,12 +5,44 @@ import { sameSong, type Song } from '@/utils/song-match';
 import type { Service } from './services';
 
 const ask = async <T>(address: string, query: Record<string, string>) => {
-  const response = await net.fetch(
-    `${address}?${new URLSearchParams(query).toString()}`,
-    { signal: AbortSignal.timeout(10_000) },
+  for (let tries = 1; ; tries++) {
+    const response = await net.fetch(
+      `${address}?${new URLSearchParams(query).toString()}`,
+      {
+        // MusicBrainz turns away requests that don't name their app
+        headers: { 'User-Agent': 'Rien (https://github.com/hawkff/rien)' },
+        signal: AbortSignal.timeout(10_000),
+      },
+    );
+    if (response.ok) return (await response.json()) as T;
+    // MusicBrainz is often busy for a moment
+    if (response.status < 500 || tries === 4) {
+      throw new Error(`The search answered ${response.status}`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+  }
+};
+
+const onDeezer = async (song: Song) => {
+  const { data = [] } = await ask<{
+    data?: {
+      title: string;
+      artist: { name: string };
+      duration: number;
+      link: string;
+      isrc?: string;
+    }[];
+  }>('https://api.deezer.com/search', {
+    q: `${song.artist} ${song.title}`,
+    limit: '10',
+  });
+  return data.find((it) =>
+    sameSong(song, {
+      title: it.title,
+      artist: it.artist.name,
+      seconds: it.duration,
+    }),
   );
-  if (!response.ok) throw new Error(`The search answered ${response.status}`);
-  return (await response.json()) as T;
 };
 
 const finders: Record<Service, (song: Song) => Promise<string | undefined>> = {
@@ -45,25 +77,22 @@ const finders: Record<Service, (song: Song) => Promise<string | undefined>> = {
     );
     return found?.trackViewUrl.replace(/&uo=\d+/, '');
   },
-  'deezer': async (song) => {
-    const { data = [] } = await ask<{
-      data?: {
-        title: string;
-        artist: { name: string };
-        duration: number;
-        link: string;
-      }[];
-    }>('https://api.deezer.com/search', {
-      q: `${song.artist} ${song.title}`,
-      limit: '10',
+  'deezer': async (song) => (await onDeezer(song))?.link,
+  // TIDAL's own search needs an account. MusicBrainz knows the links of many
+  // recordings, by the code that Deezer gives.
+  'tidal': async (song) => {
+    const code = (await onDeezer(song))?.isrc;
+    if (!code) return undefined;
+    const { recordings } = await ask<{
+      recordings: { relations?: { url?: { resource: string } }[] }[];
+    }>(`https://musicbrainz.org/ws/2/isrc/${encodeURIComponent(code)}`, {
+      inc: 'url-rels',
+      fmt: 'json',
     });
-    return data.find((it) =>
-      sameSong(song, {
-        title: it.title,
-        artist: it.artist.name,
-        seconds: it.duration,
-      }),
-    )?.link;
+    return recordings
+      .flatMap(({ relations = [] }) => relations)
+      .map(({ url }) => url?.resource)
+      .find((url) => url?.startsWith('https://tidal.com/'));
   },
 };
 
@@ -72,6 +101,7 @@ const searches: Record<Service, string> = {
   'spotify': 'https://open.spotify.com/search/',
   'apple-music': 'https://music.apple.com/search?term=',
   'deezer': 'https://www.deezer.com/search/',
+  'tidal': 'https://tidal.com/search?q=',
 };
 
 /** The song's address on a service, or a search for it there */

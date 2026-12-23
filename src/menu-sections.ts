@@ -49,7 +49,13 @@ export const pluginSections = {
     'view-count',
     'visualizer',
   ],
-  library: ['album-actions', 'downloader', 'playlist-tags', 'song-links'],
+  library: [
+    'album-actions',
+    'downloader',
+    'open-music-links',
+    'playlist-tags',
+    'song-links',
+  ],
   app: [
     'in-app-menu',
     'navigation',

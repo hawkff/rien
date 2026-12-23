@@ -23,7 +23,12 @@ export default createPlugin({
   // oxlint-disable-next-line typescript/no-unnecessary-type-assertion -- the cast sets the config type that createPlugin infers
   config: {
     enabled: false,
-    services: { 'spotify': true, 'apple-music': true, 'deezer': false },
+    services: {
+      'spotify': true,
+      'apple-music': true,
+      'deezer': false,
+      'tidal': false,
+    },
   } as SongLinksConfig,
   menu: async ({ getConfig, setConfig }) => {
     const config = await getConfig();

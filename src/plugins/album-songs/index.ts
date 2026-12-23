@@ -1,11 +1,8 @@
 import { t } from '@/i18n';
 import { appStore } from '@/providers/player-bar';
 import { swapSongs } from '@/providers/queue';
+import { findSongId } from '@/providers/site-search';
 import { createPlugin } from '@/utils';
-
-import { pickSong, type SearchAnswer } from './pick';
-
-import type { MusicPlayerAppElement } from '@/types/music-player-app-element';
 
 let stop: (() => void) | undefined;
 
@@ -36,19 +33,7 @@ export default createPlugin({
         // "Playing from", and the album
         const from = store?.getState().queue.header?.subtitle;
         const album = from && textOf(from);
-        const song = {
-          title: textOf(item.title),
-          artist,
-          album,
-        };
-        const answer = await document
-          .querySelector<MusicPlayerAppElement>('ytmusic-app')
-          ?.networkManager.fetch<SearchAnswer, object>('/search', {
-            query: `${song.title.replace(/[([].*$/, '')} ${artist} ${album ?? ''}`,
-            // The site's "Songs" filter
-            params: 'EgWKAQIIAWoQEAkQBRADEAQQChAQEBUQEQ%3D%3D',
-          });
-        return answer && pickSong(answer, song);
+        return findSongId({ title: textOf(item.title), artist, album });
       }));
     },
     stop() {

@@ -1,10 +1,11 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFile, rename, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 
 import { BotGuardClient, getChallenge } from 'bgutils-js/botguard';
 import { buildURL, getHeaders } from 'bgutils-js/utils';
 import { WebPoMinter } from 'bgutils-js/webpo';
-import { app, type BrowserWindow, dialog, ipcMain } from 'electron';
+import { app, type BrowserWindow, dialog, ipcMain, shell } from 'electron';
 import is from 'electron-is';
 import filenamify from 'filenamify';
 import NodeID3 from 'node-id3';
@@ -31,6 +32,7 @@ import {
   SongInfoEvent,
 } from '@/providers/song-info';
 
+import { type History, isDue, toRemove, withPlay } from './often';
 import {
   cropMaxWidth,
   getFolder,
@@ -203,6 +205,7 @@ export const onMainLoad = async ({
   );
 
   downloadSongOnFinishSetup({ ipc, getConfig });
+  downloadOftenPlayed();
   win.webContents.session.cookies.on('changed', (_, { name }) => {
     if (name === 'SAPISID' || name === '__Secure-3PAPISID')
       signInChanged = true;
@@ -398,6 +401,82 @@ function downloadSongOnFinishSetup({
   });
 }
 
+// Songs that the listener plays often, kept in a folder of their own. What was
+// played stays in Rien's own files.
+const downloadOftenPlayed = () => {
+  const store = join(app.getPath('userData'), 'often-played.json');
+  let history: History | undefined;
+  const read = async () => {
+    history ??= await readFile(store, 'utf8')
+      .then((text) => JSON.parse(text) as History)
+      .catch(() => ({}));
+    return history;
+  };
+  const save = async (next: History) => {
+    history = next;
+    // Whole or not at all, if Rien ends meanwhile
+    await writeFile(`${store}.new`, JSON.stringify(next));
+    await rename(`${store}.new`, store);
+  };
+  const folder = () =>
+    join(
+      getFolder(config.downloadFolder),
+      t('plugins.downloader.often.folder'),
+    );
+
+  const heard = async (id: string, title: string) => {
+    const often = config.often;
+    if (!often?.enabled) return;
+    await save(withPlay(await read(), id, title, Date.now()));
+    if (isDue(history!, id, often)) {
+      const file = await downloadSongUnsafe(true, id, () => {}, folder()).catch(
+        (error: unknown) => {
+          // Without a dialog: nobody asked for this download just now
+          console.warn('Could not download a song played often:', error);
+          return undefined;
+        },
+      );
+      if (file) await save({ ...history, [id]: { ...history![id], file } });
+    }
+    for (const old of toRemove(history!, often, Date.now())) {
+      const { file, ...song } = history![old];
+      // Two versions of a song can have one name, and so one file
+      const shared = Object.entries(history!).some(
+        ([other, it]) => other !== old && it.file === file,
+      );
+      // To the trash, and only what this put into its folder
+      if (file && !shared && dirname(file) === folder() && existsSync(file)) {
+        try {
+          await shell.trashItem(file);
+        } catch (error) {
+          // It stays listed, for the next time
+          console.warn('Could not remove a song:', error);
+          continue;
+        }
+      }
+      await save({ ...history, [old]: song });
+    }
+  };
+
+  let current: string | undefined;
+  let counted = false;
+  // One after another: each reads what the one before wrote
+  let queue = Promise.resolve();
+  registerCallback(({ videoId, title, songDuration, elapsedSeconds }) => {
+    // Another song, or the same one from its start: repeat plays it anew
+    if (videoId !== current || (elapsedSeconds ?? 0) < 2) {
+      current = videoId;
+      counted = false;
+    }
+    // Heard for half a minute, or to its middle if it is shorter
+    if (counted || (elapsedSeconds ?? 0) < Math.min(30, songDuration / 2))
+      return;
+    if (!videoId || !songDuration) return;
+    counted = true;
+    queue = queue.then(() => heard(videoId, title)).catch(console.warn);
+  });
+};
+
 async function downloadSongUnsafe(
   isId: boolean,
   idOrUrl: string,
@@ -499,7 +578,7 @@ async function downloadSongUnsafe(
 
   if (config.skipExisting && existsSync(filePath)) {
     sendFeedback(null, -1);
-    return;
+    return filePath;
   }
 
   const stream = await info.download(downloadOptions);
@@ -543,6 +622,7 @@ async function downloadSongUnsafe(
       filePath,
     }),
   );
+  return fileBuffer ? filePath : undefined;
 }
 
 async function downloadChunks(

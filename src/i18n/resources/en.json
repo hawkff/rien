@@ -753,6 +753,15 @@
       "name": "Downloader",
       "templates": {
         "button": "Download"
+      },
+      "often": {
+        "label": "Songs you play often",
+        "enabled": "Download them automatically",
+        "folder": "Played often",
+        "plays": "After this many plays",
+        "mostSongs": "Keep at most this many",
+        "days": "Remove after days without a play",
+        "never": "Never"
       }
     },
     "equalizer": {
@@ -944,6 +953,18 @@
         "unpause-notification": "Show notification on unpause"
       },
       "name": "Notifications"
+    },
+    "open-music-links": {
+      "name": "Open Music Links",
+      "description": "Paste or drop a Spotify, Apple Music, Deezer or TIDAL link, and it opens here. The link goes to its service, which gives the names to search for. TIDAL playlists need an account, so they don't open",
+      "menu": "Open the link that you copied",
+      "toast": {
+        "searching": "Searching…",
+        "not-found": "Not found here",
+        "no-link": "You haven't copied a music link",
+        "tidal-playlist": "TIDAL shows a playlist's songs only to accounts",
+        "playlist": "{{title}}: {{found}} of {{all}} songs found"
+      }
     },
     "original-audio": {
       "name": "Original Audio",
@@ -1145,11 +1166,12 @@
     },
     "song-links": {
       "name": "Song Links",
-      "description": "Copies the song's link on other services, from the player's menu. When you ask for a link, the song's title and artist go to ListenBrainz (with the album), Apple or Deezer",
+      "description": "Copies the song's link on other services, from the player's menu. When you ask for a link, the song's title and artist go to ListenBrainz (with the album), Apple or Deezer. For TIDAL, MusicBrainz gets the recording's code too",
       "services": {
         "spotify": "Spotify",
         "apple-music": "Apple Music",
-        "deezer": "Deezer"
+        "deezer": "Deezer",
+        "tidal": "TIDAL"
       },
       "menu": "Copy {{service}} link",
       "toast": {
