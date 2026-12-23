@@ -1,4 +1,5 @@
 import { t } from '@/i18n';
+import { sliderItem } from '@/utils/menu-view';
 
 import { providersFor } from './providers';
 
@@ -203,29 +204,24 @@ export const menu = async (
         },
       })),
     },
-    {
-      label: t('plugins.synced-lyrics.menu.offset.label'),
-      toolTip: t('plugins.synced-lyrics.menu.offset.tooltip'),
-      submenu: [-1000, -500, -200, 0, 200, 500, 1000].map((offsetMs) => ({
-        label: `${offsetMs > 0 ? '+' : ''}${offsetMs / 1000} s`,
-        type: 'radio',
-        checked: config.offsetMs === offsetMs,
-        click() {
-          ctx.setConfig({ offsetMs });
-        },
-      })),
-    },
-    {
-      label: t('plugins.synced-lyrics.menu.text-size.label'),
-      submenu: [0.7, 0.85, 1, 1.25, 1.5].map((textSize) => ({
-        label: `${textSize * 100}%`,
-        type: 'radio',
-        checked: config.textSize === textSize,
-        click() {
-          ctx.setConfig({ textSize });
-        },
-      })),
-    },
+    sliderItem(t('plugins.synced-lyrics.menu.offset.label'), {
+      value: config.offsetMs,
+      min: -2000,
+      max: 2000,
+      step: 50,
+      unit: ' ms',
+      presets: [-1000, -500, -200, 0, 200, 500, 1000],
+      set: (offsetMs) => ctx.setConfig({ offsetMs }),
+    }),
+    sliderItem(t('plugins.synced-lyrics.menu.text-size.label'), {
+      value: Math.round(config.textSize * 100),
+      min: 50,
+      max: 200,
+      step: 5,
+      unit: '%',
+      presets: [70, 85, 100, 125, 150],
+      set: (percent) => ctx.setConfig({ textSize: percent / 100 }),
+    }),
     {
       label: t('plugins.synced-lyrics.menu.convert-chinese-character.label'),
       toolTip: t(

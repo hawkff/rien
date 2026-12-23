@@ -9,18 +9,21 @@ const covers = (api: MusicPlayer) =>
 /** The largest picture of the song that plays */
 export const coverUrl = (api: MusicPlayer) => covers(api).at(-1)?.url;
 
-/**
- * The cover's average color as "r, g, b", dark enough for white text. Nothing
- * when the next song started while the cover loaded.
- */
-export const albumColor = async (api: MusicPlayer) => {
-  const url = covers(api)[0]?.url;
-  if (!url) return undefined;
+/** A picture's average color as "r, g, b", dark enough for white text */
+export const averageColor = async (url: string) => {
   const average = await new FastAverageColor()
     .getColorAsync(url)
     .catch((): undefined => undefined);
-  if (!average || covers(api)[0]?.url !== url) return undefined;
+  if (!average) return undefined;
   let color = Color(average.hex).darken(0.15);
   while (color.luminosity() > 0.2) color = color.darken(0.05);
   return color.rgb().round().array().join(', ');
+};
+
+/** The cover's color; nothing when the next song started while it loaded */
+export const albumColor = async (api: MusicPlayer) => {
+  const url = covers(api)[0]?.url;
+  if (!url) return undefined;
+  const color = await averageColor(url);
+  return covers(api)[0]?.url === url ? color : undefined;
 };

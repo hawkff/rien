@@ -46,6 +46,8 @@ export interface DefaultConfig {
     usePodcastParticipantAsArtist: boolean;
     themes: string[];
     customWindowTitle?: string;
+    /** The window's side that the settings panel stands at */
+    settingsSide: 'left' | 'right';
   };
   'plugins': Record<string, unknown>;
 }
@@ -87,6 +89,7 @@ export const defaultConfig: DefaultConfig = {
     overrideUserAgent: false,
     usePodcastParticipantAsArtist: false,
     themes: [],
+    settingsSide: 'right',
   },
   'plugins': {},
 };

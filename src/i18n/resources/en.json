@@ -169,6 +169,22 @@
         "choose": "Choose…",
         "cancel": "Cancel",
         "not-tor": "That isn't Tor's program."
+      },
+      "settings": {
+        "title": "Rien settings",
+        "search": "Search settings",
+        "all": "All",
+        "on": "Turned on",
+        "nothing": "Nothing found",
+        "restarts": "Takes effect after a restart",
+        "reset": "Back to defaults",
+        "reset-sure": "Really? This also clears lists you made here",
+        "side": "Move to the other side",
+        "close": "Close",
+        "preview-song": "Preview",
+        "preview-menu-1": "Play next",
+        "preview-menu-2": "Add to queue",
+        "preview-menu-3": "Share"
       }
     },
     "menu": {
@@ -330,7 +346,9 @@
           "zoom-in": "Zoom In",
           "zoom-out": "Zoom Out"
         }
-      }
+      },
+      "settings": "All settings…",
+      "settings-entry": "Rien settings"
     },
     "player-bar": {
       "close-player": "Close the player",
@@ -598,7 +616,7 @@
     },
     "custom-look": {
       "name": "Custom Look",
-      "description": "Your own font, logo and player bar color, and a cover that melts into the page",
+      "description": "Your own font, logo and colors, covers that melt into the page or turn like a record",
       "menu": {
         "font": {
           "label": "Font",
@@ -617,14 +635,30 @@
           "label": "Player bar color",
           "site": "The site's",
           "album": "The cover's color",
-          "color": "A color…",
-          "prompt": "A color, such as #1a1a2e"
+          "color": "My color",
+          "color-of": "My player bar color"
         },
         "cover": {
           "label": "Cover on the player page",
           "site": "The site's",
-          "blended": "Melts into the page"
-        }
+          "blended": "Melts into the page",
+          "record": "Spinning record"
+        },
+        "smallCover": {
+          "label": "Cover in the player bar",
+          "site": "The site's",
+          "round": "Round",
+          "record": "Spinning record"
+        },
+        "background": {
+          "label": "Background color",
+          "site": "The site's background"
+        },
+        "accent": {
+          "label": "Progress line color",
+          "site": "The site's progress line"
+        },
+        "color-prompt": "A color, such as #1a1a2e"
       }
     },
     "custom-output-device": {
@@ -837,13 +871,44 @@
     },
     "liquid-glass": {
       "name": "Liquid Glass",
-      "description": "Turns the player bar and the menus into floating glass that bends what is behind it",
+      "description": "Turns the player bar, the sidebar, menus and dialogs into floating glass that bends what is behind it",
       "menu": {
-        "dark": "Dark glass",
-        "light": "Light glass",
-        "album": "Glass in the cover's color",
+        "style": "Style",
+        "styles": {
+          "balanced": "Balanced",
+          "clear": "Clear",
+          "frosted": "Frosted",
+          "capsule": "Capsule",
+          "edge": "Edge to edge"
+        },
+        "tint": "Tint",
+        "tints": {
+          "dark": "Dark",
+          "light": "Light",
+          "album": "The cover's color",
+          "color": "My color"
+        },
+        "color": "My color",
+        "color-prompt": "A color, such as #3a2a5e",
+        "opacity": "Opacity",
         "blur": "Blur",
-        "refraction": "Bend the light at the rim"
+        "bend": "Bend at the rim",
+        "shine": "Shine of the rim",
+        "radius": "Corners of the player bar",
+        "width": "Width of the player bar",
+        "margin": "Distance to the sides",
+        "lift": "Distance to the bottom",
+        "progress": "Progress line",
+        "highlight": "Highlight the open page in the sidebar",
+        "parts": {
+          "label": "Glass on",
+          "bar": "Player bar",
+          "top": "Top bar",
+          "side": "Sidebar",
+          "menus": "Menus",
+          "dialogs": "Dialogs",
+          "buttons": "Buttons and chips"
+        }
       }
     },
     "loudness": {

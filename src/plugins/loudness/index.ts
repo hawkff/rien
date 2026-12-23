@@ -1,6 +1,7 @@
 import { t } from '@/i18n';
 import { addAudioEffect, getAudioContext } from '@/providers/audio-output';
 import { createPlugin } from '@/utils';
+import { sliderItem } from '@/utils/menu-view';
 
 import { loudnessGain, type LoudnessMode, siteTarget } from './gain';
 
@@ -72,21 +73,21 @@ export default createPlugin({
   } as LoudnessConfig,
   menu: async ({ getConfig, setConfig }) => {
     const saved = await getConfig();
-    const choices = (
+    const slider = (
       key: 'target' | 'mostBoost',
-      values: number[],
+      [min, max]: [number, number],
       unit: string,
-    ) => ({
-      label: t(`plugins.loudness.menu.${key}`),
-      submenu: values.map((value) => ({
-        label: `${value} ${unit}`,
-        type: 'radio' as const,
-        checked: saved[key] === value,
-        click() {
-          setConfig({ [key]: value });
-        },
-      })),
-    });
+      presets: number[],
+    ) =>
+      sliderItem(t(`plugins.loudness.menu.${key}`), {
+        value: saved[key],
+        min,
+        max,
+        step: 1,
+        unit,
+        presets,
+        set: (value) => setConfig({ [key]: value }),
+      });
     return [
       ...(['original', 'even'] as const).map((choice) => ({
         label: t(`plugins.loudness.menu.${choice}`),
@@ -97,8 +98,10 @@ export default createPlugin({
         },
       })),
       { type: 'separator' },
-      choices('target', [siteTarget, -9, -11, -14, -18], 'LUFS'),
-      choices('mostBoost', [3, 6, 9, 12], 'dB'),
+      slider('target', [-24, siteTarget], ' LUFS', [
+        ...[-18, -14, -11, -9, siteTarget],
+      ]),
+      slider('mostBoost', [0, 15], ' dB', [3, 6, 9, 12]),
       {
         label: t('plugins.loudness.menu.noDrc'),
         type: 'checkbox',

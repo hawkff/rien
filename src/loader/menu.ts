@@ -37,6 +37,10 @@ const createContext = (
   },
 });
 
+/** A plugin's menu as it stands now */
+export const pluginMenu = async (id: string, win: BrowserWindow) =>
+  (await allPlugins())[id]?.menu?.(createContext(id, win));
+
 export const forceLoadMenuPlugin = async (id: string, win: BrowserWindow) => {
   try {
     const plugin = (await allPlugins())[id];

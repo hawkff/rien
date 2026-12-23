@@ -195,3 +195,29 @@ ytmusic-app-layout[player-fullscreened] .player-page-button {
         center / 20px no-repeat rgb(255 255 255 / 10%);
   }
 }
+
+/* Rien's settings, in the site's account menu: like the entries above it */
+.rien-settings-entry.rien-settings-entry {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 40px;
+  padding: 0 16px !important;
+  border: 0;
+  background: none;
+  color: var(--ytmusic-text-primary, #fff);
+  font:
+    400 1.4rem Roboto,
+    sans-serif;
+  cursor: pointer;
+}
+
+.rien-settings-entry:is(:hover, :focus-visible) {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.rien-settings-entry svg {
+  width: 24px;
+  height: 24px;
+}

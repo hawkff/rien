@@ -64,29 +64,35 @@ const shouldSwitchProvider = (providerData: ProviderState) => {
   );
 };
 
+const hasWords = (p: ProviderName) =>
+  !!config()?.wordSync &&
+  !!lyricsStore.lyrics[p].data?.lines?.some((it) => it.words);
+
 const providerBias = (p: ProviderName) =>
   (lyricsStore.lyrics[p].state === 'done' ? 1 : -1) +
   (lyricsStore.lyrics[p].data?.lines?.length ? 2 : -1) +
-  (config()?.wordSync &&
-  lyricsStore.lyrics[p].data?.lines?.some((it) => it.words)
-    ? 4
-    : 0) +
+  (hasWords(p) ? 4 : 0) +
   (lyricsStore.lyrics[p].data?.lines?.length && p === ProviderNames.YTMusic
     ? 1
     : 0) +
   (lyricsStore.lyrics[p].data?.lyrics ? 1 : -1);
 
 const pickBestProvider = () => {
+  const providers = Array.from(shownProviders());
   const preferred = config()?.preferredProvider;
-  // A saved provider that was removed since counts as no preference.
-  if (preferred && shownProviders().includes(preferred)) {
+  // A saved provider that was removed since counts as no preference, and
+  // lyrics with timed words, when they are asked for, come before one without.
+  if (
+    preferred &&
+    providers.includes(preferred) &&
+    (hasWords(preferred) || !providers.some(hasWords))
+  ) {
     const data = lyricsStore.lyrics[preferred].data;
     if (Array.isArray(data?.lines) || data?.lyrics) {
       return { provider: preferred, force: true };
     }
   }
 
-  const providers = Array.from(shownProviders());
   providers.sort((a, b) => providerBias(b) - providerBias(a));
 
   return { provider: providers[0], force: false };

@@ -1,5 +1,6 @@
 import { t } from '@/i18n';
 import { albumColor, coverUrl } from '@/plugins/utils/renderer/album-color';
+import { newerBar } from '@/providers/player-bar';
 import { createPlugin } from '@/utils';
 
 import { readForPage } from './files';
@@ -18,7 +19,12 @@ export type CustomLookConfig = {
   bar: 'site' | 'album' | 'color';
   barColor: string;
   // `blended` melts the cover into the player page
-  cover: 'site' | 'blended';
+  cover: 'site' | 'blended' | 'record';
+  // The one in the player bar
+  smallCover: 'site' | 'round' | 'record';
+  // Colors, or empty for the site's
+  background: string;
+  accent: string;
 };
 
 let config: CustomLookConfig | undefined;
@@ -46,6 +52,37 @@ const onSong = async () => {
   }
 };
 
+// Records turn while the song plays and can be seen
+const onPlaying = () => {
+  const video = document.querySelector('video');
+  document.body.toggleAttribute(
+    'rien-playing',
+    !!video && !video.paused && !document.hidden,
+  );
+};
+// How far the newer bar's progress line is, for one in another color
+const onProgress = () => {
+  if (!config?.accent) return;
+  const line = document.querySelector<HTMLInputElement>(
+    `${newerBar} .ytMusicMiniPlayerProgressBar`,
+  );
+  if (!line) return;
+  const share = Number(line.value) / (Number(line.max) || 1);
+  line.style.setProperty('--rien-progress', `${(share * 100).toFixed(2)}%`);
+};
+const videoEvents = ['play', 'playing', 'pause', 'ended'];
+
+const listen = (on: boolean) => {
+  const video = document.querySelector('video');
+  const change = on ? 'addEventListener' : 'removeEventListener';
+  document[change]('videodatachange', onSong);
+  document[change]('visibilitychange', onPlaying);
+  for (const event of videoEvents) video?.[change](event, onPlaying);
+  video?.[change]('timeupdate', onProgress);
+  document[change]('input', onProgress);
+  if (on) onPlaying();
+};
+
 const apply = async () => {
   const now = config;
   if (!now) return;
@@ -55,6 +92,12 @@ const apply = async () => {
     setVariable('bar', [16, 8, 0].map((by) => (color >> by) & 255).join(', '));
   }
   mark('cover', now.cover);
+  mark('small-cover', now.smallCover === 'site' ? undefined : now.smallCover);
+  for (const name of ['background', 'accent'] as const) {
+    if (now[name]) setVariable(name, now[name]);
+    mark(name, now[name] ? '' : undefined);
+  }
+  onProgress();
   onSong();
 
   const logo = now.logo === 'image' ? await read?.(now.logoFile) : undefined;
@@ -93,6 +136,9 @@ export default createPlugin({
     bar: 'album',
     barColor: '#1a1a2e',
     cover: 'blended',
+    smallCover: 'site',
+    background: '',
+    accent: '',
   } as CustomLookConfig,
   stylesheets: [style],
   menu,
@@ -116,7 +162,7 @@ export default createPlugin({
       read = (file) =>
         ipc.invoke('custom-look:file', file) as Promise<string | undefined>;
       config = await getConfig();
-      document.addEventListener('videodatachange', onSong);
+      listen(true);
       apply();
     },
     onConfigChange(newConfig) {
@@ -125,8 +171,13 @@ export default createPlugin({
     },
     stop() {
       config = undefined;
-      document.removeEventListener('videodatachange', onSong);
-      for (const name of ['font', 'logo', 'bar', 'cover']) mark(name);
+      listen(false);
+      for (const name of [
+        ...['font', 'logo', 'bar', 'cover', 'small-cover'],
+        ...['background', 'accent', 'playing'],
+      ]) {
+        mark(name);
+      }
       if (face) document.fonts.delete(face);
       face = undefined;
     },

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src file:; style-src file: 'unsafe-inline'; img-src https: data:"
+    />
+    <title>Settings</title>
+    <link rel="stylesheet" href="editor-window.css" />
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1 id="title"></h1>
+      <button type="button" id="side" class="icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 7 3 11l4 4v-3h10v3l4-4-4-4v3H7z" />
+        </svg>
+      </button>
+      <button type="button" id="close" class="icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"
+          />
+        </svg>
+      </button>
+      <input type="search" id="search" autocomplete="off" spellcheck="false" />
+      <nav id="chips"></nav>
+    </header>
+    <main id="list"></main>
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>

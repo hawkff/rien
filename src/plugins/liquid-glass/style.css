@@ -1,28 +1,36 @@
 /* A pane: what is behind it shows through, bent at the rim by the filter that
-   the script makes for the player bar */
+   the script makes for the player bar. Each part can stay as it is. */
 body[rien-glass] {
   --rien-glass: rgb(
     var(--rien-glass-tint, 24, 24, 28),
     var(--rien-glass-fill, 0.42)
   );
   --rien-glass-blur: blur(var(--rien-glass-radius, 8px)) saturate(1.7);
-  --rien-glass-rim:
-    inset 0 1px 0.5px rgb(255 255 255 / 0.38),
-    inset 0 -1px 0.5px rgb(255 255 255 / 0.1),
-    inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 14px 44px rgb(0 0 0 / 0.42);
+  --rien-glass-edge:
+    inset 0 1px 0.5px rgb(255 255 255 / var(--rien-glass-shine, 0.38)),
+    inset 0 -1px 0.5px
+      rgb(255 255 255 / calc(var(--rien-glass-shine, 0.38) / 4)),
+    inset 0 0 0 1px rgb(255 255 255 / calc(var(--rien-glass-shine, 0.38) / 4));
+  --rien-glass-rim: var(--rien-glass-edge), 0 14px 44px rgb(0 0 0 / 0.42);
+}
 
-  /* The player bar floats over the page */
+/* The player bar floats over the page */
+body[rien-glass~='bar'] {
   & #player-bar-background {
     background: none !important;
     pointer-events: none;
   }
 
   & ytmusic-app-layout > :is(ytmusic-miniplayer, ytmusic-player-bar) {
-    right: 16px !important;
-    bottom: 10px !important;
-    left: 16px !important;
+    --side: max(
+      var(--rien-glass-margin, 16px),
+      calc((100 - var(--rien-glass-width, 100)) * 0.5vw)
+    );
+    right: var(--side) !important;
+    bottom: var(--rien-glass-lift, 10px) !important;
+    left: var(--side) !important;
     width: auto !important;
-    border-radius: 24px;
+    border-radius: var(--rien-glass-corner, 24px);
     background: var(--rien-glass) !important;
     backdrop-filter: var(--rien-glass-blur) var(--rien-glass-lens,);
     box-shadow: var(--rien-glass-rim);
@@ -31,11 +39,41 @@ body[rien-glass] {
   /* The progress line follows the pane's straight part */
   & .ytMusicMiniPlayerProgressBarWrapper,
   & ytmusic-player-bar #progress-bar {
-    right: 24px;
-    left: 24px !important;
+    right: var(--rien-glass-corner, 24px);
+    left: var(--rien-glass-corner, 24px) !important;
     width: auto !important;
   }
 
+  /* A round end needs room for what stands in it */
+  & .ytMusicMiniPlayerLeftSection,
+  & ytmusic-player-bar .left-controls {
+    margin-left: max(var(--rien-glass-corner, 24px) - 24px, 0px);
+  }
+
+  & .ytMusicMiniPlayerRightSection,
+  & ytmusic-player-bar .right-controls {
+    margin-right: max(var(--rien-glass-corner, 24px) - 24px, 0px);
+  }
+
+  & ytmusic-player[player-ui-state='MINIPLAYER'] {
+    border-radius: 18px !important;
+    overflow: hidden;
+    box-shadow: var(--rien-glass-rim);
+  }
+}
+
+body[rien-glass][rien-glass-progress='off']
+  :is(.ytMusicMiniPlayerProgressBarWrapper, ytmusic-player-bar #progress-bar) {
+  opacity: 0;
+  transition: opacity 0.2s;
+
+  /* It comes back to be moved */
+  &:is(:hover, :focus-within) {
+    opacity: 1;
+  }
+}
+
+body[rien-glass~='top'] {
   & #nav-bar-background {
     background: rgb(
       var(--rien-glass-tint, 3, 3, 3),
@@ -47,13 +85,85 @@ body[rien-glass] {
   & #nav-bar-divider {
     display: none;
   }
+}
 
-  /* Menus, dialogs and the search's suggestions */
+/* The sidebar, folded and unfolded, as a pane between the top and the player */
+body[rien-glass~='side'] {
+  --rien-side-end: calc(82px + var(--rien-glass-lift, 10px));
+
+  & #mini-guide-background {
+    top: 90px !important;
+    bottom: var(--rien-side-end) !important;
+    left: 4px !important;
+    width: 64px !important;
+    height: auto !important;
+    border: 0 !important;
+    /* The site shows it only over a page that was scrolled */
+    opacity: 1 !important;
+  }
+
+  /* The unfolded sidebar has a pane of its own */
+  & ytmusic-app:not([guide-collapsed]) #mini-guide-background {
+    display: none;
+  }
+
+  & #mini-guide ytmusic-guide-signin-promo-renderer {
+    border: 0 !important;
+  }
+
+  & #guide-wrapper tp-yt-paper-item {
+    margin-inline: 4px;
+    width: auto !important;
+  }
+
+  & #guide-wrapper {
+    border: 0 !important;
+    background: none !important;
+  }
+
+  & #guide-wrapper::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 90px;
+    right: 6px;
+    left: 6px;
+    height: calc(100vh - 90px - var(--rien-side-end));
+  }
+
+  & #mini-guide-background,
+  & #guide-wrapper::before {
+    border-radius: 20px;
+    background: var(--rien-glass) !important;
+    backdrop-filter: var(--rien-glass-blur);
+    box-shadow: var(--rien-glass-rim);
+  }
+
+  & ytmusic-guide-entry-renderer tp-yt-paper-item {
+    border-radius: 14px !important;
+  }
+
+  & ytmusic-guide-entry-renderer[active] tp-yt-paper-item {
+    background: rgb(255 255 255 / 0.12) !important;
+    box-shadow: var(--rien-glass-edge);
+  }
+}
+
+body[rien-glass~='side'][rien-glass-highlight='off']
+  ytmusic-guide-entry-renderer
+  tp-yt-paper-item {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* Menus, the search's suggestions, messages and the volume */
+body[rien-glass~='menus'] {
   & ytmusic-menu-popup-renderer,
   & ytmusic-multi-page-menu-renderer,
-  & tp-yt-paper-dialog,
   & #suggestion-list.ytmusic-search-box,
-  & .ytMusicMiniPlayerVolumePopup {
+  & .ytMusicMiniPlayerVolumePopup,
+  & ytmusic-player-expanding-menu,
+  & tp-yt-paper-toast {
     border: 0 !important;
     border-radius: 20px !important;
     background: var(--rien-glass) !important;
@@ -61,22 +171,87 @@ body[rien-glass] {
     box-shadow: var(--rien-glass-rim) !important;
   }
 
-  & ytmusic-menu-popup-renderer :is(tp-yt-paper-listbox, #items),
-  & tp-yt-paper-dialog > :first-child {
+  & ytmusic-menu-popup-renderer :is(tp-yt-paper-listbox, #items) {
     background: transparent !important;
   }
 
   & ytmusic-menu-popup-renderer [role='menuitem']:hover {
     border-radius: 12px;
   }
+}
 
-  /* Pills */
+/* The site's settings, Save to playlist and other boxes over the page */
+body[rien-glass~='dialogs'] {
+  & ytmusic-dialog,
+  & tp-yt-paper-dialog {
+    border: 0 !important;
+    border-radius: 24px !important;
+    background: var(--rien-glass) !important;
+    backdrop-filter: blur(calc(var(--rien-glass-radius, 8px) + 10px))
+      saturate(1.7);
+    box-shadow: var(--rien-glass-rim) !important;
+    overflow: hidden;
+  }
+
+  &
+    :is(ytmusic-dialog, tp-yt-paper-dialog)
+    :is(
+      tp-yt-paper-dialog-scrollable,
+      #scrollable,
+      #content,
+      ytmusic-settings-page,
+      ytmusic-settings-page > *,
+      ytmusic-setting-category-collection-renderer,
+      tp-yt-paper-listbox,
+      ytmusic-add-to-playlist-renderer,
+      ytmusic-playlist-form,
+      .top-bar,
+      .content
+    ) {
+    background: transparent !important;
+  }
+
+  & ytmusic-settings-page .category-menu-item {
+    margin: 4px 8px;
+    border-radius: 12px;
+  }
+
+  &
+    ytmusic-settings-page
+    .category-menu-item:is(.iron-selected, [aria-selected='true']) {
+    background: rgb(255 255 255 / 0.16) !important;
+    box-shadow: var(--rien-glass-edge);
+  }
+
+  /* The page stays bright enough to show through */
+  & tp-yt-iron-overlay-backdrop {
+    opacity: 0.35 !important;
+  }
+}
+
+/* Buttons, chips and the search box have only the rim: many panes that each
+   blur the page would slow it down */
+body[rien-glass~='buttons'] {
   & ytmusic-search-box:not([opened]) .search-box,
-  & ytmusic-chip-cloud-renderer a:not([aria-selected='true']) {
+  & ytmusic-chip-cloud-renderer a:not([aria-selected='true']),
+  &
+    :is(
+      ytmusic-carousel-shelf-renderer,
+      ytmusic-carousel-shelf-basic-header-renderer,
+      ytmusic-guide-signin-promo-renderer,
+      ytmusic-shelf-renderer,
+      ytmusic-immersive-header-renderer,
+      ytmusic-responsive-header-renderer
+    )
+    :is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextOutline),
+  & :is(.ytMusicMiniPlayerMuteButton, .ytMusicMiniPlayerMenuButton) button,
+  &
+    ytmusic-carousel-shelf-renderer
+    :is(.previous-items-button, .next-items-button),
+  & .player-page-button {
+    border-color: transparent !important;
     background: rgb(255 255 255 / 0.1) !important;
-    box-shadow:
-      inset 0 1px 0.5px rgb(255 255 255 / 0.25),
-      inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    box-shadow: var(--rien-glass-edge);
   }
 }
 

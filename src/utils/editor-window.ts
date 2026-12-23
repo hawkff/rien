@@ -1,5 +1,4 @@
-// What the editor windows (proxy exits, cookies) share: finding and making
-// elements, their wording, and the text editor
+// What the editor windows (proxy exits, cookies) share: their text editor
 import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import { Compartment, type Extension } from '@codemirror/state';
 import {
@@ -12,30 +11,9 @@ import {
 } from '@codemirror/view';
 import { Vim, vim } from '@replit/codemirror-vim';
 
-export const get = <T extends HTMLElement>(id: string, type: new () => T) => {
-  const element = document.getElementById(id);
-  if (!(element instanceof type)) throw new Error(`No #${id}`);
-  return element;
-};
+import { get, type wording } from './editor-elements';
 
-export const h = <K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  props: Partial<HTMLElementTagNameMap[K]>,
-  ...children: (Node | string)[]
-) => {
-  const element = document.createElement(tag);
-  Object.assign(element, props);
-  element.append(...children);
-  return element;
-};
-
-/** Fills in a raw translation's {{names}}; Rien sends them raw */
-export const wording =
-  (words: Record<string, string>) =>
-  (key: string, values: Record<string, string | number> = {}) =>
-    (words[key] ?? key).replaceAll(/\{\{(\w+)\}\}/g, (_, name: string) =>
-      String(values[name] ?? ''),
-    );
+export { get, h, wording } from './editor-elements';
 
 const editorTheme = EditorView.theme(
   {

@@ -29,6 +29,7 @@ import {
   openExitsEditor,
   reopen,
 } from './providers/proxy-exits';
+import { toggleSettingsPanel } from './providers/settings-panel';
 import { findTor, isTor, stopTor } from './providers/tor';
 import { installYtmpc } from './providers/ytmpc';
 import { cleanLink } from './utils/clean-link';
@@ -63,6 +64,12 @@ export const refreshMenu = async (win: BrowserWindow) => {
     win.webContents.send('refresh-in-app-menu');
   }
 };
+
+const settingsItem = (win: BrowserWindow): MenuTemplate[number] => ({
+  label: t('main.menu.settings'),
+  accelerator: 'CmdOrCtrl+,',
+  click: () => toggleSettingsPanel(win),
+});
 
 export const mainMenuTemplate = async (
   win: BrowserWindow,
@@ -129,7 +136,7 @@ export const mainMenuTemplate = async (
   return [
     {
       label: t('main.menu.plugins.label'),
-      submenu: pluginSubmenu.slice(1),
+      submenu: [settingsItem(win), ...pluginSubmenu],
     },
     {
       label: t('main.menu.options.label'),
@@ -331,7 +338,7 @@ export const mainMenuTemplate = async (
         {
           label: t('main.menu.options.submenu.single-instance-lock'),
           type: 'checkbox',
-          checked: true,
+          checked: app.hasSingleInstanceLock(),
           // A guest holds the account's lock, which keeps its profile from
           // being removed by an account start.
           enabled: !app.commandLine.hasSwitch(GUEST_SWITCH),
@@ -732,6 +739,8 @@ export const setApplicationMenu = async (win: Electron.BrowserWindow) => {
       label: name,
       submenu: [
         { role: 'about' },
+        { type: 'separator' },
+        settingsItem(win),
         { type: 'separator' },
         { role: 'hide' },
         { role: 'hideOthers' },

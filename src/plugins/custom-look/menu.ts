@@ -3,6 +3,7 @@ import { dialog, type MenuItemConstructorOptions } from 'electron';
 
 import { t } from '@/i18n';
 import promptOptions from '@/providers/prompt-options';
+import { colorItem } from '@/utils/menu-view';
 
 import type { CustomLookConfig } from './index';
 import type { MenuContext } from '@/types/contexts';
@@ -11,6 +12,7 @@ export const menu = async ({
   getConfig,
   setConfig,
   window,
+  refresh,
 }: MenuContext<CustomLookConfig>): Promise<MenuItemConstructorOptions[]> => {
   const saved = await getConfig();
   const label = (key: string) => t(`plugins.custom-look.menu.${key}`);
@@ -35,7 +37,7 @@ export const menu = async ({
     });
     return filePaths.at(0);
   };
-  const radio = <K extends 'logo' | 'bar' | 'cover'>(
+  const radio = <K extends 'logo' | 'bar' | 'cover' | 'smallCover'>(
     key: K,
     value: CustomLookConfig[K],
     // Asks for what the choice needs; nothing when the listener gave up
@@ -50,6 +52,26 @@ export const menu = async ({
       setConfig(extra ? { [key]: value, ...extra } : { [key]: saved[key] });
     },
   });
+  const color = (
+    key: 'barColor' | 'background' | 'accent',
+    title: string,
+    change: (value: string) => Partial<CustomLookConfig>,
+  ) =>
+    colorItem(
+      title,
+      {
+        value:
+          saved[key] ||
+          { background: '#030303', accent: '#ff0033' }[key as 'accent'],
+        set: (value) => setConfig(change(value)),
+      },
+      async () => {
+        const text = await ask(label('color-prompt'), saved[key]);
+        if (text && /^#?[\da-f]{6}$/i.test(text)) {
+          setConfig(change(`#${text.replace('#', '')}`));
+        }
+      },
+    );
   return [
     {
       label: label('font.label'),
@@ -104,17 +126,40 @@ export const menu = async ({
       submenu: [
         radio('bar', 'site'),
         radio('bar', 'album'),
-        radio('bar', 'color', async () => {
-          const color = await ask(label('bar.prompt'), saved.barColor);
-          return color && /^#?[\da-f]{6}$/i.test(color)
-            ? { barColor: `#${color.replace('#', '')}` }
-            : undefined;
-        }),
+        radio('bar', 'color'),
+      ],
+    },
+    color('barColor', label('bar.color-of'), (barColor) => ({
+      barColor,
+      bar: 'color',
+    })),
+    {
+      label: label('cover.label'),
+      submenu: [
+        radio('cover', 'site'),
+        radio('cover', 'blended'),
+        radio('cover', 'record'),
       ],
     },
     {
-      label: label('cover.label'),
-      submenu: [radio('cover', 'site'), radio('cover', 'blended')],
+      label: label('smallCover.label'),
+      submenu: [
+        radio('smallCover', 'site'),
+        radio('smallCover', 'round'),
+        radio('smallCover', 'record'),
+      ],
     },
+    { type: 'separator' },
+    ...(['background', 'accent'] as const).flatMap((key) => [
+      color(key, label(`${key}.label`), (value) => ({ [key]: value })),
+      {
+        label: label(`${key}.site`),
+        visible: !!saved[key],
+        async click() {
+          await setConfig({ [key]: '' });
+          await refresh();
+        },
+      },
+    ]),
   ];
 };

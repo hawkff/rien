@@ -55,6 +55,10 @@ import {
   getRendererPluginScripts,
   getRendererScripts,
 } from '@/providers/renderer-scripts';
+import {
+  setupSettingsPanel,
+  toggleSettingsPanel,
+} from '@/providers/settings-panel';
 import { setupSongInfo } from '@/providers/song-info';
 import { installYtmpc } from '@/providers/ytmpc';
 import { setUpTray } from '@/tray';
@@ -190,6 +194,11 @@ if (proxyToUse) {
 }
 setupProxyExits();
 setupCookieEditor();
+setupSettingsPanel();
+ipcMain.on('peard:open-settings', (event) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+  if (win) toggleSettingsPanel(win);
+});
 
 // Adds debug features like hotkeys for triggering dev tools and reload
 electronDebug({

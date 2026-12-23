@@ -1,166 +1,196 @@
+import prompt from 'custom-electron-prompt';
+
 import { t } from '@/i18n';
 import { albumColor } from '@/plugins/utils/renderer/album-color';
 import { newerBar } from '@/providers/player-bar';
+import promptOptions from '@/providers/prompt-options';
 import { createPlugin } from '@/utils';
+import { colorItem, sliderItem } from '@/utils/menu-view';
 
-import { displacement } from './refraction';
+import {
+  createLens,
+  defaultGlass,
+  glassParts,
+  glassStyles,
+  glassVariables,
+  type LiquidGlassConfig,
+} from './look';
 import style from './style.css?inline';
 
 import type { MusicPlayer } from '@/types/music-player';
 
-export type LiquidGlassConfig = {
-  enabled: boolean;
-  tint: 'dark' | 'light' | 'album';
-  blur: number;
-  refraction: boolean;
-};
-
 const lensId = 'rien-glass-lens';
-const tints = { dark: '24, 24, 28', light: '255, 255, 255' };
 
 let config: LiquidGlassConfig | undefined;
 let api: MusicPlayer | undefined;
 let sizes: ResizeObserver | undefined;
-let lens: SVGSVGElement | undefined;
+let lens: Element | undefined;
+let album: string | undefined;
 
-const setVariable = (name: string, value: string) =>
-  document.body.style.setProperty(`--rien-glass-${name}`, value);
-
-const applyTint = async () => {
-  const tint = config?.tint;
-  if (!tint) return;
-  const color = tint === 'album' ? api && (await albumColor(api)) : tints[tint];
-  // Changed, or turned off, while the cover loaded
-  if (config?.tint !== tint) return;
-  if (color) setVariable('tint', color);
-  setVariable('fill', tint === 'light' ? '0.16' : '0.42');
+const setVariables = () => {
+  if (!config) return;
+  for (const [name, value] of Object.entries(glassVariables(config, album))) {
+    document.body.style.setProperty(name, value);
+  }
 };
 
-// The lens has the bar's size, so it is made anew when that changes
-const makeLens = (width: number, height: number) => {
-  if (!width || !height) return;
-  const canvas = Object.assign(document.createElement('canvas'), {
-    width,
-    height,
-  });
-  canvas
-    .getContext('2d')!
-    .putImageData(
-      new ImageData(displacement(width, height, 24, 18), width, height),
-      0,
-      0,
-    );
-  const ns = 'http://www.w3.org/2000/svg';
-  const create = (tag: string, attributes: Record<string, string | number>) => {
-    const element = document.createElementNS(ns, tag);
-    for (const [name, value] of Object.entries(attributes)) {
-      element.setAttribute(name, String(value));
-    }
-    return element;
-  };
-  const svg = create('svg', { width: 0, height: 0, 'aria-hidden': 'true' });
-  const filter = create('filter', {
-    'id': lensId,
-    'x': 0,
-    'y': 0,
-    width,
-    height,
-    'filterUnits': 'userSpaceOnUse',
-    'primitiveUnits': 'userSpaceOnUse',
-    'color-interpolation-filters': 'sRGB',
-  });
-  filter.append(
-    create('feImage', {
-      x: 0,
-      y: 0,
-      width,
-      height,
-      href: canvas.toDataURL(),
-      result: 'map',
-    }),
-    create('feDisplacementMap', {
-      in: 'SourceGraphic',
-      in2: 'map',
-      scale: 60,
-      xChannelSelector: 'R',
-      yChannelSelector: 'G',
-    }),
-  );
-  svg.append(filter);
-  lens?.remove();
-  lens = svg as SVGSVGElement;
-  document.body.append(svg);
-  setVariable('lens', `url(#${lensId})`);
+const readAlbum = async () => {
+  if (config?.tint !== 'album' || !api) return;
+  const color = await albumColor(api);
+  if (!color) return;
+  album = color;
+  setVariables();
 };
 
-const applyRefraction = () => {
+const applyLens = () => {
   sizes?.disconnect();
   sizes = undefined;
   const bar = document.querySelector(
     `ytmusic-app-layout > ytmusic-player-bar, ${newerBar}`,
   );
-  if (!config?.refraction || !bar) {
+  if (!config?.bend || !config.parts.bar || !bar) {
     lens?.remove();
     lens = undefined;
     document.body.style.removeProperty('--rien-glass-lens');
     return;
   }
+  // The lens has the bar's size, so it is made anew when that changes
   sizes = new ResizeObserver(([{ borderBoxSize }]) => {
     const { inlineSize, blockSize } = borderBoxSize[0];
-    makeLens(Math.round(inlineSize), Math.round(blockSize));
+    const [width, height] = [Math.round(inlineSize), Math.round(blockSize)];
+    if (!width || !height || !config) return;
+    lens?.remove();
+    lens = createLens(lensId, width, height, config.radius, config.bend);
+    document.body.append(lens);
+    document.body.style.setProperty('--rien-glass-lens', `url(#${lensId})`);
   });
   sizes.observe(bar);
 };
 
 const apply = () => {
   if (!config) return;
-  setVariable('radius', `${config.blur}px`);
-  applyTint();
-  applyRefraction();
+  const { parts, progress, highlight } = config;
+  document.body.setAttribute(
+    'rien-glass',
+    glassParts.filter((part) => parts[part]).join(' '),
+  );
+  document.body.setAttribute('rien-glass-progress', progress ? 'on' : 'off');
+  document.body.setAttribute('rien-glass-highlight', highlight ? 'on' : 'off');
+  setVariables();
+  readAlbum();
+  applyLens();
 };
 
 export default createPlugin({
   name: () => t('plugins.liquid-glass.name'),
   description: () => t('plugins.liquid-glass.description'),
   restartNeeded: false,
-  // oxlint-disable-next-line typescript/no-unnecessary-type-assertion -- the cast sets the config type that createPlugin infers
-  config: {
-    enabled: false,
-    tint: 'dark',
-    blur: 8,
-    refraction: true,
-  } as LiquidGlassConfig,
+  config: defaultGlass,
   stylesheets: [style],
-  menu: async ({ getConfig, setConfig }) => {
+  menu: async ({ getConfig, setConfig, window }) => {
     const saved = await getConfig();
+    const label = (key: string) => t(`plugins.liquid-glass.menu.${key}`);
+    const slider = (
+      key:
+        | 'opacity'
+        | 'shine'
+        | 'blur'
+        | 'bend'
+        | 'radius'
+        | 'margin'
+        | 'lift'
+        | 'width',
+      [min, max]: [number, number],
+      unit: string,
+      presets: number[],
+    ) =>
+      sliderItem(label(key), {
+        value: saved[key],
+        min,
+        max,
+        step: 1,
+        unit,
+        presets,
+        set: (value) => setConfig({ [key]: value }),
+      });
+    const toggle = (key: 'progress' | 'highlight') => ({
+      label: label(key),
+      type: 'checkbox' as const,
+      checked: saved[key],
+      click({ checked }: { checked: boolean }) {
+        setConfig({ [key]: checked });
+      },
+    });
     return [
-      ...(['dark', 'light', 'album'] as const).map((tint) => ({
-        label: t(`plugins.liquid-glass.menu.${tint}`),
-        type: 'radio' as const,
-        checked: saved.tint === tint,
-        click() {
-          setConfig({ tint });
-        },
-      })),
-      { type: 'separator' },
       {
-        label: t('plugins.liquid-glass.menu.blur'),
-        submenu: [2, 5, 8, 14, 24, 40].map((blur) => ({
-          label: `${blur} px`,
-          type: 'radio' as const,
-          checked: saved.blur === blur,
+        label: label('style'),
+        submenu: Object.entries(glassStyles).map(([name, look]) => ({
+          label: label(`styles.${name}`),
+          type: 'radio',
+          checked: Object.entries(look).every(
+            ([key, value]) => saved[key as keyof typeof look] === value,
+          ),
           click() {
-            setConfig({ blur });
+            setConfig(look);
           },
         })),
       },
       {
-        label: t('plugins.liquid-glass.menu.refraction'),
-        type: 'checkbox',
-        checked: saved.refraction,
-        click({ checked }) {
-          setConfig({ refraction: checked });
+        label: label('tint'),
+        submenu: (['dark', 'light', 'album', 'color'] as const).map((tint) => ({
+          label: label(`tints.${tint}`),
+          type: 'radio',
+          checked: saved.tint === tint,
+          click() {
+            setConfig({ tint });
+          },
+        })),
+      },
+      colorItem(
+        label('color'),
+        {
+          value: saved.color,
+          set: (color) => setConfig({ color, tint: 'color' }),
         },
+        async () => {
+          const text = await prompt(
+            {
+              title: label('color'),
+              label: label('color-prompt'),
+              type: 'input',
+              value: saved.color,
+              ...promptOptions(),
+            },
+            window,
+          );
+          if (typeof text === 'string' && /^#[\da-f]{6}$/i.test(text.trim())) {
+            setConfig({ color: text.trim(), tint: 'color' });
+          }
+        },
+      ),
+      { type: 'separator' },
+      slider('opacity', [0, 100], '%', [14, 28, 42, 60, 80]),
+      slider('blur', [0, 60], ' px', [0, 2, 8, 14, 30]),
+      slider('bend', [0, 140], '', [0, 20, 60, 100]),
+      slider('shine', [0, 100], '%', [0, 20, 38, 60]),
+      { type: 'separator' },
+      slider('radius', [0, 36], ' px', [0, 12, 24, 36]),
+      slider('width', [40, 100], '%', [60, 72, 85, 100]),
+      slider('margin', [0, 60], ' px', [0, 8, 16, 32]),
+      slider('lift', [0, 40], ' px', [0, 10, 20]),
+      toggle('progress'),
+      toggle('highlight'),
+      { type: 'separator' },
+      {
+        label: label('parts.label'),
+        submenu: glassParts.map((part) => ({
+          label: label(`parts.${part}`),
+          type: 'checkbox',
+          checked: saved.parts[part],
+          click({ checked }) {
+            setConfig({ parts: { [part]: checked } as typeof saved.parts });
+          },
+        })),
       },
     ];
   },
@@ -168,8 +198,7 @@ export default createPlugin({
     async onPlayerApiReady(player: MusicPlayer, { getConfig }) {
       api = player;
       config = await getConfig();
-      document.body.setAttribute('rien-glass', '');
-      document.addEventListener('videodatachange', applyTint);
+      document.addEventListener('videodatachange', readAlbum);
       apply();
     },
     onConfigChange(newConfig) {
@@ -178,9 +207,11 @@ export default createPlugin({
     },
     stop() {
       config = undefined;
-      document.removeEventListener('videodatachange', applyTint);
-      document.body.removeAttribute('rien-glass');
-      applyRefraction();
+      document.removeEventListener('videodatachange', readAlbum);
+      for (const name of ['', '-progress', '-highlight']) {
+        document.body.removeAttribute(`rien-glass${name}`);
+      }
+      applyLens();
     },
   },
 });
