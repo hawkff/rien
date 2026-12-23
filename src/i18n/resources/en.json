@@ -1134,7 +1134,7 @@
       "description": "Keeps playing a song that you dislike, instead of going to the next one"
     },
     "synced-lyrics": {
-      "description": "Provides synced lyrics to songs, using providers like LRClib.",
+      "description": "Shows lyrics in time with the song, from the site, LRCLib and Genius, and word by word from more services if you turn that on",
       "errors": {
         "fetch": "⚠️\tAn error occurred while fetching the lyrics.\n\tPlease try again later.",
         "not-found": "⚠️ No lyrics found for this song."
@@ -1207,6 +1207,28 @@
             }
           },
           "tooltip": "Convert Chinese character to Traditional or Simplified"
+        },
+        "word-sync": {
+          "label": "Word-by-word lyrics",
+          "tooltip": "Lights up each word as it is sung. LyricsPlus, Better Lyrics, Unison and NetEase get the title and artist of the songs you play"
+        },
+        "word-effect": {
+          "label": "Word highlight",
+          "sweep": "Sweep across each word",
+          "word": "Whole words",
+          "only": "Only the word being sung"
+        },
+        "translate": {
+          "label": "Translate lyrics to",
+          "tooltip": "Google gets the lyrics while you look at them",
+          "none": "Don't translate"
+        },
+        "offset": {
+          "label": "Timing",
+          "tooltip": "More if the lyrics come too late, less if they come too early"
+        },
+        "text-size": {
+          "label": "Text size"
         }
       },
       "name": "Synced Lyrics",
@@ -1218,6 +1240,15 @@
         "duration-mismatch": "⚠️ - The lyrics may be out of sync due to a duration mismatch.",
         "inexact": "⚠️ - The lyrics for this song may not be exact",
         "instrumental": "⚠️ - This is an instrumental song"
+      },
+      "actions": {
+        "copy": "Copy the lyrics",
+        "search": "Search by another title or artist",
+        "fullscreen": "Full screen"
+      },
+      "copied": "Lyrics copied",
+      "search": {
+        "prompt": "Artist - Title"
       }
     },
     "taskbar-mediacontrol": {

@@ -1,7 +1,10 @@
 import { IconCheckCircle } from '@mdui/icons/check-circle.js';
 import { IconChevronLeft } from '@mdui/icons/chevron-left.js';
 import { IconChevronRight } from '@mdui/icons/chevron-right.js';
+import { IconContentCopy } from '@mdui/icons/content-copy.js';
 import { IconError } from '@mdui/icons/error.js';
+import { IconFullscreen } from '@mdui/icons/fullscreen.js';
+import { IconSearch } from '@mdui/icons/search.js';
 import { IconStarBorder } from '@mdui/icons/star-border.js';
 import { IconStar } from '@mdui/icons/star.js';
 import { IconWarning } from '@mdui/icons/warning.js';
@@ -22,19 +25,21 @@ import {
 import * as z from 'zod';
 
 import { t } from '@/i18n';
+import { showToast } from '@/plugins/utils/renderer';
+import { getSongInfo } from '@/providers/song-info-front';
 import { LitElementWrapper } from '@/solit';
 
 import {
   type ProviderName,
   ProviderNames,
-  providerNames,
   ProviderNameSchema,
+  providersFor,
   type ProviderState,
 } from '../../providers';
-import { _ytAPI } from '../index';
+import { _ytAPI, askSong } from '../index';
 import { reactiveOwner } from '../reactive-root';
-import { config } from '../renderer';
-import { currentLyrics, lyricsStore, setLyricsStore } from '../store';
+import { config } from '../signals';
+import { currentLyrics, lyricsStore, searchAs, setLyricsStore } from '../store';
 
 import type { PlayerAPIEvents } from '@/types/player-api-events';
 
@@ -42,8 +47,11 @@ const LocalStorageSchema = z.object({
   provider: ProviderNameSchema,
 });
 
+const shownProviders = runWithOwner(reactiveOwner, () =>
+  createMemo(() => providersFor(config()?.wordSync)),
+)!;
 export const providerIdx = runWithOwner(reactiveOwner, () =>
-  createMemo(() => providerNames.indexOf(lyricsStore.provider)),
+  createMemo(() => shownProviders().indexOf(lyricsStore.provider)),
 )!;
 
 const shouldSwitchProvider = (providerData: ProviderState) => {
@@ -59,6 +67,10 @@ const shouldSwitchProvider = (providerData: ProviderState) => {
 const providerBias = (p: ProviderName) =>
   (lyricsStore.lyrics[p].state === 'done' ? 1 : -1) +
   (lyricsStore.lyrics[p].data?.lines?.length ? 2 : -1) +
+  (config()?.wordSync &&
+  lyricsStore.lyrics[p].data?.lines?.some((it) => it.words)
+    ? 4
+    : 0) +
   (lyricsStore.lyrics[p].data?.lines?.length && p === ProviderNames.YTMusic
     ? 1
     : 0) +
@@ -67,14 +79,14 @@ const providerBias = (p: ProviderName) =>
 const pickBestProvider = () => {
   const preferred = config()?.preferredProvider;
   // A saved provider that was removed since counts as no preference.
-  if (preferred && providerNames.includes(preferred)) {
+  if (preferred && shownProviders().includes(preferred)) {
     const data = lyricsStore.lyrics[preferred].data;
     if (Array.isArray(data?.lines) || data?.lyrics) {
       return { provider: preferred, force: true };
     }
   }
 
-  const providers = Array.from(providerNames);
+  const providers = Array.from(shownProviders());
   providers.sort((a, b) => providerBias(b) - providerBias(a));
 
   return { provider: providers[0], force: false };
@@ -149,6 +161,11 @@ export const LyricsPicker = (props: {
   }
 
   createEffect(() => {
+    // One that was turned off just now
+    if (providerIdx() < 0) setLyricsStore('provider', shownProviders()[0]);
+  });
+
+  createEffect(() => {
     if (!hasManuallySwitchedProvider()) {
       const starred = starredProvider();
       if (starred !== null) {
@@ -156,7 +173,7 @@ export const LyricsPicker = (props: {
         return;
       }
 
-      const allProvidersFailed = providerNames.every((p) =>
+      const allProvidersFailed = shownProviders().every((p) =>
         shouldSwitchProvider(lyricsStore.lyrics[p]),
       );
       if (allProvidersFailed) return;
@@ -174,20 +191,48 @@ export const LyricsPicker = (props: {
   const next = () => {
     setHasManuallySwitchedProvider(true);
     setLyricsStore('provider', (prevProvider) => {
-      const idx = providerNames.indexOf(prevProvider);
-      return providerNames[(idx + 1) % providerNames.length];
+      const idx = shownProviders().indexOf(prevProvider);
+      return shownProviders()[(idx + 1) % shownProviders().length];
     });
   };
 
   const previous = () => {
     setHasManuallySwitchedProvider(true);
     setLyricsStore('provider', (prevProvider) => {
-      const idx = providerNames.indexOf(prevProvider);
-      return providerNames[
-        (idx + providerNames.length - 1) % providerNames.length
+      const idx = shownProviders().indexOf(prevProvider);
+      return shownProviders()[
+        (idx + shownProviders().length - 1) % shownProviders().length
       ];
     });
   };
+
+  const copy = () => {
+    const { data } = currentLyrics();
+    const text =
+      data?.lines?.map((line) => line.text).join('\n') ?? data?.lyrics;
+    if (!text) return;
+    navigator.clipboard.writeText(text.trim());
+    showToast(t('plugins.synced-lyrics.copied'));
+  };
+  // Another title or artist than the site's, which can be a video's name
+  const searchOther = async () => {
+    const info = getSongInfo();
+    const text = await askSong(`${info.artist} - ${info.title}`);
+    const [artist, ...title] = text?.split(' - ') ?? [];
+    if (!artist || !title.length) return;
+    searchAs({ ...info, artist, title: title.join(' - ') });
+  };
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else {
+      document.querySelector('#synced-lyrics-container')?.requestFullscreen();
+    }
+  };
+  const actions = [
+    { icon: IconContentCopy, label: 'copy', run: copy },
+    { icon: IconSearch, label: 'search', run: searchOther },
+    { icon: IconFullscreen, label: 'fullscreen', run: toggleFullscreen },
+  ] as const;
 
   // A button gets its name from its icon: the button inside mdui-button-icon
   // takes no label from the element around it.
@@ -207,7 +252,7 @@ export const LyricsPicker = (props: {
             props={{
               'style': { padding: '5px' },
               'role': 'img',
-              'aria-label': providerNames.at(providerIdx() - 1),
+              'aria-label': shownProviders().at(providerIdx() - 1),
             }}
           />
         </mdui-button-icon>
@@ -215,7 +260,7 @@ export const LyricsPicker = (props: {
 
       <div class="lyrics-picker-content">
         <div class="lyrics-picker-content-label">
-          <Index each={providerNames}>
+          <Index each={shownProviders()}>
             {(provider) => (
               <div
                 class="lyrics-picker-item"
@@ -298,13 +343,13 @@ export const LyricsPicker = (props: {
 
         {/* The arrows do the same for the keyboard and screen readers. */}
         <ul aria-hidden="true" class="lyrics-picker-content-dots">
-          <For each={providerNames}>
+          <For each={shownProviders()}>
             {(_, idx) => (
               <li
                 class="lyrics-picker-dot"
                 onClick={() => {
                   setHasManuallySwitchedProvider(true);
-                  setLyricsStore('provider', providerNames[idx()]);
+                  setLyricsStore('provider', shownProviders()[idx()]);
                 }}
                 style={{
                   background: idx() === providerIdx() ? 'white' : 'black',
@@ -323,10 +368,25 @@ export const LyricsPicker = (props: {
               'style': { padding: '5px' },
               'role': 'img',
               'aria-label':
-                providerNames[(providerIdx() + 1) % providerNames.length],
+                shownProviders()[(providerIdx() + 1) % shownProviders().length],
             }}
           />
         </mdui-button-icon>
+      </div>
+      <div class="lyrics-picker-actions">
+        <For each={actions}>
+          {({ icon, label, run }) => (
+            <mdui-button-icon onClick={run}>
+              <LitElementWrapper
+                elementClass={icon}
+                props={{
+                  'role': 'img',
+                  'aria-label': t(`plugins.synced-lyrics.actions.${label}`),
+                }}
+              />
+            </mdui-button-icon>
+          )}
+        </For>
       </div>
     </div>
   );

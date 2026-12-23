@@ -27,6 +27,11 @@ export default createPlugin<
     defaultTextString: '♪',
     lineEffect: 'fancy',
     romanization: true,
+    wordSync: false,
+    wordEffect: 'sweep',
+    translateTo: '',
+    offsetMs: 0,
+    textSize: 1,
   },
 
   menu,

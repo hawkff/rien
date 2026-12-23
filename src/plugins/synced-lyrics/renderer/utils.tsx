@@ -4,7 +4,8 @@ import { render } from 'solid-js/web';
 import { waitForElement } from '@/utils/wait-for-element';
 
 import { detectLanguage, romanizeInMain, romanizeJapanese } from '.';
-import { LyricsRenderer, setIsVisible } from './renderer';
+import { LyricsRenderer } from './renderer';
+import { setIsVisible } from './signals';
 import { currentLyrics } from './store';
 
 export const selectors = {

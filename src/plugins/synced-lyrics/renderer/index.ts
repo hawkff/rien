@@ -1,9 +1,11 @@
+import { getSongInfo } from '@/providers/song-info-front';
 import { createRenderer } from '@/utils';
 import { waitForElement } from '@/utils/wait-for-element';
 
 import { disposeReactiveRoot } from './reactive-root';
-import { setConfig, setCurrentTime } from './renderer';
+import { config, isVisible, setConfig, setCurrentTime } from './signals';
 import { fetchLyrics, lyricsStore } from './store';
+import { setupTranslation } from './translation';
 import { selectors, tabStates } from './utils';
 
 import type { SyncedLyricsPluginConfig } from '../types';
@@ -20,6 +22,11 @@ export let netFetch: (
 export let detectLanguage: (text: string) => Promise<string | null>;
 export let romanizeJapanese: (text: string) => Promise<string>;
 export let romanizeInMain: (language: string, text: string) => Promise<string>;
+export let translateInMain: (
+  lines: string[],
+  to: string,
+) => Promise<string[] | null>;
+export let askSong: (current: string) => Promise<string | null>;
 
 export const renderer = createRenderer<
   {
@@ -32,6 +39,9 @@ export const renderer = createRenderer<
 >({
   onConfigChange(newConfig) {
     setConfig(newConfig);
+    // Providers turned on just now
+    const info = getSongInfo();
+    if (info.videoId) fetchLyrics(info);
   },
 
   observerCallback(mutations: MutationRecord[]) {
@@ -58,10 +68,12 @@ export const renderer = createRenderer<
   },
   async videoDataChange() {
     if (!this.updateTimestampInterval) {
-      this.updateTimestampInterval = setInterval(
-        () => setCurrentTime((_ytAPI?.getCurrentTime() ?? 0) * 1000),
-        100,
-      );
+      this.updateTimestampInterval = setInterval(() => {
+        if (!isVisible() || document.hidden) return;
+        setCurrentTime(
+          (_ytAPI?.getCurrentTime() ?? 0) * 1000 + (config()?.offsetMs ?? 0),
+        );
+      }, 100);
     }
 
     // prettier-ignore
@@ -90,8 +102,11 @@ export const renderer = createRenderer<
       'synced-lyrics:romanize-japanese',
     );
     romanizeInMain = ctx.ipc.invoke.bind(ctx.ipc, 'synced-lyrics:romanize');
+    translateInMain = ctx.ipc.invoke.bind(ctx.ipc, 'synced-lyrics:translate');
+    askSong = ctx.ipc.invoke.bind(ctx.ipc, 'synced-lyrics:ask-song');
 
     setConfig(await ctx.getConfig());
+    setupTranslation();
 
     ctx.ipc.on('peard:update-song-info', (info: SongInfo) => {
       fetchLyrics(info);

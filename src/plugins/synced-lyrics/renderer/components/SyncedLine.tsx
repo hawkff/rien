@@ -3,8 +3,11 @@ import { type VirtualizerHandle } from 'virtua/solid';
 
 import { type LineLyrics } from '@/plugins/synced-lyrics/types';
 
+import { Words } from './Words';
+
 import { _ytAPI } from '..';
-import { config, currentTime } from '../renderer';
+import { config, currentTime } from '../signals';
+import { translationOf } from '../translation';
 import {
   canonicalize,
   convertChineseCharacter,
@@ -19,6 +22,10 @@ interface SyncedLineProps {
   line: LineLyrics;
   status: 'upcoming' | 'current' | 'previous';
 }
+
+// The list's clock runs ahead of the song by the listener's timing
+const seekTo = ({ timeInMs }: LineLyrics) =>
+  _ytAPI?.seekTo(Math.max(timeInMs + 10 - (config()?.offsetMs ?? 0), 0) / 1000);
 
 const EmptyLine = (props: SyncedLineProps) => {
   const states = createMemo(() => {
@@ -38,7 +45,7 @@ const EmptyLine = (props: SyncedLineProps) => {
     <div
       class={`synced-line ${props.status}`}
       onClick={() => {
-        _ytAPI?.seekTo((props.line.timeInMs + 10) / 1000);
+        seekTo(props.line);
       }}
     >
       <div class="description ytmusic-description-shelf-renderer" dir="auto">
@@ -84,14 +91,14 @@ const EmptyLine = (props: SyncedLineProps) => {
 };
 
 export const SyncedLine = (props: SyncedLineProps) => {
-  const text = createMemo(() => {
-    let line = props.line.text;
-    const convertChineseText = config()?.convertChineseCharacter;
-    if (convertChineseText && convertChineseText !== 'disabled') {
-      line = convertChineseCharacter(line, convertChineseText);
-    }
-    return line.trim();
-  });
+  const convert = (line: string) => {
+    const mode = config()?.convertChineseCharacter;
+    return mode && mode !== 'disabled'
+      ? convertChineseCharacter(line, mode)
+      : line;
+  };
+  const text = createMemo(() => convert(props.line.text).trim());
+  const words = () => (config()?.wordSync ? props.line.words : undefined);
 
   const [romanization, setRomanization] = createSignal('');
   createEffect(() => {
@@ -107,8 +114,9 @@ export const SyncedLine = (props: SyncedLineProps) => {
     <Show fallback={<EmptyLine {...props} />} when={text()}>
       <div
         class={`synced-line ${props.status}`}
+        classList={{ 'second-voice': props.line.second }}
         onClick={() => {
-          _ytAPI?.seekTo((props.line.timeInMs + 10) / 1000);
+          seekTo(props.line);
         }}
       >
         <div class="description ytmusic-description-shelf-renderer" dir="auto">
@@ -134,26 +142,49 @@ export const SyncedLine = (props: SyncedLineProps) => {
             }}
             style={{ 'display': 'flex', 'flex-direction': 'column' }}
           >
-            <span>
-              <For each={text().split(' ')}>
-                {(word, index) => {
-                  return (
-                    <span
-                      style={{
-                        'transition-delay': `${index() * 0.05}s`,
-                        'animation-delay': `${index() * 0.05}s`,
-                      }}
-                    >
-                      <yt-formatted-string
-                        text={{
-                          runs: [{ text: `${word} ` }],
-                        }}
-                      />
-                    </span>
-                  );
-                }}
-              </For>
-            </span>
+            <Show
+              fallback={
+                <span>
+                  <For each={text().split(' ')}>
+                    {(word, index) => {
+                      return (
+                        <span
+                          style={{
+                            'transition-delay': `${index() * 0.05}s`,
+                            'animation-delay': `${index() * 0.05}s`,
+                          }}
+                        >
+                          <yt-formatted-string
+                            text={{
+                              runs: [{ text: `${word} ` }],
+                            }}
+                          />
+                        </span>
+                      );
+                    }}
+                  </For>
+                </span>
+              }
+              when={words()}
+            >
+              {(timed) => (
+                <Words
+                  convert={convert}
+                  current={props.status === 'current'}
+                  words={timed()}
+                />
+              )}
+            </Show>
+            <Show when={config()?.wordSync && props.line.background}>
+              {(timed) => (
+                <Words
+                  class="background-voice"
+                  convert={convert}
+                  current={props.status === 'current'}
+                  words={timed()}
+                />
+              )}
+            </Show>
 
             <Show
               when={
@@ -181,6 +212,9 @@ export const SyncedLine = (props: SyncedLineProps) => {
                   }}
                 </For>
               </span>
+            </Show>
+            <Show when={translationOf(props.line.text)}>
+              {(translated) => <span class="translation">{translated()}</span>}
             </Show>
           </div>
         </div>

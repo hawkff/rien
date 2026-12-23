@@ -1,7 +1,7 @@
 import { jaroWinkler } from '@skyra/jaro-winkler';
 
-import { LRC } from '../parsers/lrc';
-import { config } from '../renderer/renderer';
+import { lrcLines } from '../parsers/timed';
+import { config } from '../renderer/signals';
 
 import type { LyricProvider, LyricResult, SearchSongInfo } from '../types';
 
@@ -164,12 +164,7 @@ export class LRCLib implements LyricProvider {
     return {
       title: closestResult.trackName,
       artists: closestResult.artistName.split(/[&,]/g),
-      lines: raw
-        ? LRC.parse(raw).lines.map((l) => ({
-            ...l,
-            status: 'upcoming' as const,
-          }))
-        : undefined,
+      lines: raw ? lrcLines(raw) : undefined,
       lyrics: plain,
     };
   }

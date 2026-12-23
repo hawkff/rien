@@ -10,6 +10,14 @@ export type SyncedLyricsPluginConfig = {
   showLyricsEvenIfInexact: boolean;
   lineEffect: LineEffect;
   romanization: boolean;
+  // Asks the providers that time each word, and lights the words up
+  wordSync: boolean;
+  wordEffect: WordEffect;
+  // The language to translate to; empty for none
+  translateTo: string;
+  // Positive when the lyrics come too late
+  offsetMs: number;
+  textSize: number;
   convertChineseCharacter?:
     | 'simplifiedToTraditional'
     | 'traditionalToSimplified'
@@ -25,7 +33,16 @@ export type LineLyrics = {
 
   text: string;
   status: LineLyricsStatus;
+
+  words?: TimedWord[];
+  // What is sung behind the line
+  background?: TimedWord[];
+  // Sung by the other voice of a duet
+  second?: boolean;
 };
+
+export type TimedWord = { timeInMs: number; duration: number; text: string };
+export type WordEffect = 'sweep' | 'word' | 'only';
 
 export type LineEffect = 'fancy' | 'scale' | 'offset' | 'focus';
 

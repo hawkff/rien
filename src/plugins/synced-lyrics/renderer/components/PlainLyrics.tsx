@@ -1,6 +1,7 @@
 import { createEffect, createMemo, createSignal, Show } from 'solid-js';
 
-import { config } from '../renderer';
+import { config } from '../signals';
+import { translationOf } from '../translation';
 import {
   canonicalize,
   convertChineseCharacter,
@@ -59,6 +60,9 @@ export const PlainLyrics = (props: PlainLyricsProps) => {
             runs: [{ text: romanization() }],
           }}
         />
+      </Show>
+      <Show when={translationOf(props.line)}>
+        {(translated) => <span class="translation">{translated()}</span>}
       </Show>
     </div>
   );

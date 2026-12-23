@@ -18,19 +18,20 @@ import {
 } from './components';
 import { LyricsPicker } from './components/LyricsPicker';
 import { reactiveOwner } from './reactive-root';
+import { config, currentTime, isVisible } from './signals';
 import { currentLyrics } from './store';
 import { selectors } from './utils';
 
-import type { LineLyrics, SyncedLyricsPluginConfig } from '../types';
-
-export const [isVisible, setIsVisible] = createSignal<boolean>(false);
-export const [config, setConfig] =
-  createSignal<SyncedLyricsPluginConfig | null>(null);
+import type { LineLyrics } from '../types';
 
 runWithOwner(reactiveOwner, () => {
   createEffect(() => {
     if (!config()?.enabled) return;
     const root = document.documentElement;
+    root.style.setProperty(
+      '--lyrics-text-size',
+      String(config()?.textSize ?? 1),
+    );
 
     // Set the line effect
     switch (config()?.lineEffect) {
@@ -143,7 +144,6 @@ type LyricsRendererChild =
 
 const lyricsPicker: LyricsRendererChild = { kind: 'LyricsPicker' };
 
-export const [currentTime, setCurrentTime] = createSignal<number>(-1);
 export const LyricsRenderer = () => {
   const [scroller, setScroller] = createSignal<VirtualizerHandle>();
   const [stickyRef, setStickRef] = createSignal<HTMLElement | null>(null);
@@ -259,21 +259,27 @@ export const LyricsRenderer = () => {
     setCurrentIndex(index);
   });
 
-  createEffect(() => {
-    const current = currentLyrics();
-    const idx = currentIndex();
+  const center = (idx: number) => {
     const maxIdx = untrack(statuses).length - 1;
-
-    if (!scroller() || !current.data?.lines) return;
-
     // hacky way to make the "current" line scroll to the center of the screen
-    const scrollIndex = Math.min(idx + 1, maxIdx);
-
-    scroller()!.scrollToIndex(scrollIndex, {
+    scroller()?.scrollToIndex(Math.min(idx + 1, maxIdx), {
       smooth: !matchMedia('(prefers-reduced-motion: reduce)').matches,
       align: 'center',
     });
+  };
+  createEffect(() => {
+    const current = currentLyrics();
+    const idx = currentIndex();
+    if (current.data?.lines) center(idx);
   });
+  // The list has another height in full screen
+  const onFullscreen = () => {
+    if (currentLyrics().data?.lines) setTimeout(center, 100, currentIndex());
+  };
+  document.addEventListener('fullscreenchange', onFullscreen);
+  onCleanup(() =>
+    document.removeEventListener('fullscreenchange', onFullscreen),
+  );
 
   return (
     <Show when={isVisible()}>

@@ -1,15 +1,23 @@
 import { t } from '@/i18n';
 
-import { providerNames } from './providers';
+import { providersFor } from './providers';
 
 import type { SyncedLyricsPluginConfig } from './types';
 import type { MenuContext } from '@/types/contexts';
 import type { MenuItemConstructorOptions } from 'electron';
 
+// The ones Google translates to that most listeners would pick
+const languages = [
+  ...['ar', 'bn', 'cs', 'de', 'el', 'en', 'es', 'fa', 'fr', 'he', 'hi', 'hu'],
+  ...['id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'ro', 'ru', 'sv', 'th', 'tr'],
+  ...['uk', 'vi', 'zh-CN', 'zh-TW'],
+];
+
 export const menu = async (
   ctx: MenuContext<SyncedLyricsPluginConfig>,
 ): Promise<MenuItemConstructorOptions[]> => {
   const config = await ctx.getConfig();
+  const providers = providersFor(config.wordSync);
 
   return [
     {
@@ -26,13 +34,13 @@ export const menu = async (
           // A saved provider that was removed since counts as none.
           checked: !(
             config.preferredProvider &&
-            providerNames.includes(config.preferredProvider)
+            providers.includes(config.preferredProvider)
           ),
           click() {
             ctx.setConfig({ preferredProvider: undefined });
           },
         },
-        ...providerNames.map(
+        ...providers.map(
           (provider) =>
             ({
               label: provider,
@@ -156,6 +164,67 @@ export const menu = async (
           romanization: item.checked,
         });
       },
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.word-sync.label'),
+      toolTip: t('plugins.synced-lyrics.menu.word-sync.tooltip'),
+      type: 'checkbox',
+      checked: config.wordSync,
+      click(item) {
+        ctx.setConfig({ wordSync: item.checked });
+        // Its providers come and go
+        ctx.refresh();
+      },
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.word-effect.label'),
+      submenu: (['sweep', 'word', 'only'] as const).map((wordEffect) => ({
+        label: t(`plugins.synced-lyrics.menu.word-effect.${wordEffect}`),
+        type: 'radio',
+        checked: config.wordEffect === wordEffect,
+        click() {
+          ctx.setConfig({ wordEffect });
+        },
+      })),
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.translate.label'),
+      toolTip: t('plugins.synced-lyrics.menu.translate.tooltip'),
+      submenu: ['', ...languages].map((translateTo) => ({
+        label: translateTo
+          ? (new Intl.DisplayNames([translateTo], { type: 'language' }).of(
+              translateTo,
+            ) ?? translateTo)
+          : t('plugins.synced-lyrics.menu.translate.none'),
+        type: 'radio',
+        checked: config.translateTo === translateTo,
+        click() {
+          ctx.setConfig({ translateTo });
+        },
+      })),
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.offset.label'),
+      toolTip: t('plugins.synced-lyrics.menu.offset.tooltip'),
+      submenu: [-1000, -500, -200, 0, 200, 500, 1000].map((offsetMs) => ({
+        label: `${offsetMs > 0 ? '+' : ''}${offsetMs / 1000} s`,
+        type: 'radio',
+        checked: config.offsetMs === offsetMs,
+        click() {
+          ctx.setConfig({ offsetMs });
+        },
+      })),
+    },
+    {
+      label: t('plugins.synced-lyrics.menu.text-size.label'),
+      submenu: [0.7, 0.85, 1, 1.25, 1.5].map((textSize) => ({
+        label: `${textSize * 100}%`,
+        type: 'radio',
+        checked: config.textSize === textSize,
+        click() {
+          ctx.setConfig({ textSize });
+        },
+      })),
     },
     {
       label: t('plugins.synced-lyrics.menu.convert-chinese-character.label'),
