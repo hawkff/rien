@@ -844,7 +844,8 @@
         "sign-in": "Hide the invitation to sign in",
         "gradients": "Hide color gradients behind pages",
         "logo": "Hide the logo",
-        "sidebar": "Hide the folded sidebar, and give its space to the page"
+        "sidebar": "Hide the folded sidebar, and give its space to the page",
+        "floating-player": "Hide the small floating player in the corner"
       },
       "shelves": {
         "label": "Hide shelves on Home…",

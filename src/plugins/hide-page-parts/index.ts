@@ -18,6 +18,8 @@ const parts = {
   'logo': 'ytmusic-logo',
   // Its space goes to the page: see the style sheet
   'sidebar': '#mini-guide, #mini-guide-background',
+  // Only while it floats: see the style sheet
+  'floating-player': 'ytmusic-player',
 } as const;
 type Part = keyof typeof parts;
 
@@ -87,6 +89,10 @@ const update = (): void => {
   hide(parts.logo, () => !!on?.parts.logo);
   hide(parts.sidebar, () => !!on?.parts.sidebar);
   document.body.toggleAttribute('rien-no-sidebar', !!on?.parts.sidebar);
+  document.body.toggleAttribute(
+    'rien-no-floating-player',
+    !!on?.parts['floating-player'],
+  );
   for (const [key, selector] of Object.entries(playerParts)) {
     hide(selector, () => !!on?.player[key as PlayerPart]);
   }

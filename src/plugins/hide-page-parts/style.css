@@ -12,3 +12,19 @@ body[rien-no-sidebar] ytmusic-app[guide-collapsed] {
     --ytmusic-guide-width: 72px;
   }
 }
+
+/* The small player over other pages. It goes on playing, and the player bar
+   still opens the big one. */
+body[rien-no-floating-player] ytmusic-player[player-ui-state='MINIPLAYER'] {
+  visibility: hidden !important;
+  pointer-events: none;
+
+  & * {
+    visibility: hidden !important;
+  }
+
+  /* Precise Volume's number stands in it */
+  & #volumeHud {
+    visibility: visible !important;
+  }
+}
