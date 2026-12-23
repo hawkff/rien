@@ -1,6 +1,7 @@
 import { t } from '@/i18n';
 import { newerBar, playerBar } from '@/providers/player-bar';
 import { createPlugin } from '@/utils';
+import { waitForElement } from '@/utils/wait-for-element';
 
 import style from './style.css?inline';
 
@@ -94,14 +95,20 @@ export default createPlugin<
       };
       // The player bar renders its buttons anew now and then, which drops the
       // count.
-      this.observer = new MutationObserver(place);
-      const bar = document.querySelector(`ytmusic-player-bar, ${newerBar}`);
-      if (bar) this.observer.observe(bar, { childList: true, subtree: true });
+      const observer = new MutationObserver(place);
+      this.observer = observer;
+      // The bar can come later than the player
+      waitForElement(`ytmusic-player-bar, ${newerBar}`).then((bar) => {
+        if (this.observer !== observer) return;
+        observer.observe(bar, { childList: true, subtree: true });
+        place();
+      });
       api.addEventListener('videodatachange', this.show);
       this.show();
     },
     stop() {
       this.observer?.disconnect();
+      this.observer = undefined;
       this.api?.removeEventListener('videodatachange', this.show);
       this.api = undefined;
       label()?.remove();

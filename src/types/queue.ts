@@ -1,10 +1,13 @@
 import type { GetState, QueueItem } from '@/types/datahost-get-state';
 
+export type StoreAction = { type: string; payload?: unknown };
+
 export type Store = {
-  dispatch: (obj: { type: string; payload?: unknown }) => void;
+  dispatch: (action: StoreAction) => void;
 
   getState: () => GetState;
-  subscribe: (callback: () => void) => unknown;
+  /** Returns the removal */
+  subscribe: (callback: () => void) => () => void;
 };
 
 export type QueueElement = HTMLElement & {

@@ -61,8 +61,10 @@ export type RepeatMode = 'NONE' | 'ONE' | 'ALL';
 export interface Queue {
   automixItems: unknown[];
   autoplay: boolean;
+  header?: { subtitle?: Subtitle } | null;
   items: QueueItem[];
   nextQueueItemId: number;
+  playbackContentMode: string;
   queueContextParams: string;
   repeatMode: RepeatMode;
   shuffleEnabled: boolean;
@@ -79,7 +81,14 @@ export interface ItemPlaylistPanelVideoRenderer {
   lengthText: unknown;
   selected: boolean;
   videoId: string;
-  navigationEndpoint?: { watchEndpoint?: { playlistId?: string } };
+  navigationEndpoint?: {
+    watchEndpoint?: {
+      playlistId?: string;
+      watchEndpointMusicSupportedConfigs?: {
+        watchEndpointMusicConfig?: { musicVideoType?: string };
+      };
+    };
+  };
   shortBylineText: Subtitle;
 }
 

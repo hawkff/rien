@@ -44,6 +44,7 @@ export default createPlugin({
     // Unknown counts are kept as undefined, and such songs stay
     likes: new Map<string, number | undefined>(),
     run: null as object | null,
+    unsubscribe: undefined as (() => void) | undefined,
     async onPlayerApiReady(_, { getConfig }) {
       this.minLikes = (await getConfig()).minLikes;
       const run = {};
@@ -72,7 +73,7 @@ export default createPlugin({
           busy = false;
         }
       };
-      appStore()?.subscribe(check);
+      this.unsubscribe = appStore()?.subscribe(check);
       check();
     },
     onConfigChange({ minLikes }) {
@@ -80,6 +81,7 @@ export default createPlugin({
     },
     stop() {
       this.run = null;
+      this.unsubscribe?.();
     },
   },
 });

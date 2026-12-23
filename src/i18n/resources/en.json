@@ -384,6 +384,10 @@
       },
       "name": "Album Color Theme"
     },
+    "album-songs": {
+      "name": "Album Songs",
+      "description": "Plays an album's songs instead of their music videos, where the site has the song"
+    },
     "ambient-mode": {
       "description": "Applies a lighting effect by casting gentle colors from the video, into your screen’s background",
       "menu": {
@@ -880,6 +884,14 @@
       },
       "name": "Notifications"
     },
+    "original-audio": {
+      "name": "Original Audio",
+      "description": "Plays the original audio track of videos that were dubbed into other languages"
+    },
+    "pause-when-muted": {
+      "name": "Pause When Muted",
+      "description": "Pauses when you mute the player or turn its volume to 0, and goes on when the sound is back"
+    },
     "performance-improvement": {
       "description": "Improve performance by enabling experimental scripts",
       "name": "Performance improvement [Beta]"
@@ -979,6 +991,15 @@
       "description": "Takes songs with few likes out of mixes and radio. Your playlists, albums and songs you add stay. The counts come from the Return Dislike API, a third party that gets the IDs of the next songs",
       "menu": "Likes, at least"
     },
+    "remember-modes": {
+      "name": "Remember Repeat and Shuffle",
+      "description": "The site turns repeat and shuffle off for each new playlist and each start; this keeps them",
+      "menu": {
+        "repeat": "Remember repeat",
+        "shuffle": "Remember shuffle",
+        "unplayedOnly": "In albums, shuffle only the songs not played yet"
+      }
+    },
     "return-dislike": {
       "description": "Shows the dislike count next to the dislike button. The counts come from the Return Dislike API, a third party that gets the ID of each song you play. For newer songs they are estimates.",
       "name": "Return Dislike"
@@ -1048,6 +1069,10 @@
       "prompt": "Artists to play in any case, separated by commas",
       "toast": "Skipped {{artist}}: {{share}}% say AI"
     },
+    "skip-content-warnings": {
+      "name": "Skip Content Warnings",
+      "description": "Accepts the site's content warnings for you. Age checks still need a sign-in"
+    },
     "skip-disliked-songs": {
       "description": "Skips disliked songs",
       "name": "Skip Disliked Songs"
@@ -1070,6 +1095,20 @@
         "search": "No exact match: copied a search on {{service}}"
       }
     },
+    "song-replacements": {
+      "name": "Song Replacements",
+      "description": "Plays another version in a song's place, in every playlist. Choose it in a song's menu",
+      "menu": {
+        "replace": "Replace this song…",
+        "remove": "Stop replacing this song"
+      },
+      "prompt": "Link to the song or video to play instead",
+      "toast": {
+        "replaced": "The other version plays from now on",
+        "removed": "This song plays itself again",
+        "no-song": "No song found in that link"
+      }
+    },
     "song-start-times": {
       "name": "Song Start Times",
       "description": "Starts a song at a second you choose, each time it plays. Set it in the player's menu",
@@ -1085,6 +1124,10 @@
     "sponsorblock": {
       "description": "Automatically Skips non-music parts like intro/outro or parts of music videos where the song isn't playing",
       "name": "SponsorBlock"
+    },
+    "stay-on-dislike": {
+      "name": "Stay on Dislike",
+      "description": "Keeps playing a song that you dislike, instead of going to the next one"
     },
     "synced-lyrics": {
       "description": "Provides synced lyrics to songs, using providers like LRClib.",
@@ -1241,6 +1284,11 @@
         "button-song": "Song",
         "button-video": "Video"
       }
+    },
+    "view-count": {
+      "name": "View Count",
+      "description": "Shows the song's views in the player bar",
+      "views": "{{views}} views"
     },
     "visualizer": {
       "description": "Adds a visualizer to the player",

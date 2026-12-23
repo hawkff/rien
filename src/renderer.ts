@@ -33,7 +33,7 @@ import {
   toggleMute,
 } from './providers/player-bar';
 import { addPlayerPageButton } from './providers/player-page-button';
-import { addToQueue } from './providers/queue';
+import { addToQueue, keepSongOnShuffle } from './providers/queue';
 import { retryBlockedRequests } from './providers/retry-blocked';
 import { setupSongInfo } from './providers/song-info-front';
 import { leaveStuckSongs } from './providers/stuck-song';
@@ -133,6 +133,7 @@ async function onApiLoaded() {
   });
   window.ipcRenderer.on('peard:seek-to', (_, t: number) => api!.seekTo(t));
   window.ipcRenderer.on('peard:seek-by', (_, t: number) => api!.seekBy(t));
+  keepSongOnShuffle();
   window.ipcRenderer.on('peard:shuffle', () => {
     document.querySelector<QueueElement>('#queue')?.queue.shuffle();
   });

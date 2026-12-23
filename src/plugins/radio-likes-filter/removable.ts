@@ -1,13 +1,10 @@
+import { songOf } from '@/providers/queue';
+
 import type { Queue, QueueItem } from '@/types/datahost-get-state';
 
 // Songs checked ahead of the one that plays, and those left in any case
 const ahead = 8;
 const keep = 3;
-
-const songOf = (item: QueueItem) =>
-  item.playlistPanelVideoRenderer ??
-  item.playlistPanelVideoWrapperRenderer?.primaryRenderer
-    ?.playlistPanelVideoRenderer;
 
 // A mix's list, not a playlist that the site's editors made
 const isMix = (item: QueueItem) =>

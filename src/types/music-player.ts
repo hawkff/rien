@@ -70,6 +70,10 @@ export interface MusicPlayer {
     ) => void,
     options?: boolean | EventListenerOptions,
   ) => void;
+  // Only on videos that have them
+  getAvailableAudioTracks?: () => { id: string }[];
+  getAudioTrack?: () => { id: string } | undefined;
+  setAudioTrack?: (track: { id: string }) => void;
   getPlaybackRate: () => number;
   setPlaybackRate: (playbackRate: number) => void;
   getWatchNextResponse(): WatchNextResponse;
