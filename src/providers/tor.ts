@@ -1,6 +1,6 @@
 // Tor, run by Rien with a folder of its own. It keeps connections with
 // different logins on different circuits, so each login is an exit of its own.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync } from 'node:fs';
 import net, { type AddressInfo } from 'node:net';
@@ -25,6 +25,13 @@ const places = () => [
 ];
 /** The Tor that is installed: Homebrew's, the system's, Tor Browser's, one on PATH or the one chosen */
 export const findTor = () => places().find((place) => existsSync(place));
+
+/** Whether a file is Tor's program */
+export const isTor = (file: string) =>
+  spawnSync(file, ['--version'], {
+    encoding: 'utf8',
+    timeout: 5000,
+  }).stdout?.startsWith('Tor version') ?? false;
 
 const freePort = () =>
   new Promise<number>((resolve, reject) => {

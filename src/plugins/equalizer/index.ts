@@ -1,4 +1,5 @@
 import { t } from '@/i18n';
+import { addAudioEffect, getAudioContext } from '@/providers/audio-output';
 import { createPlugin } from '@/utils';
 
 import {
@@ -17,7 +18,35 @@ export type EqualizerPluginConfig = {
   presets: { [preset in Preset]: boolean };
 };
 
-let appliedFilters: BiquadFilterNode[] = [];
+const createFilters = (
+  context: AudioContext,
+  { filters, presets }: EqualizerPluginConfig,
+) =>
+  [
+    ...filters,
+    ...defaultPresets
+      .filter((preset) => presets[preset])
+      .map((preset) => presetConfigs[preset]),
+  ].map(({ type, frequency, Q, gain }) => {
+    const filter = context.createBiquadFilter();
+    filter.type = type;
+    filter.frequency.value = frequency; // in Hz
+    filter.Q.value = Q;
+    filter.gain.value = gain; // in dB
+    return filter;
+  });
+
+let current: EqualizerPluginConfig | undefined;
+let remove: (() => void) | undefined;
+
+const apply = () => {
+  remove?.();
+  const context = getAudioContext();
+  remove =
+    context && current
+      ? addAudioEffect(createFilters(context, current))
+      : undefined;
+};
 
 export default createPlugin({
   name: () => t('plugins.equalizer.name'),
@@ -54,36 +83,17 @@ export default createPlugin({
     ];
   },
   renderer: {
-    async start({ getConfig }) {
-      const config = await getConfig();
-
-      document.addEventListener(
-        'peard:audio-can-play',
-        ({ detail: { audioSource, audioContext } }) => {
-          const filtersToApply = config.filters.concat(
-            defaultPresets
-              .filter((preset) => config.presets[preset])
-              .map((preset) => presetConfigs[preset]),
-          );
-          filtersToApply.forEach((filter) => {
-            const biquadFilter = audioContext.createBiquadFilter();
-            biquadFilter.type = filter.type;
-            biquadFilter.frequency.value = filter.frequency; // filter frequency in Hz
-            biquadFilter.Q.value = filter.Q;
-            biquadFilter.gain.value = filter.gain; // filter gain in dB
-
-            audioSource.connect(biquadFilter);
-            biquadFilter.connect(audioContext.destination);
-
-            appliedFilters.push(biquadFilter);
-          });
-        },
-        { once: true, passive: true },
-      );
+    async onPlayerApiReady(_, { getConfig }) {
+      current = await getConfig();
+      apply();
+    },
+    onConfigChange(config) {
+      current = config;
+      apply();
     },
     stop() {
-      appliedFilters.forEach((filter) => filter.disconnect());
-      appliedFilters = [];
+      current = undefined;
+      apply();
     },
   },
 });

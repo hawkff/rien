@@ -120,10 +120,15 @@ export const forceLoadRendererPlugin = async (id: string) => {
 
 export const loadAllRendererPlugins = async () => {
   for (const pluginId of rendererPluginIds) {
-    if (await window.mainConfig.plugins.isEnabled(pluginId)) {
-      await forceLoadRendererPlugin(pluginId);
-    } else if (loadedPluginMap[pluginId]) {
-      await forceUnloadRendererPlugin(pluginId);
+    // One plugin that fails must not keep the others from loading
+    try {
+      if (await window.mainConfig.plugins.isEnabled(pluginId)) {
+        await forceLoadRendererPlugin(pluginId);
+      } else if (loadedPluginMap[pluginId]) {
+        await forceUnloadRendererPlugin(pluginId);
+      }
+    } catch (error) {
+      console.error(LoggerPrefix, `${pluginId}: could not load`, error);
     }
   }
 };

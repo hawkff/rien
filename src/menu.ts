@@ -29,7 +29,7 @@ import {
   openExitsEditor,
   reopen,
 } from './providers/proxy-exits';
-import { findTor, stopTor } from './providers/tor';
+import { findTor, isTor, stopTor } from './providers/tor';
 import { installYtmpc } from './providers/ytmpc';
 import { cleanLink } from './utils/clean-link';
 import {
@@ -766,6 +766,10 @@ async function chooseTor(win: BrowserWindow) {
     properties: ['openFile'],
   });
   if (!filePaths.length) return false;
+  if (!isTor(filePaths[0])) {
+    await dialog.showMessageBox(win, { message: t('main.dialog.tor.not-tor') });
+    return false;
+  }
   config.set('options.torPath', filePaths[0]);
   return true;
 }

@@ -18,6 +18,7 @@ import {
   getLoadedRendererPlugin,
   loadAllRendererPlugins,
 } from './loader/renderer';
+import { setupAudioOutput } from './providers/audio-output';
 import { cleanCopiedLinks } from './providers/clean-links';
 import { startingPages } from './providers/extracted-data';
 import { hideUpgradeEntry, setupGuide } from './providers/guide';
@@ -32,6 +33,7 @@ import {
   toggleMute,
 } from './providers/player-bar';
 import { addPlayerPageButton } from './providers/player-page-button';
+import { addToQueue } from './providers/queue';
 import { retryBlockedRequests } from './providers/retry-blocked';
 import { setupSongInfo } from './providers/song-info-front';
 import { leaveStuckSongs } from './providers/stuck-song';
@@ -211,59 +213,8 @@ async function onApiLoaded() {
 
   window.ipcRenderer.on(
     'peard:add-to-queue',
-    (_, videoIds: string | string[], queueInsertPosition: string) => {
-      const queue = document.querySelector<QueueElement>('#queue');
-      const app = document.querySelector<MusicPlayerAppElement>('ytmusic-app');
-      if (!app) return;
-
-      const store = queue?.queue.store.store;
-      if (!store) return;
-
-      app.networkManager
-        .fetch('/music/get_queue', {
-          queueContextParams: store.getState().queue.queueContextParams,
-          queueInsertPosition,
-          videoIds: Array.isArray(videoIds) ? videoIds : [videoIds],
-        })
-        .then((result) => {
-          if (
-            result &&
-            typeof result === 'object' &&
-            'queueDatas' in result &&
-            Array.isArray(result.queueDatas)
-          ) {
-            const queueItems = store.getState().queue.items;
-            const queueItemsLength = queueItems.length ?? 0;
-            queue?.dispatch({
-              type: 'ADD_ITEMS',
-              payload: {
-                nextQueueItemId: store.getState().queue.nextQueueItemId,
-                index:
-                  queueInsertPosition === 'INSERT_AFTER_CURRENT_VIDEO'
-                    ? queueItems.findIndex(
-                        (it) =>
-                          (
-                            it.playlistPanelVideoRenderer ||
-                            it.playlistPanelVideoWrapperRenderer
-                              ?.primaryRenderer.playlistPanelVideoRenderer
-                          )?.selected,
-                      ) + 1 || queueItemsLength
-                    : queueItemsLength,
-                // What the user chose, which Music Together passes on
-                insertPosition: queueInsertPosition,
-                items: result.queueDatas
-                  .map((it) =>
-                    typeof it === 'object' && it && 'content' in it
-                      ? it.content
-                      : null,
-                  )
-                  .filter(Boolean),
-                shuffleEnabled: false,
-                shouldAssignIds: true,
-              },
-            });
-          }
-        });
+    (_, videoIds: string | string[], position: string) => {
+      addToQueue(videoIds, position);
     },
   );
   window.ipcRenderer.on(
@@ -334,6 +285,7 @@ async function onApiLoaded() {
 
   const video = document.querySelector('video')!;
   const audioContext = new AudioContext();
+  setupAudioOutput(audioContext);
   const audioSource = audioContext.createMediaElementSource(video);
   audioSource.connect(audioContext.destination);
 

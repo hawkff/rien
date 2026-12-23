@@ -110,17 +110,16 @@ export const ipv4Lookup = (connect: () => Promise<Duplex>, wait = 3000) => {
         asked.delete(id);
         reject(error);
       };
+      const over = (link ??= open());
       const timer = setTimeout(() => {
         // The next question gets a connection of its own
-        const silent = link;
-        link = undefined;
-        silent?.then(
+        if (link === over) link = undefined;
+        over.then(
           (stream) => stream.destroy(),
           () => {},
         );
         fail(new Error('No answer'));
       }, wait);
-      const over = (link ??= open());
       asked.set(id, {
         over,
         resolve: (answer) => {

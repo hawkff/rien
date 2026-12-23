@@ -60,12 +60,22 @@ test('without exits a waiting song loads once more, a refused one stays', async 
   const waiting = setup([]);
   await waiting.pass(120);
   expect(waiting.loads).toEqual([['one', 0]]);
-  expect(waiting.asked()).toBe(5);
   const refused = setup([]);
   refused.player.state = -1;
   refused.player.status = 'UNPLAYABLE';
   await refused.pass(120);
   expect([refused.loads, refused.reloads()]).toEqual([[], 0]);
+});
+
+test('a song stuck without exits leaves through one that comes later', async () => {
+  const saved = new Map<string, string>();
+  await setup([], saved).pass(120);
+  const { loads, pass } = setup(
+    [...Array<boolean>(12).fill(false), true],
+    saved,
+  );
+  await pass(130);
+  expect(loads).toHaveLength(2);
 });
 
 test('a refused song gets the page anew on the next exit', async () => {

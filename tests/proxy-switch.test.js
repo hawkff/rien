@@ -151,6 +151,15 @@ test('Use proxy turns the exits off and on, and keeps them', async () => {
     });
     await expect.poll(route).toBe(through);
     expect(await option(app, 'proxyOff')).toBe(false);
+    // A development run opens DevTools after the first page. A quit in that very
+    // moment never ends.
+    await expect
+      .poll(() =>
+        app.evaluate(({ BrowserWindow }) =>
+          BrowserWindow.getAllWindows()[0].webContents.isDevToolsOpened(),
+        ),
+      )
+      .toBe(true);
   } finally {
     await app.close();
     exit.close();

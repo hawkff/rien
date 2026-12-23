@@ -1,0 +1,31 @@
+.rien-playlist-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.rien-playlist-tags button {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+  font:
+    500 14px Roboto,
+    sans-serif;
+  cursor: pointer;
+}
+.rien-playlist-tags button:hover {
+  background: rgb(255 255 255 / 20%);
+}
+.rien-playlist-tags button[aria-pressed='true'] {
+  background: #fff;
+  color: #000;
+}
+.rien-playlist-tags button:focus-visible {
+  outline: 2px solid #3ea6ff;
+  outline-offset: 2px;
+}
+[rien-other-tag] {
+  display: none !important;
+}

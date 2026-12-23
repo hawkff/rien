@@ -1,5 +1,6 @@
 export interface GetPlayerResponse {
   playabilityStatus?: { status: string };
+  playerConfig?: { audioConfig?: { loudnessDb?: number } };
   responseContext: ResponseContext;
   videoDetails: GetPlayerResponseVideoDetails;
   microformat: Microformat;

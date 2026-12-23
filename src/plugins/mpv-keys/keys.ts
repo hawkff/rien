@@ -166,12 +166,12 @@ const controlNeeds = (name: string, path: PathNode[]) => {
 };
 
 // The command for a key press, or undefined to leave the press to the page
-export const commandFor = (
+export const commandFor = <C = Command>(
   event: Pick<
     KeyboardEvent,
     'key' | 'shiftKey' | 'ctrlKey' | 'metaKey' | 'altKey' | 'isComposing'
   > & { composedPath: () => unknown[] },
-  bindings: Map<string, Command>,
+  bindings: Map<string, C>,
 ) => {
   if (event.isComposing) return undefined;
   const name = keyName(event);

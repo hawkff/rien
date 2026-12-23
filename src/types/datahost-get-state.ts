@@ -79,6 +79,7 @@ export interface ItemPlaylistPanelVideoRenderer {
   lengthText: unknown;
   selected: boolean;
   videoId: string;
+  navigationEndpoint?: { watchEndpoint?: { playlistId?: string } };
   shortBylineText: Subtitle;
 }
 

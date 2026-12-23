@@ -167,7 +167,8 @@
         "missing": "Tor isn't installed.",
         "missing-detail": "Install it with your package manager, such as \"brew install tor\", or install Tor Browser, and turn on Use Tor again. If you have it, choose its program, named \"tor\".",
         "choose": "Choose…",
-        "cancel": "Cancel"
+        "cancel": "Cancel",
+        "not-tor": "That isn't Tor's program."
       }
     },
     "menu": {
@@ -352,6 +353,20 @@
     }
   },
   "plugins": {
+    "ab-loop": {
+      "name": "A-B Loop",
+      "description": "Repeats a part of a song. Press l at its start and at its end, and once more to stop; the player's menu has it too",
+      "menu": {
+        "start": "Loop from here",
+        "end": "Loop back at this point",
+        "off": "Stop the loop"
+      },
+      "toast": {
+        "start": "Loop starts at {{time}}",
+        "on": "Loop {{start}} – {{end}}",
+        "off": "Loop off"
+      }
+    },
     "album-actions": {
       "description": "Adds Undislike, Dislike, Like, and Unlike buttons to apply this to all songs in a playlist or album",
       "name": "Album Actions"
@@ -420,6 +435,10 @@
       "response": {
         "query": "Amuse API server is running. GET /query to get song info."
       }
+    },
+    "animated-covers": {
+      "name": "Animated Covers",
+      "description": "Shows Apple Music's moving covers in Song mode, for albums that have one. Apple gets the title, artist and album of the songs you play"
     },
     "api-server": {
       "description": "Adds an API server to control the player",
@@ -720,12 +739,49 @@
       },
       "name": "Hide Cover"
     },
+    "hide-page-parts": {
+      "name": "Hide Page Parts",
+      "description": "Hides parts of Home, the guide and the menus",
+      "parts": {
+        "mood-chips": "Hide the mood buttons on Home",
+        "taste-builder": "Hide \"Tell us which artists you like\"",
+        "home-background": "Hide Home's background picture",
+        "explore": "Hide Explore",
+        "sign-in": "Hide the invitation to sign in"
+      },
+      "shelves": {
+        "label": "Hide shelves on Home…",
+        "prompt": "Words in the titles of the shelves to hide, separated by commas"
+      },
+      "menu": {
+        "label": "Hide menu entries",
+        "start-mix": "Start mix",
+        "play-next": "Play next",
+        "add-to-queue": "Add to queue",
+        "save-to-playlist": "Save to playlist",
+        "go-to-album": "Go to album",
+        "go-to-artist": "Go to artist",
+        "credits": "View song credits",
+        "share": "Share",
+        "not-interested": "Not interested",
+        "report": "Report",
+        "stats": "Stats for nerds"
+      }
+    },
     "in-app-menu": {
       "description": "Gives menu-bars a fancy, dark or album-color look",
       "menu": {
         "hide-dom-window-controls": "Hide DOM window controls"
       },
       "name": "In-App Menu"
+    },
+    "loudness": {
+      "name": "Loudness",
+      "description": "Undoes the site's volume leveling, or raises quiet songs to the level of the others",
+      "menu": {
+        "original": "Songs as loud as they were made",
+        "even": "Raise quiet songs"
+      }
     },
     "lumiastream": {
       "description": "Adds Lumia Stream support",
@@ -858,6 +914,24 @@
         "button": "Speed"
       }
     },
+    "playlist-clicks": {
+      "name": "Playlist Clicks",
+      "description": "Changes what a click on a song in a playlist or an album does",
+      "menu": {
+        "song": "Play only that song",
+        "queue": "Add it to the queue"
+      },
+      "toast": "Added to the queue"
+    },
+    "playlist-tags": {
+      "name": "Playlist Tags",
+      "description": "Adds tags to playlists, in a playlist's menu, and a row of them above the library's playlists to show only those",
+      "menu": "Add tags…",
+      "menu-tagged": "Tags: {{tags}}",
+      "prompt": "Tags, separated by commas",
+      "prompt-known": "Tags, separated by commas. In use: {{tags}}",
+      "all": "All"
+    },
     "precise-volume": {
       "description": "Control the volume precisely using mousewheel/hotkeys, with a custom HUD and customizable volume steps",
       "menu": {
@@ -896,8 +970,14 @@
       "renderer": {
         "quality-settings-button": {
           "label": "Open player quality changer"
-        }
+        },
+        "auto": "Auto"
       }
+    },
+    "radio-likes-filter": {
+      "name": "Radio Likes Filter",
+      "description": "Takes songs with few likes out of mixes and radio. Your playlists, albums and songs you add stay. The counts come from the Return Dislike API, a third party that gets the IDs of the next songs",
+      "menu": "Likes, at least"
     },
     "return-dislike": {
       "description": "Shows the dislike count next to the dislike button. The counts come from the Return Dislike API, a third party that gets the ID of each song you play. For newer songs they are estimates.",
@@ -957,6 +1037,17 @@
         }
       }
     },
+    "skip-ai-artists": {
+      "name": "Skip AI Artists",
+      "description": "Skips artists that SoundProof's listeners reported as AI. The list comes once a day (SoundProof, ODbL); the songs you play aren't sent. It goes by name, so an artist can share one with an AI one. Going back to a skipped song plays it",
+      "menu": {
+        "minShare": "AI votes, at least",
+        "minVotes": "Votes in all, at least",
+        "never": "Never skip…"
+      },
+      "prompt": "Artists to play in any case, separated by commas",
+      "toast": "Skipped {{artist}}: {{share}}% say AI"
+    },
     "skip-disliked-songs": {
       "description": "Skips disliked songs",
       "name": "Skip Disliked Songs"
@@ -964,6 +1055,32 @@
     "skip-silences": {
       "description": "Automatically skip silences sections in songs",
       "name": "Skip Silences"
+    },
+    "song-links": {
+      "name": "Song Links",
+      "description": "Copies the song's link on other services, from the player's menu. When you ask for a link, the song's title and artist go to ListenBrainz (with the album), Apple or Deezer",
+      "services": {
+        "spotify": "Spotify",
+        "apple-music": "Apple Music",
+        "deezer": "Deezer"
+      },
+      "menu": "Copy {{service}} link",
+      "toast": {
+        "copied": "{{service}} link copied",
+        "search": "No exact match: copied a search on {{service}}"
+      }
+    },
+    "song-start-times": {
+      "name": "Song Start Times",
+      "description": "Starts a song at a second you choose, each time it plays. Set it in the player's menu",
+      "menu": {
+        "set": "Always start at {{time}}",
+        "remove": "Stop starting at {{time}}"
+      },
+      "toast": {
+        "set": "This song starts at {{time}} from now on",
+        "removed": "This song starts at its beginning again"
+      }
     },
     "sponsorblock": {
       "description": "Automatically Skips non-music parts like intro/outro or parts of music videos where the song isn't playing",

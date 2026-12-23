@@ -32,6 +32,7 @@ export const leaveStuckSongs = (
   let time = 0;
   let since = now();
   let tried = 0;
+  let again = false;
   // "ID tries"; an ID holds no space
   const recall = (id?: string) => {
     const [song, count] = memory.getItem(key)?.split(' ') ?? [];
@@ -45,6 +46,7 @@ export const leaveStuckSongs = (
     if (id !== video) {
       video = id;
       tried = recall(id);
+      again = false;
       since = now();
     }
     const refused =
@@ -56,12 +58,12 @@ export const leaveStuckSongs = (
       return;
     }
     if (now() - since < patience || tried >= tries) return;
-    tried++;
-    memory.setItem(key, `${id} ${tried}`);
     asking = true;
     const moved = await nextExit().catch(() => false);
     asking = false;
     since = now();
+    // Only a move counts: exits may come later, such as Tor's
+    if (moved) memory.setItem(key, `${id} ${++tried}`);
     // The song may play, or the listener paused or left it, by now
     const left = api.getVideoData()?.video_id !== id;
     if (left || api.getCurrentTime() !== at || api.getPlayerState() === 2) {
@@ -69,7 +71,8 @@ export const leaveStuckSongs = (
     }
     if (refused) {
       if (moved) reload();
-    } else if (moved || tried === 1) {
+    } else if (moved || !again) {
+      again = true;
       api.loadVideoById(id, at, api.getUserPlaybackQualityPreference());
     }
   };
