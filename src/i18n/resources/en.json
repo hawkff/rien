@@ -781,10 +781,13 @@
     },
     "loudness": {
       "name": "Loudness",
-      "description": "Undoes the site's volume leveling, or raises quiet songs to the level of the others",
+      "description": "Undoes the site's volume leveling, or brings every song to one level",
       "menu": {
         "original": "Songs as loud as they were made",
-        "even": "Raise quiet songs"
+        "even": "Every song equally loud",
+        "target": "Level",
+        "mostBoost": "Raise quiet songs by at most",
+        "noDrc": "Don't use the site's compressed audio"
       }
     },
     "lumiastream": {
@@ -920,10 +923,11 @@
       }
     },
     "playback-speed": {
-      "description": "Listen fast, listen slow! Adds a slider that controls song speed",
+      "description": "Listen fast, listen slow! Adds sliders for the speed and the pitch of songs",
       "name": "Playback Speed",
       "templates": {
-        "button": "Speed"
+        "button": "Speed",
+        "pitch": "Pitch"
       }
     },
     "playlist-clicks": {

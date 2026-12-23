@@ -2,25 +2,59 @@ import { t } from '@/i18n';
 import { addAudioEffect, getAudioContext } from '@/providers/audio-output';
 import { createPlugin } from '@/utils';
 
-import { loudnessGain, type LoudnessMode } from './gain';
+import { loudnessGain, type LoudnessMode, siteTarget } from './gain';
 
 import type { MusicPlayer } from '@/types/music-player';
 
-export type LoudnessConfig = { enabled: boolean; mode: LoudnessMode };
+export type LoudnessConfig = {
+  enabled: boolean;
+  mode: LoudnessMode;
+  // In LUFS and dB, for `even`
+  target: number;
+  mostBoost: number;
+  // Not the site's compressed copy of the sound, which it calls stable volume
+  noDrc: boolean;
+};
 
-let mode: LoudnessMode = 'original';
+let config: LoudnessConfig | undefined;
 let api: MusicPlayer | undefined;
 let gain: GainNode | undefined;
 let remove: (() => void) | undefined;
 
 const apply = (): void => {
-  if (!gain) return;
+  if (!gain || !config) return;
   const { loudnessDb } =
     api?.getPlayerResponse()?.playerConfig?.audioConfig ?? {};
   gain.gain.setTargetAtTime(
-    loudnessGain(mode, loudnessDb),
+    loudnessGain(config.mode, loudnessDb, config.target, config.mostBoost),
     gain.context.currentTime,
     0.05,
+  );
+};
+
+// The player's own setting, in the form it saves it. It reads it for each song.
+const drcSetting = '\u0079\u0074-player-drc-pref';
+// What the listener had chosen before
+const drcBefore = 'rien-drc-before';
+const applyDrc = (off: boolean) => {
+  const before = localStorage.getItem(drcBefore);
+  if (!off) {
+    if (before) localStorage.setItem(drcSetting, before);
+    else localStorage.removeItem(drcSetting);
+    localStorage.removeItem(drcBefore);
+    return;
+  }
+  if (before === null) {
+    localStorage.setItem(drcBefore, localStorage.getItem(drcSetting) ?? '');
+  }
+  const creation = Date.now();
+  localStorage.setItem(
+    drcSetting,
+    JSON.stringify({
+      data: '0',
+      expiration: creation + 365 * 24 * 60 * 60 * 1000,
+      creation,
+    }),
   );
 };
 
@@ -29,24 +63,59 @@ export default createPlugin({
   description: () => t('plugins.loudness.description'),
   restartNeeded: false,
   // oxlint-disable-next-line typescript/no-unnecessary-type-assertion -- the cast sets the config type that createPlugin infers
-  config: { enabled: false, mode: 'original' } as LoudnessConfig,
+  config: {
+    enabled: false,
+    mode: 'original',
+    target: siteTarget,
+    mostBoost: 12,
+    noDrc: false,
+  } as LoudnessConfig,
   menu: async ({ getConfig, setConfig }) => {
-    const config = await getConfig();
-    return (['original', 'even'] as const).map((choice) => ({
-      label: t(`plugins.loudness.menu.${choice}`),
-      type: 'radio',
-      checked: config.mode === choice,
-      click() {
-        setConfig({ mode: choice });
+    const saved = await getConfig();
+    const choices = (
+      key: 'target' | 'mostBoost',
+      values: number[],
+      unit: string,
+    ) => ({
+      label: t(`plugins.loudness.menu.${key}`),
+      submenu: values.map((value) => ({
+        label: `${value} ${unit}`,
+        type: 'radio' as const,
+        checked: saved[key] === value,
+        click() {
+          setConfig({ [key]: value });
+        },
+      })),
+    });
+    return [
+      ...(['original', 'even'] as const).map((choice) => ({
+        label: t(`plugins.loudness.menu.${choice}`),
+        type: 'radio' as const,
+        checked: saved.mode === choice,
+        click() {
+          setConfig({ mode: choice });
+        },
+      })),
+      { type: 'separator' },
+      choices('target', [siteTarget, -9, -11, -14, -18], 'LUFS'),
+      choices('mostBoost', [3, 6, 9, 12], 'dB'),
+      {
+        label: t('plugins.loudness.menu.noDrc'),
+        type: 'checkbox',
+        checked: saved.noDrc,
+        click({ checked }) {
+          setConfig({ noDrc: checked });
+        },
       },
-    }));
+    ];
   },
   renderer: {
     async onPlayerApiReady(player: MusicPlayer, { getConfig }) {
       const context = getAudioContext();
       if (!context) return;
       api = player;
-      mode = (await getConfig()).mode;
+      config = await getConfig();
+      if (config.noDrc) applyDrc(true);
       gain = context.createGain();
       // Keeps a raised song's peaks from clipping
       const limiter = context.createDynamicsCompressor();
@@ -59,11 +128,15 @@ export default createPlugin({
       document.addEventListener('videodatachange', apply);
       apply();
     },
-    onConfigChange(config) {
-      mode = config.mode;
+    onConfigChange(newConfig) {
+      if (config && config.noDrc !== newConfig.noDrc) {
+        applyDrc(newConfig.noDrc);
+      }
+      config = newConfig;
       apply();
     },
     stop() {
+      if (config?.noDrc) applyDrc(false);
       document.removeEventListener('videodatachange', apply);
       remove?.();
       remove = undefined;
