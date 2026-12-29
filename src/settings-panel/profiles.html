@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src file:; style-src file:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Profiles</title>
+    <link rel="stylesheet" href="editor-window.css" />
+    <link rel="stylesheet" href="profiles.css" />
+  </head>
+
+  <body>
+    <main id="browse" hidden>
+      <header class="bar">
+        <h1 id="title" class="grow"></h1>
+        <button type="button" id="new" class="primary"></button>
+      </header>
+      <p id="intro"></p>
+      <ul id="list" aria-labelledby="title"></ul>
+    </main>
+    <form id="edit" aria-labelledby="heading" autocomplete="off" hidden>
+      <h1 id="heading"></h1>
+      <div>
+        <label id="name-label" for="name"></label>
+        <input id="name" maxlength="48" spellcheck="false" required />
+      </div>
+      <div id="proxy-field">
+        <label id="proxy-label" for="proxy"></label>
+        <input
+          type="password"
+          id="proxy"
+          autocomplete="new-password"
+          spellcheck="false"
+          placeholder="socks5://host:port"
+          aria-describedby="help"
+        />
+        <p id="help"></p>
+      </div>
+      <div class="bar">
+        <button type="button" id="cancel"></button>
+        <button type="submit" id="save" class="primary"></button>
+      </div>
+    </form>
+    <p id="status" role="alert"></p>
+    <script type="module" src="profiles.js"></script>
+  </body>
+</html>

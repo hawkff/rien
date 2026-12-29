@@ -21,6 +21,11 @@ import { pluginSections, sectionOf } from './menu-sections';
 import { relaunch, restart } from './providers/app-controls';
 import { openCookieEditor } from './providers/cookie-editor';
 import { startingPages } from './providers/extracted-data';
+import {
+  allowProfiles,
+  canReleaseProfileLock,
+  openProfiles,
+} from './providers/profiles';
 import promptOptions from './providers/prompt-options';
 import {
   applyProxy,
@@ -42,6 +47,7 @@ import {
   GUEST_SWITCH,
   guestArgs,
 } from './utils/guest-profile';
+import { isNamedProfile } from './utils/profiles';
 
 import packageJson from '../package.json';
 
@@ -79,6 +85,8 @@ export const mainMenuTemplate = async (
 ): Promise<MenuTemplate> => {
   const innerRefreshMenu = () => refreshMenu(win);
   const { navigationHistory } = win.webContents;
+  const guest = app.commandLine.hasSwitch(GUEST_SWITCH);
+  const primary = !guest && !isNamedProfile(app.getPath('userData'));
   await loadAllMenuPlugins(win);
 
   const allPluginsStubs = await allPlugins();
@@ -144,6 +152,14 @@ export const mainMenuTemplate = async (
     {
       label: t('main.menu.options.label'),
       submenu: [
+        {
+          label: t('main.dialog.profiles.menu'),
+          visible: allowProfiles(),
+          enabled: app.hasSingleInstanceLock(),
+          click() {
+            openProfiles(win, innerRefreshMenu);
+          },
+        },
         {
           label: t('main.menu.settings-panel.label'),
           submenu: settingsPanelMenu(win),
@@ -346,15 +362,17 @@ export const mainMenuTemplate = async (
           label: t('main.menu.options.submenu.single-instance-lock'),
           type: 'checkbox',
           checked: app.hasSingleInstanceLock(),
-          // A guest holds the account's lock, which keeps its profile from
-          // being removed by an account start.
-          enabled: !app.commandLine.hasSwitch(GUEST_SWITCH),
+          // Opening a profile must focus its window, not start a second writer.
+          enabled:
+            !guest && (!app.hasSingleInstanceLock() || canReleaseProfileLock()),
           click(item: MenuItem) {
+            if (guest) return;
             if (!item.checked && app.hasSingleInstanceLock()) {
-              app.releaseSingleInstanceLock();
+              if (canReleaseProfileLock()) app.releaseSingleInstanceLock();
             } else if (item.checked && !app.hasSingleInstanceLock()) {
               app.requestSingleInstanceLock();
             }
+            innerRefreshMenu();
           },
         },
         {
@@ -389,7 +407,7 @@ export const mainMenuTemplate = async (
               },
             ]
           : []) satisfies Electron.MenuItemConstructorOptions[]),
-        ...((is.windows() || is.macOS()
+        ...((primary && (is.windows() || is.macOS())
           ? // Only works on Win/Mac
             // https://www.electronjs.org/docs/api/app#appsetloginitemsettingssettings-macos-windows
             [
@@ -697,7 +715,7 @@ export const mainMenuTemplate = async (
             openCookieEditor(win);
           },
         },
-        app.commandLine.hasSwitch(GUEST_SWITCH)
+        guest
           ? {
               label: t('main.menu.navigation.submenu.guest.back'),
               toolTip: t('main.menu.navigation.submenu.guest.back-tooltip'),

@@ -1,0 +1,85 @@
+#browse,
+#edit {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+#list {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+
+li + li {
+  border-top: 1px solid var(--line);
+}
+
+li:hover,
+li:focus-within {
+  background: var(--panel);
+}
+
+bdi {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+small {
+  display: block;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+small.current {
+  color: var(--accent);
+}
+
+#edit {
+  overflow: auto;
+  padding: 3px;
+}
+
+input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+
+#help {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+#edit .bar {
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+#status {
+  min-height: 0;
+  color: var(--bad);
+}

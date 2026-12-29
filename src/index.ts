@@ -41,6 +41,7 @@ import { fileExists, injectCSS, injectCSSAsFile } from '@/plugins/utils/main';
 import { restart, setupAppControls } from '@/providers/app-controls';
 import { openCookieEditor, setupCookieEditor } from '@/providers/cookie-editor';
 import { HEADLESS, isHeadless, setupHeadless } from '@/providers/headless';
+import { profileTitle, setupProfiles } from '@/providers/profiles';
 import {
   APP_PROTOCOL,
   handleProtocol,
@@ -68,6 +69,7 @@ import {
   guestTitle,
   removeGuestProfiles,
 } from '@/utils/guest-profile';
+import { isNamedProfile, openProfileSwitch } from '@/utils/profiles';
 
 import type { PluginConfig } from '@/types/plugins';
 
@@ -540,7 +542,10 @@ async function createMainWindow() {
   });
 
   win.once('ready-to-show', () => {
-    if (config.get('options.appVisible')) {
+    if (
+      config.get('options.appVisible') ||
+      app.commandLine.hasSwitch(openProfileSwitch)
+    ) {
       win.show();
     }
   });
@@ -668,15 +673,18 @@ app.once('browser-window-created', (_event, win) => {
           customWindowTitle ||
             (pageTitle === APPLICATION_NAME ? '' : pageTitle),
         )
-      : (customWindowTitle ?? pageTitle);
+      : profileTitle(customWindowTitle || pageTitle);
 
-  if (guestOf) win.setTitle(windowTitle(''));
-  if (customWindowTitle || guestOf) {
-    win.on('page-title-updated', (event, pageTitle) => {
+  setupProfiles(() => win.setTitle(windowTitle(win.webContents.getTitle())));
+  const initialTitle = windowTitle('');
+  if (initialTitle) win.setTitle(initialTitle);
+  win.on('page-title-updated', (event, pageTitle) => {
+    const title = windowTitle(pageTitle);
+    if (title !== pageTitle) {
       event.preventDefault();
-      win.setTitle(windowTitle(pageTitle));
-    });
-  }
+      win.setTitle(title);
+    }
+  });
 });
 
 app.on('window-all-closed', () => {
@@ -870,10 +878,12 @@ app.whenReady().then(async () => {
     mainWindow.focus();
   });
 
-  // Autostart at login
-  app.setLoginItemSettings({
-    openAtLogin: config.get('options.startAtLogin'),
-  });
+  // Login items belong to the app, not to the last profile opened.
+  if (!guestOf && !isNamedProfile(ownProfile)) {
+    app.setLoginItemSettings({
+      openAtLogin: config.get('options.startAtLogin'),
+    });
+  }
 
   if (config.get('options.hideMenu') && !config.get('options.hideMenuWarned')) {
     dialog.showMessageBox(mainWindow, {
