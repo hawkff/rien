@@ -213,6 +213,13 @@ export const menu = async (
       presets: [-1000, -500, -200, 0, 200, 500, 1000],
       set: (offsetMs) => ctx.setConfig({ offsetMs }),
     }),
+    {
+      label: t('plugins.synced-lyrics.menu.output-timing.label'),
+      enabled: config.enabled,
+      click() {
+        ctx.window.webContents.send('synced-lyrics:adjust-output');
+      },
+    },
     sliderItem(t('plugins.synced-lyrics.menu.text-size.label'), {
       value: Math.round(config.textSize * 100),
       min: 50,

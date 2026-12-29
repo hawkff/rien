@@ -1,0 +1,23 @@
+.rien-sponsor-undo {
+  position: fixed;
+  inset-inline-start: 16px;
+  bottom: calc(var(--ytmusic-player-bar-height, 72px) + 16px);
+  z-index: 2100;
+  border: 0;
+  border-radius: 20px;
+  padding: 12px 18px;
+  font:
+    500 14px Roboto,
+    sans-serif;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 2px 8px #0006;
+  cursor: pointer;
+}
+.rien-sponsor-undo:hover {
+  background: #eee;
+}
+.rien-sponsor-undo:focus-visible {
+  outline: 3px solid #3ea6ff;
+  outline-offset: 2px;
+}

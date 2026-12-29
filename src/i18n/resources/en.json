@@ -806,7 +806,12 @@
         "plays": "After this many plays",
         "mostSongs": "Keep at most this many",
         "days": "Remove after days without a play",
-        "never": "Never"
+        "never": "Never",
+        "pins": "Pin downloaded songs",
+        "pins-hint": "Pinned songs count toward the limit, but automatic cleanup never removes them. Uncheck a song to unpin it.",
+        "empty": "No songs downloaded here yet",
+        "read-error": "Could not read the download history.",
+        "pin-error": "Could not save this pin change. Check the download history and try again."
       }
     },
     "equalizer": {
@@ -1299,16 +1304,32 @@
       }
     },
     "sponsorblock": {
-      "description": "Automatically Skips non-music parts like intro/outro or parts of music videos where the song isn't playing",
-      "name": "SponsorBlock"
+      "description": "Skips non-music sections such as intros and outros. Use Undo skip within 10 seconds to hear the section once.",
+      "name": "SponsorBlock",
+      "undo": "Undo skip"
     },
     "stay-on-dislike": {
       "name": "Stay on Dislike",
       "description": "Keeps playing a song that you dislike, instead of going to the next one"
     },
+    "subscriptions-feed": {
+      "name": "Subscriptions feed",
+      "description": "Open the feed in the top bar to see recent uploads from artists you follow, newest first. Requires sign-in.",
+      "refresh": "Refresh",
+      "more": "Show more",
+      "sign-in": "Sign in to see artists you follow.",
+      "loading": "Loading subscriptions…",
+      "progress": "Checking artists: {{done}} of {{total}}",
+      "partial_one": "Could not load one artist feed. Try refreshing.",
+      "partial_other": "Could not load {{count}} artist feeds. Try refreshing.",
+      "latest": "Latest uploads from artists you follow",
+      "empty": "No recent uploads from artists you follow.",
+      "error": "Could not load subscriptions. Try refreshing."
+    },
     "synced-lyrics": {
       "description": "Shows lyrics in time with the song, from the site, LRCLib and Genius, and word by word from more services if you turn that on",
       "errors": {
+        "rate-limit": "LRCLib is limiting requests. Try again after {{time}}.",
         "fetch": "⚠️\tAn error occurred while fetching the lyrics.\n\tPlease try again later.",
         "not-found": "⚠️ No lyrics found for this song."
       },
@@ -1395,6 +1416,11 @@
           "label": "Translate lyrics to",
           "tooltip": "Google gets the lyrics while you look at them",
           "none": "Don't translate"
+        },
+        "output-timing": {
+          "label": "Adjust timing for this audio output",
+          "prompt": "Add to Timing for this output, in milliseconds (−2000 to 2000). Use a positive number if lyrics appear late, or 0 to use Timing alone.",
+          "unavailable": "Rien can’t identify this audio output. Lyrics use the Timing setting."
         },
         "offset": {
           "label": "Timing",
@@ -1511,13 +1537,18 @@
     },
     "view-count": {
       "name": "View Count",
-      "description": "Shows the song's views in the player bar",
-      "views": "{{views}} views"
+      "description": "Shows the view count and optional upload date in the player bar",
+      "views": "{{views}} views",
+      "date": "Upload date",
+      "off": "Off",
+      "relative": "Time ago",
+      "exact": "Exact date"
     },
     "visualizer": {
       "description": "Adds a visualizer to the player",
       "menu": {
-        "visualizer-type": "Visualizer Type"
+        "visualizer-type": "Visualizer Type",
+        "spectrogram": "Spectrogram"
       },
       "name": "Visualizer"
     }

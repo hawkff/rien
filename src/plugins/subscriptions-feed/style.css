@@ -1,0 +1,113 @@
+.rien-feed-button,
+.rien-feed button {
+  background: none;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+
+  &:hover {
+    background: rgb(255 255 255 / 10%);
+  }
+  &:focus-visible {
+    outline: 2px solid #3ea6ff;
+    outline-offset: -2px;
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+.rien-feed-button {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ytmusic-text-primary, #fff);
+}
+.rien-feed {
+  position: fixed;
+  inset: 72px 12px auto auto;
+  box-sizing: border-box;
+  width: min(460px, 100vw - 24px);
+  margin: 0;
+  border: 1px solid #383838;
+  border-radius: 16px;
+  padding: 12px;
+  background: #101010;
+  color: #fff;
+  color-scheme: dark;
+  font:
+    14px/1.4 Roboto,
+    sans-serif;
+  max-height: calc(100dvh - 90px);
+
+  & header,
+  & .release {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  & header {
+    justify-content: space-between;
+    padding-inline: 8px;
+  }
+  & h2 {
+    font-size: 18px;
+    margin: 0;
+  }
+  & p {
+    margin: 4px 8px 8px;
+    color: #bbb;
+  }
+  & button {
+    border-radius: 8px;
+    padding: 8px;
+  }
+  & header button,
+  & .more {
+    background: rgb(255 255 255 / 8%);
+    padding-inline: 12px;
+  }
+  & .releases {
+    max-height: min(60dvh, 590px);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  & .release,
+  & .more {
+    width: 100%;
+  }
+  & .release {
+    text-align: start;
+  }
+  & .release > span {
+    min-width: 0;
+    flex: 1;
+  }
+  & img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  & b,
+  & span {
+    display: block;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  & b {
+    font-weight: 500;
+  }
+  & span span,
+  & time {
+    color: #bbb;
+    font-size: 13px;
+  }
+}

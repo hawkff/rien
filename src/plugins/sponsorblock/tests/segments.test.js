@@ -35,6 +35,28 @@ test('Segment sorting', () => {
   ]);
 });
 
+test('Invalid endpoints cannot extend a skip or become an undo target', () => {
+  expect(
+    sortSegments([
+      [-1, 4],
+      [2, 6],
+      [3, Infinity],
+      ['3', 7],
+      [9, 8],
+    ]),
+  ).toEqual([[2, 6]]);
+});
+
+test('Returning to a song drops its earlier request, not just other IDs', async () => {
+  const delivered = [];
+  const onVideo = latestSegments(
+    (id) => Promise.resolve([[0, id === 'first' ? 5 : 10]]),
+    (segments, id) => delivered.push({ id, segments }),
+  );
+  await Promise.all([onVideo('first'), onVideo('second'), onVideo('first')]);
+  expect(delivered).toEqual([{ id: 'first', segments: [[0, 5]] }]);
+});
+
 test('A late answer for an earlier video is dropped', async () => {
   const delivered = [];
   const onVideo = latestSegments(

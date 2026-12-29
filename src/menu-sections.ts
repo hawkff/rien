@@ -56,6 +56,7 @@ export const pluginSections = {
     'open-music-links',
     'playlist-tags',
     'song-links',
+    'subscriptions-feed',
   ],
   app: [
     'in-app-menu',

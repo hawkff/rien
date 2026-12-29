@@ -1,13 +1,22 @@
 import { t } from '@/i18n';
+import { getReadyAudio } from '@/providers/audio-output';
 import { createPlugin } from '@/utils';
 
 import emptyStyle from './empty-player.css?inline';
 import {
   ButterchurnVisualizer as butterchurn,
+  createSpectrogram,
   VudioVisualizer as vudio,
   WaveVisualizer as wave,
 } from './visualizers';
 import { type Visualizer } from './visualizers/visualizer';
+
+const visualizerTypes = [
+  'butterchurn',
+  'vudio',
+  'wave',
+  'spectrogram',
+] as const;
 
 type WaveColor = {
   gradient: string[];
@@ -16,7 +25,7 @@ type WaveColor = {
 
 export type VisualizerPluginConfig = {
   enabled: boolean;
-  type: 'butterchurn' | 'vudio' | 'wave';
+  type: (typeof visualizerTypes)[number];
   butterchurn: {
     preset: string;
     blendTimeInSeconds: number;
@@ -57,11 +66,67 @@ export type VisualizerPluginConfig = {
   };
 };
 
-type RenderProps = {
-  visualizerInstance: Visualizer | null;
-  audioContext: AudioContext | null;
-  audioSource: MediaElementAudioSourceNode | null;
-  observer: ResizeObserver | null;
+let current: VisualizerPluginConfig | undefined;
+let cleanup: (() => void) | undefined;
+
+const createVisualizer = () => {
+  cleanup?.();
+  cleanup = undefined;
+  if (!current?.enabled) return;
+
+  const video = document.querySelector<
+    HTMLVideoElement & { captureStream(): MediaStream }
+  >('video');
+  const container = document.querySelector<HTMLElement>('#player');
+  if (!video || !container) return;
+
+  // A canvas cannot switch between WebGL and 2D contexts.
+  const canvas = document.createElement('canvas');
+  canvas.id = 'visualizer';
+  canvas.setAttribute('aria-hidden', 'true');
+  let instance: Pick<Visualizer, 'resize' | 'destroy'>;
+  let stream: MediaStream | undefined;
+  if (current.type === 'spectrogram') {
+    const spectrogram = createSpectrogram(video, canvas);
+    if (!spectrogram) return;
+    instance = spectrogram;
+  } else {
+    const audio = getReadyAudio();
+    if (!audio) return;
+    const { audioContext, audioSource } = audio;
+    const gainNode = audioContext.createGain();
+    gainNode.gain.value = 1.25;
+    stream = video.captureStream();
+    audioSource.connect(gainNode);
+    let VisualizerType: typeof vudio | typeof wave | typeof butterchurn = vudio;
+    if (current.type === 'wave') VisualizerType = wave;
+    else if (current.type === 'butterchurn') VisualizerType = butterchurn;
+    instance = new VisualizerType(
+      audioContext,
+      audioSource,
+      canvas,
+      gainNode,
+      stream,
+      current,
+    );
+  }
+  container.prepend(canvas);
+
+  const resize = () => {
+    const { clientWidth: width, clientHeight: height } = container;
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    instance.resize(width, height);
+  };
+  const observer = new ResizeObserver(resize);
+  observer.observe(container);
+  resize();
+  cleanup = () => {
+    observer.disconnect();
+    instance.destroy();
+    stream?.getTracks().forEach((track) => track.stop());
+    canvas.remove();
+  };
 };
 
 export default createPlugin({
@@ -137,13 +202,15 @@ export default createPlugin({
   stylesheets: [emptyStyle],
   menu: async ({ getConfig, setConfig }) => {
     const config = await getConfig();
-    const visualizerTypes = ['butterchurn', 'vudio', 'wave'] as const; // For bundling
 
     return [
       {
         label: t('plugins.visualizer.menu.visualizer-type'),
         submenu: visualizerTypes.map((visualizerType) => ({
-          label: visualizerType,
+          label:
+            visualizerType === 'spectrogram'
+              ? t('plugins.visualizer.menu.spectrogram')
+              : visualizerType,
           type: 'radio',
           checked: config.type === visualizerType,
           click() {
@@ -155,95 +222,22 @@ export default createPlugin({
   },
 
   renderer: {
-    // oxlint-disable-next-line typescript/no-unnecessary-type-assertion -- the cast sets the type of this.props
-    props: {
-      visualizerInstance: null,
-      audioContext: null,
-      audioSource: null,
-      observer: null,
-    } as RenderProps,
-
-    createVisualizer(
-      this: { props: RenderProps },
-      config: VisualizerPluginConfig,
-    ) {
-      this.props.visualizerInstance?.destroy();
-      this.props.visualizerInstance = null;
-
-      if (!this.props.audioContext || !this.props.audioSource) return;
-      if (!config.enabled) return;
-
-      const video = document.querySelector<
-        HTMLVideoElement & { captureStream(): MediaStream }
-      >('video');
-      if (!video) {
-        return;
-      }
-
-      const visualizerContainer =
-        document.querySelector<HTMLElement>('#player');
-      if (!visualizerContainer) {
-        return;
-      }
-
-      let canvas = document.querySelector<HTMLCanvasElement>('#visualizer');
-      if (!canvas) {
-        canvas = document.createElement('canvas');
-        canvas.id = 'visualizer';
-        visualizerContainer?.prepend(canvas);
-      }
-
-      const gainNode = this.props.audioContext.createGain();
-      gainNode.gain.value = 1.25;
-      this.props.audioSource.connect(gainNode);
-
-      let visualizerType: {
-        new (...args: ConstructorParameters<typeof vudio>): Visualizer;
-      } = vudio;
-      if (config.type === 'wave') {
-        visualizerType = wave;
-      } else if (config.type === 'butterchurn') {
-        visualizerType = butterchurn;
-      }
-      this.props.visualizerInstance = new visualizerType(
-        this.props.audioContext,
-        this.props.audioSource,
-        canvas,
-        gainNode,
-        video.captureStream(),
-        config,
-      );
-
-      const resizeVisualizer = () => {
-        if (canvas && visualizerContainer) {
-          const { width, height } =
-            window.getComputedStyle(visualizerContainer);
-          canvas.width = Math.ceil(parseFloat(width));
-          canvas.height = Math.ceil(parseFloat(height));
-        }
-        this.props.visualizerInstance?.resize(canvas.width, canvas.height);
-      };
-      resizeVisualizer();
-
-      this.props.observer?.disconnect();
-      this.props.observer = new ResizeObserver(resizeVisualizer);
-      this.props.observer.observe(visualizerContainer);
+    async start({ getConfig }) {
+      current = await getConfig();
     },
-
-    onConfigChange(newConfig) {
-      this.createVisualizer(newConfig);
+    onPlayerApiReady() {
+      document.addEventListener('peard:audio-can-play', createVisualizer);
+      createVisualizer();
     },
-
-    onPlayerApiReady(_, { getConfig }) {
-      document.addEventListener(
-        'peard:audio-can-play',
-        async (e) => {
-          this.props.audioContext = e.detail.audioContext;
-          this.props.audioSource = e.detail.audioSource;
-          this.createVisualizer(await getConfig());
-        },
-        { passive: true },
-      );
+    onConfigChange(config) {
+      current = config;
+      createVisualizer();
+    },
+    stop() {
+      document.removeEventListener('peard:audio-can-play', createVisualizer);
+      current = undefined;
+      cleanup?.();
+      cleanup = undefined;
     },
   },
 });

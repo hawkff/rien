@@ -2,7 +2,15 @@
 import type { Segment } from './types';
 
 export const sortSegments = (segments: Segment[]) => {
-  segments.sort((segment1, segment2) =>
+  const valid = segments.filter(
+    (segment) =>
+      Array.isArray(segment) &&
+      Number.isFinite(segment[0]) &&
+      Number.isFinite(segment[1]) &&
+      segment[0] >= 0 &&
+      segment[0] < segment[1],
+  );
+  valid.sort((segment1, segment2) =>
     segment1[0] === segment2[0]
       ? segment1[1] - segment2[1]
       : segment1[0] - segment2[0],
@@ -11,7 +19,7 @@ export const sortSegments = (segments: Segment[]) => {
   const compiledSegments: Segment[] = [];
   let currentSegment: Segment | undefined;
 
-  for (const segment of segments) {
+  for (const segment of valid) {
     if (!currentSegment) {
       currentSegment = segment;
       continue;
@@ -39,18 +47,16 @@ export const sortSegments = (segments: Segment[]) => {
 // asked for last reuses its answer; a failed answer is asked for again.
 export const latestSegments = (
   load: (videoId: string) => Promise<Segment[]>,
-  deliver: (segments: Segment[]) => void,
+  deliver: (segments: Segment[], videoId: string) => void,
 ) => {
-  let latestVideoId: string | undefined;
   let asked: { videoId: string; answer: Promise<Segment[]> } | undefined;
   return async (videoId: string) => {
-    latestVideoId = videoId;
     if (asked?.videoId !== videoId) asked = { videoId, answer: load(videoId) };
     const request = asked;
-    const segments = await request.answer.catch(() => {
-      if (asked === request) asked = undefined;
-      return [];
-    });
-    if (videoId === latestVideoId) deliver(segments);
+    const segments = await request.answer.catch(() => undefined);
+    // Going back to the same song starts a new request with the same ID.
+    if (asked !== request) return;
+    if (!segments) asked = undefined;
+    deliver(segments ?? [], videoId);
   };
 };

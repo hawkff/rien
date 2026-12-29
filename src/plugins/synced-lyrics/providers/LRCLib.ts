@@ -5,9 +5,52 @@ import { config } from '../renderer/signals';
 
 import type { LyricProvider, LyricResult, SearchSongInfo } from '../types';
 
+export class RateLimitError extends Error {
+  readonly retryAt: number;
+
+  constructor(retryAt: number) {
+    super('HTTP 429');
+    this.retryAt = retryAt;
+  }
+}
+
+const retryTime = (header: string | null) => {
+  const now = Date.now();
+  const value = header?.trim() ?? '';
+  if (/^\d+$/.test(value)) {
+    const time = now + Number(value) * 1000;
+    if (Number.isFinite(new Date(time).getTime())) return time;
+  }
+  // Date.parse also accepts numbers like "-1" as dates.
+  const date = value.includes(':') ? Date.parse(value) : NaN;
+  return Number.isFinite(date) ? date : now + 60_000;
+};
+
 export class LRCLib implements LyricProvider {
   name = 'LRCLib';
   baseUrl = 'https://lrclib.net';
+  private retryAt = 0;
+
+  private async request(query: URLSearchParams) {
+    if (Date.now() < this.retryAt) throw new RateLimitError(this.retryAt);
+    const url = `${this.baseUrl}/api/search?${query.toString()}`;
+    const response = await fetch(url);
+    if (response.status === 429) {
+      this.retryAt = Math.max(
+        this.retryAt,
+        retryTime(response.headers.get('Retry-After')),
+      );
+      throw new RateLimitError(this.retryAt);
+    }
+    if (!response.ok) {
+      throw new Error(`bad HTTPStatus(${response.statusText})`);
+    }
+    const data = (await response.json()) as LRCLIBSearchResponse;
+    if (!Array.isArray(data)) {
+      throw new Error(`Expected an array, instead got ${typeof data}`);
+    }
+    return data;
+  }
 
   async search({
     title,
@@ -17,62 +60,17 @@ export class LRCLib implements LyricProvider {
     songDuration,
     tags,
   }: SearchSongInfo): Promise<LyricResult | null> {
-    let query = new URLSearchParams({
+    const query = new URLSearchParams({
       artist_name: artist,
       track_name: title,
     });
+    if (album) query.set('album_name', album);
 
-    query.set('album_name', album!);
-    if (query.get('album_name') === 'undefined') {
-      query.delete('album_name');
-    }
-
-    let url = `${this.baseUrl}/api/search?${query.toString()}`;
-    let response = await fetch(url);
-
-    if (!response.ok) {
-      throw new Error(`bad HTTPStatus(${response.statusText})`);
-    }
-
-    let data = (await response.json()) as LRCLIBSearchResponse;
-    if (!data || !Array.isArray(data)) {
-      throw new Error(`Expected an array, instead got ${typeof data}`);
-    }
-
-    if (data.length === 0) {
-      if (!config()?.showLyricsEvenIfInexact) {
-        return null;
-      }
-
-      // Try to search with the alternative title (original language)
-      const trackName = alternativeTitle || title;
-      query = new URLSearchParams({ q: `${trackName}` });
-      url = `${this.baseUrl}/api/search?${query.toString()}`;
-
-      response = await fetch(url);
-      if (!response.ok) {
-        throw new Error(`bad HTTPStatus(${response.statusText})`);
-      }
-
-      data = (await response.json()) as LRCLIBSearchResponse;
-      if (!Array.isArray(data)) {
-        throw new Error(`Expected an array, instead got ${typeof data}`);
-      }
-
-      // If still no results, try with the original title as fallback
-      if (data.length === 0 && alternativeTitle) {
-        query = new URLSearchParams({ q: title });
-        url = `${this.baseUrl}/api/search?${query.toString()}`;
-
-        response = await fetch(url);
-        if (!response.ok) {
-          throw new Error(`bad HTTPStatus(${response.statusText})`);
-        }
-
-        data = (await response.json()) as LRCLIBSearchResponse;
-        if (!Array.isArray(data)) {
-          throw new Error(`Expected an array, instead got ${typeof data}`);
-        }
+    let data = await this.request(query);
+    if (!data.length && config()?.showLyricsEvenIfInexact) {
+      for (const q of new Set([alternativeTitle || title, title])) {
+        data = await this.request(new URLSearchParams({ q }));
+        if (data.length) break;
       }
     }
 

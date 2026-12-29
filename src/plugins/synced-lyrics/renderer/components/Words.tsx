@@ -1,6 +1,6 @@
 import { createEffect, For, onCleanup } from 'solid-js';
 
-import { config } from '../signals';
+import { config, timing } from '../signals';
 
 import type { TimedWord } from '../../types';
 
@@ -18,7 +18,7 @@ export const Words = (props: WordsProps) => {
   createEffect(() => {
     const { words } = props;
     if (!props.current) return;
-    const offset = config()?.offsetMs ?? 0;
+    const offset = timing();
     const video = document.querySelector('video');
     if (!video) return;
     let frame = 0;

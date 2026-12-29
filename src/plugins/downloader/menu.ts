@@ -6,7 +6,7 @@ import { t } from '@/i18n';
 import promptOptions from '@/providers/prompt-options';
 
 import { type DownloaderPluginConfig, defaultConfig } from './index';
-import { downloadPlaylist } from './main';
+import { downloadPlaylist, oftenHistory } from './main';
 import { getFolder } from './main/utils';
 import { DefaultPresetList, presetName } from './types';
 
@@ -14,10 +14,48 @@ import type { OftenConfig } from './main/often';
 import type { MenuTemplate } from '@/menu';
 import type { MenuContext } from '@/types/contexts';
 
-export const onMenu = async ({
-  getConfig,
-  setConfig,
+const pinMenu = async ({
+  refresh,
+  window,
 }: MenuContext<DownloaderPluginConfig>): Promise<MenuTemplate> => {
+  const history = oftenHistory(refresh);
+  const songs = await history.read().catch(() => undefined);
+  if (!songs) {
+    const label = t('plugins.downloader.often.read-error');
+    return [{ label, enabled: false }];
+  }
+  const pins: MenuTemplate = [];
+  for (const [id, { file, pinned, title }] of Object.entries(songs)) {
+    if (!file) continue;
+    // The panel checks the label on click. Two downloads can share a title.
+    const name = title.replace(/\p{Cc}/gu, ' ').trim();
+    pins.push({
+      label: name ? `${name} (${id})` : id,
+      type: 'checkbox',
+      checked: pinned ?? false,
+      async click({ checked }) {
+        try {
+          await history.setPinned(id, file, checked);
+        } catch {
+          await dialog.showMessageBox(window, {
+            type: 'error',
+            message: t('plugins.downloader.often.pin-error'),
+          });
+        }
+        if (!window.isDestroyed()) await refresh();
+      },
+    });
+  }
+  if (!pins.length) {
+    pins.push({ label: t('plugins.downloader.often.empty'), enabled: false });
+  }
+  return pins;
+};
+
+export const onMenu = async (
+  context: MenuContext<DownloaderPluginConfig>,
+): Promise<MenuTemplate> => {
+  const { getConfig, setConfig } = context;
   const config = await getConfig();
 
   const often = { ...defaultConfig.often!, ...config.often };
@@ -54,6 +92,11 @@ export const onMenu = async ({
         choices('plays', [2, 3, 5, 10]),
         choices('mostSongs', [25, 50, 100, 250, 500]),
         choices('days', [7, 14, 30, 60, 0]),
+        {
+          label: t('plugins.downloader.often.pins'),
+          toolTip: t('plugins.downloader.often.pins-hint'),
+          submenu: await pinMenu(context),
+        },
       ],
     },
     {

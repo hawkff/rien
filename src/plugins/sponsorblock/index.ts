@@ -5,15 +5,18 @@ import { t } from '@/i18n';
 import { createPlugin } from '@/utils';
 
 import { latestSegments, sortSegments } from './segments';
+import { createSkips } from './skips';
+import style from './style.css?inline';
 
-import type { Segment, SkipSegment } from './types';
+import type { SkipSegment } from './types';
 import type { GetPlayerResponse } from '@/types/get-player-response';
-let currentSegments: Segment[] = [];
+import type { MusicPlayer } from '@/types/music-player';
 
 export default createPlugin({
   name: () => t('plugins.sponsorblock.name'),
   description: () => t('plugins.sponsorblock.description'),
   restartNeeded: true,
+  stylesheets: [style],
   config: {
     enabled: false,
     apiURL: 'https://sponsor.ajay.app',
@@ -32,7 +35,7 @@ export default createPlugin({
       categories: string[],
       videoId: string,
     ) => {
-      const sponsorBlockURL = `${apiURL}/api/skipSegments?videoID=${videoId}&categories=${JSON.stringify(
+      const sponsorBlockURL = `${apiURL}/api/skipSegments?videoID=${encodeURIComponent(videoId)}&categories=${JSON.stringify(
         categories,
       )}`;
       // Through the app's network, so the request takes the app's proxy
@@ -69,50 +72,25 @@ export default createPlugin({
 
     const onVideo = latestSegments(
       (videoId) => fetchSegments(apiURL, categories, videoId),
-      (segments) => ipc.send('sponsorblock-skip', segments),
+      (segments, videoId) => ipc.send('sponsorblock-skip', videoId, segments),
     );
-    ipc.on('peard:video-src-changed', (data: GetPlayerResponse) =>
-      onVideo(data?.videoDetails?.videoId),
-    );
+    ipc.on('peard:video-src-changed', (data: GetPlayerResponse) => {
+      const videoId = data?.videoDetails?.videoId;
+      if (videoId) onVideo(videoId);
+    });
   },
   renderer: {
-    timeUpdateListener: (e: Event) => {
-      if (e.target instanceof HTMLVideoElement) {
-        const target = e.target;
-
-        for (const segment of currentSegments) {
-          if (
-            target.currentTime >= segment[0] &&
-            target.currentTime < segment[1]
-          ) {
-            target.currentTime = segment[1];
-            if (window.electronIs.dev()) {
-              console.log('SponsorBlock: skipping segment', segment);
-            }
-          }
-        }
-      }
-    },
-    resetSegments: () => (currentSegments = []),
+    skips: createSkips(),
     start({ ipc }) {
-      ipc.on('sponsorblock-skip', (segments: Segment[]) => {
-        currentSegments = segments;
-      });
+      ipc.on('sponsorblock-skip', this.skips.receive);
     },
-    onPlayerApiReady() {
-      const video = document.querySelector<HTMLVideoElement>('video');
-      if (!video) return;
-
-      video.addEventListener('timeupdate', this.timeUpdateListener);
-      // Reset segments on song end
-      video.addEventListener('emptied', this.resetSegments);
+    onPlayerApiReady(api: MusicPlayer) {
+      const video = document.querySelector('video');
+      if (video) this.skips.attach(video, api, t('plugins.sponsorblock.undo'));
     },
-    stop() {
-      const video = document.querySelector<HTMLVideoElement>('video');
-      if (!video) return;
-
-      video.removeEventListener('timeupdate', this.timeUpdateListener);
-      video.removeEventListener('emptied', this.resetSegments);
+    stop({ ipc }) {
+      ipc.removeAllListeners('sponsorblock-skip');
+      this.skips.stop();
     },
   },
 });

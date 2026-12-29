@@ -17,6 +17,7 @@ export type SyncedLyricsPluginConfig = {
   translateTo: string;
   // Positive when the lyrics come too late
   offsetMs: number;
+  outputOffsetsMs?: Record<string, number>;
   textSize: number;
   convertChineseCharacter?:
     | 'simplifiedToTraditional'

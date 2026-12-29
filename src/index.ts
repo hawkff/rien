@@ -960,6 +960,13 @@ function removeContentSecurityPolicy(
 
     // prettier-ignore
     if (URL.parse(details.url)?.protocol === 'https:') {
+      if (details.statusCode === 429 && details.url.startsWith('https://lrclib.net/api/')) {
+        // The lyrics renderer needs the server's wait time on cross-origin requests.
+        const header = 'access-control-expose-headers';
+        const key = Object.keys(details.responseHeaders).find((name) => name.toLowerCase() === header) ?? header;
+        (details.responseHeaders[key] ??= []).push('Retry-After');
+      }
+
       // Remove the content security policy
       delete details.responseHeaders['content-security-policy-report-only'];
       delete details.responseHeaders['Content-Security-Policy-Report-Only'];

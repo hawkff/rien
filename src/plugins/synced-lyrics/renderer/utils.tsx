@@ -1,12 +1,13 @@
 import { sify, tify } from 'chinese-conv';
 import { render } from 'solid-js/web';
 
+import { getSongInfo } from '@/providers/song-info-front';
 import { waitForElement } from '@/utils/wait-for-element';
 
 import { detectLanguage, romanizeInMain, romanizeJapanese } from '.';
 import { LyricsRenderer } from './renderer';
-import { setIsVisible } from './signals';
-import { currentLyrics } from './store';
+import { isVisible, setIsVisible } from './signals';
+import { currentLyrics, fetchLyrics } from './store';
 
 export const selectors = {
   head: '#tabsContent > .tab-header:nth-of-type(2)',
@@ -18,7 +19,11 @@ export const selectors = {
 
 export const tabStates: Record<string, () => void> = {
   true: async () => {
-    setIsVisible(true);
+    if (!isVisible()) {
+      const info = getSongInfo();
+      if (info.videoId) fetchLyrics(info);
+      setIsVisible(true);
+    }
 
     let container = document.querySelector('#synced-lyrics-container');
     if (container) return;

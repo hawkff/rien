@@ -25,6 +25,14 @@ export const setupAudioOutput = (context: AudioContext) => {
   Object.defineProperty(context, 'destination', { value: input });
 };
 
+// A plugin switched on mid-song missed the most recent canplaythrough event.
+let readyAudio: Compressor | undefined;
+export const getReadyAudio = () => readyAudio;
+export const notifyAudioReady = (detail: Compressor) => {
+  readyAudio = detail;
+  document.dispatchEvent(new CustomEvent('peard:audio-can-play', { detail }));
+};
+
 /** Adds nodes to the end of the sound; returns their removal */
 export const addAudioEffect = (nodes: AudioNode[]) => {
   effects.add(nodes);

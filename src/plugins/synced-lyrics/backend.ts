@@ -1,5 +1,5 @@
 import prompt from 'custom-electron-prompt';
-import { net } from 'electron';
+import { dialog, net } from 'electron';
 
 import { t } from '@/i18n';
 import { loadNative } from '@/native';
@@ -48,6 +48,33 @@ export const backend = createBackend({
     ctx.ipc.handle('synced-lyrics:translate', (lines: string[], to: string) =>
       translate(lines, to),
     );
+    ctx.ipc.handle('synced-lyrics:ask-timing', async (ms: unknown) => {
+      const title = t('plugins.synced-lyrics.menu.output-timing.label');
+      if (typeof ms !== 'number' || !Number.isFinite(ms)) {
+        await dialog.showMessageBox(ctx.window, {
+          title,
+          message: t('plugins.synced-lyrics.menu.output-timing.unavailable'),
+        });
+        return null;
+      }
+      const value = await prompt(
+        {
+          title,
+          label: t('plugins.synced-lyrics.menu.output-timing.prompt'),
+          type: 'input',
+          inputAttrs: { type: 'number', min: '-2000', max: '2000' },
+          value: String(ms),
+          width: 500,
+          ...promptOptions(),
+        },
+        ctx.window,
+      );
+      if (!value?.trim()) return null;
+      const offset = Number(value);
+      return Number.isInteger(offset) && Math.abs(offset) <= 2000
+        ? offset
+        : null;
+    });
     ctx.ipc.handle('synced-lyrics:ask-song', (current: string) =>
       prompt(
         {
@@ -69,5 +96,6 @@ export const backend = createBackend({
     ctx.ipc.removeHandler('synced-lyrics:romanize');
     ctx.ipc.removeHandler('synced-lyrics:translate');
     ctx.ipc.removeHandler('synced-lyrics:ask-song');
+    ctx.ipc.removeHandler('synced-lyrics:ask-timing');
   },
 });

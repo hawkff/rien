@@ -4,6 +4,7 @@ import { createStore } from 'solid-js/store';
 import { getSongInfo } from '@/providers/song-info-front';
 
 import { reactiveOwner } from './reactive-root';
+import { type SearchCache, searchProvider } from './search';
 import { config } from './signals';
 
 import {
@@ -44,8 +45,6 @@ export const currentLyrics = runWithOwner(reactiveOwner, () =>
 
 type VideoId = string;
 
-type SearchCache = Partial<Record<ProviderName, ProviderState>>;
-
 // Lyrics are kept for this many songs, so the cache stops growing while the
 // app runs. A song that was dropped is searched for again.
 const maxCachedSongs = 50;
@@ -57,39 +56,27 @@ const forStore = (state = nothing): ProviderState => ({
   data: state.data ? { ...state.data } : null,
 });
 
-// Searches one provider. The result goes into the song's cache entry, and
-// into the store while that song is the current one and the entry is still the
-// song's: an entry that was dropped can have a newer one in its place.
 // The names that the listener searched a song by
 const renamed = new Map<VideoId, SongInfo>();
 
-const search = (
-  providerName: ProviderName,
-  info: SongInfo,
-  cache: SearchCache,
-) => {
-  const update = (state: ProviderState) => {
-    cache[providerName] = state;
-    if (
-      searchCache.get(info.videoId) === cache &&
-      getSongInfo().videoId === info.videoId
-    ) {
-      setLyricsStore('lyrics', (old) => ({
-        ...old,
-        [providerName]: forStore(state),
-      }));
-    }
-  };
-
-  update({ state: 'fetching', data: null, error: null });
-  providers[providerName]
-    .search(renamed.get(info.videoId) ?? info)
-    .then((data) => update({ state: 'done', data, error: null }))
-    .catch((error: Error) => {
-      console.error(error);
-      update({ state: 'error', data: null, error });
-    });
-};
+const search = (name: ProviderName, info: SongInfo, cache: SearchCache) =>
+  searchProvider(
+    cache,
+    name,
+    () => providers[name].search(renamed.get(info.videoId) ?? info),
+    (state) => {
+      // A new title or a dropped entry can mean a newer search for this song.
+      if (
+        searchCache.get(info.videoId) === cache &&
+        getSongInfo().videoId === info.videoId
+      ) {
+        setLyricsStore('lyrics', (old) => ({
+          ...old,
+          [name]: forStore(state),
+        }));
+      }
+    },
+  );
 
 export const fetchLyrics = (info: SongInfo) => {
   let cache = searchCache.get(info.videoId);
@@ -111,7 +98,7 @@ export const fetchLyrics = (info: SongInfo) => {
     );
   }
   for (const name of providersFor(config()?.wordSync)) {
-    if (!known[name]) search(name, info, known);
+    search(name, info, known);
   }
 };
 

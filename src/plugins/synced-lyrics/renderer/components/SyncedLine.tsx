@@ -6,7 +6,7 @@ import { type LineLyrics } from '@/plugins/synced-lyrics/types';
 import { Words } from './Words';
 
 import { _ytAPI } from '..';
-import { config, currentTime } from '../signals';
+import { config, currentTime, timing } from '../signals';
 import { translationOf } from '../translation';
 import {
   canonicalize,
@@ -25,7 +25,7 @@ interface SyncedLineProps {
 
 // The list's clock runs ahead of the song by the listener's timing
 const seekTo = ({ timeInMs }: LineLyrics) =>
-  _ytAPI?.seekTo(Math.max(timeInMs + 10 - (config()?.offsetMs ?? 0), 0) / 1000);
+  _ytAPI?.seekTo(Math.max(timeInMs + 10 - timing(), 0) / 1000);
 
 const EmptyLine = (props: SyncedLineProps) => {
   const states = createMemo(() => {

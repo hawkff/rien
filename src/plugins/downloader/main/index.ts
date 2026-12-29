@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { readFile, rename, writeFile } from 'node:fs/promises';
+import { lstat } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 import { BotGuardClient, getChallenge } from 'bgutils-js/botguard';
@@ -32,7 +32,8 @@ import {
   SongInfoEvent,
 } from '@/providers/song-info';
 
-import { type History, isDue, toRemove, withPlay } from './often';
+import { historyStore, writeNew } from './history';
+import { fileKey, isDue, toRemove, withPlay } from './often';
 import {
   cropMaxWidth,
   getFolder,
@@ -313,7 +314,7 @@ export async function downloadSong(
   let resolvedName;
   try {
     await downloadSongUnsafe(
-      false,
+      'url',
       url,
       (name: string) => (resolvedName = name),
       playlistFolder,
@@ -334,7 +335,7 @@ export async function downloadSongFromId(
   let resolvedName;
   try {
     await downloadSongUnsafe(
-      true,
+      'id',
       id,
       (name: string) => (resolvedName = name),
       playlistFolder,
@@ -401,23 +402,18 @@ function downloadSongOnFinishSetup({
   });
 }
 
+let store: ReturnType<typeof historyStore> | undefined;
+let refreshDownloads: (() => void | Promise<void>) | undefined;
+export const oftenHistory = (refresh?: () => void | Promise<void>) => {
+  if (refresh) refreshDownloads = refresh;
+  store ??= historyStore(join(app.getPath('userData'), 'often-played.json'));
+  return store;
+};
+
 // Songs that the listener plays often, kept in a folder of their own. What was
 // played stays in Rien's own files.
 const downloadOftenPlayed = () => {
-  const store = join(app.getPath('userData'), 'often-played.json');
-  let history: History | undefined;
-  const read = async () => {
-    history ??= await readFile(store, 'utf8')
-      .then((text) => JSON.parse(text) as History)
-      .catch(() => ({}));
-    return history;
-  };
-  const save = async (next: History) => {
-    history = next;
-    // Whole or not at all, if Rien ends meanwhile
-    await writeFile(`${store}.new`, JSON.stringify(next));
-    await rename(`${store}.new`, store);
-  };
+  const history = oftenHistory();
   const folder = () =>
     join(
       getFolder(config.downloadFolder),
@@ -427,35 +423,53 @@ const downloadOftenPlayed = () => {
   const heard = async (id: string, title: string) => {
     const often = config.often;
     if (!often?.enabled) return;
-    await save(withPlay(await read(), id, title, Date.now()));
-    if (isDue(history!, id, often)) {
-      const file = await downloadSongUnsafe(true, id, () => {}, folder()).catch(
-        (error: unknown) => {
-          // Without a dialog: nobody asked for this download just now
-          console.warn('Could not download a song played often:', error);
-          return undefined;
-        },
-      );
-      if (file) await save({ ...history, [id]: { ...history![id], file } });
-    }
-    for (const old of toRemove(history!, often, Date.now())) {
-      const { file, ...song } = history![old];
-      // Two versions of a song can have one name, and so one file
-      const shared = Object.entries(history!).some(
-        ([other, it]) => other !== old && it.file === file,
-      );
-      // To the trash, and only what this put into its folder
-      if (file && !shared && dirname(file) === folder() && existsSync(file)) {
-        try {
-          await shell.trashItem(file);
-        } catch (error) {
-          // It stays listed, for the next time
-          console.warn('Could not remove a song:', error);
-          continue;
-        }
+    const played = await history.update((songs) =>
+      withPlay(songs, id, title, Date.now()),
+    );
+    // Leave the history unlocked during a download, then use the latest pins.
+    const directory = folder();
+    let result: Awaited<ReturnType<typeof downloadSongUnsafe>>;
+    if (isDue(played, id, often, directory, config.selectedPreset)) {
+      try {
+        result = await downloadSongUnsafe('often', id, () => {}, directory);
+      } catch {
+        console.warn('Could not download a song played often');
       }
-      await save({ ...history, [old]: song });
     }
+    let changed = false;
+    await history.update(async (songs) => {
+      const next = { ...songs };
+      if (result) {
+        next[id] = { ...songs[id], occupied: undefined, ...result };
+        changed = true;
+      }
+      const settings = config.often;
+      const remove = settings?.enabled
+        ? toRemove(next, settings, Date.now())
+        : [];
+      for (const old of remove) {
+        const { file, ...song } = next[old];
+        if (!file) continue;
+        const key = fileKey(file);
+        const shared = Object.entries(next).some(
+          ([other, it]) => other !== old && it.file && fileKey(it.file) === key,
+        );
+        // To the trash, and only what this put into its folder
+        if (!shared && dirname(file) === folder() && existsSync(file)) {
+          try {
+            if ((await lstat(file)).isFile()) await shell.trashItem(file);
+          } catch {
+            // It stays listed, for the next time
+            console.warn('Could not remove a song played often');
+            continue;
+          }
+        }
+        next[old] = song;
+        changed = true;
+      }
+      return changed ? next : songs;
+    }, 'files-changed');
+    if (changed && !win.isDestroyed()) await refreshDownloads?.();
   };
 
   let current: string | undefined;
@@ -471,14 +485,17 @@ const downloadOftenPlayed = () => {
     // Heard for half a minute, or to its middle if it is shorter
     if (counted || (elapsedSeconds ?? 0) < Math.min(30, songDuration / 2))
       return;
-    if (!videoId || !songDuration) return;
+    if (!songDuration || typeof title !== 'string') return;
+    if (typeof videoId !== 'string' || !/^[\w-]+$/.test(videoId)) return;
     counted = true;
-    queue = queue.then(() => heard(videoId, title)).catch(console.warn);
+    queue = queue
+      .then(() => heard(videoId, title))
+      .catch(() => console.warn('Could not update songs played often'));
   });
 };
 
 async function downloadSongUnsafe(
-  isId: boolean,
+  source: 'url' | 'id' | 'often',
   idOrUrl: string,
   setName: (name: string) => void,
   playlistFolder?: string,
@@ -497,7 +514,7 @@ async function downloadSongUnsafe(
   sendFeedback(t('plugins.downloader.backend.feedback.downloading'), 2);
 
   let id: string | null;
-  if (isId) {
+  if (source !== 'url') {
     id = idOrUrl;
   } else {
     id = getVideoId(idOrUrl);
@@ -554,7 +571,8 @@ async function downloadSongUnsafe(
     );
   }
 
-  const presetSetting = DefaultPresetList[presetName(config.selectedPreset)];
+  const preset = config.selectedPreset;
+  const presetSetting = DefaultPresetList[presetName(preset)];
 
   const downloadOptions: Types.FormatOptions = {
     type: (await isPremium()) ? 'audio' : 'video+audio', // Audio, video or video+audio
@@ -576,9 +594,11 @@ async function downloadSongUnsafe(
   }
   const filePath = join(dir, filename);
 
-  if (config.skipExisting && existsSync(filePath)) {
+  if ((source === 'often' || config.skipExisting) && existsSync(filePath)) {
+    // Never overwrite a pin or adopt someone else's file for cleanup.
+    if (source === 'often') return { occupied: { path: filePath, preset } };
     sendFeedback(null, -1);
-    return filePath;
+    return undefined;
   }
 
   const stream = await info.download(downloadOptions);
@@ -613,16 +633,21 @@ async function downloadSongUnsafe(
   }
 
   if (fileBuffer) {
-    writeFileSync(filePath, fileBuffer);
+    if (source === 'often') {
+      const bytes = fileBuffer;
+      await writeNew(filePath, (file) => file.writeFile(bytes));
+    } else writeFileSync(filePath, fileBuffer);
   }
 
   sendFeedback(null, -1);
-  console.info(
-    t('plugins.downloader.backend.feedback.done', {
-      filePath,
-    }),
-  );
-  return fileBuffer ? filePath : undefined;
+  if (source !== 'often') {
+    console.info(
+      t('plugins.downloader.backend.feedback.done', {
+        filePath,
+      }),
+    );
+  }
+  return fileBuffer ? { file: filePath } : undefined;
 }
 
 async function downloadChunks(

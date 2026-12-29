@@ -18,7 +18,7 @@ import {
   getLoadedRendererPlugin,
   loadAllRendererPlugins,
 } from './loader/renderer';
-import { setupAudioOutput } from './providers/audio-output';
+import { notifyAudioReady, setupAudioOutput } from './providers/audio-output';
 import { cleanCopiedLinks } from './providers/clean-links';
 import { startingPages } from './providers/extracted-data';
 import { hideUpgradeEntry, setupGuide } from './providers/guide';
@@ -309,16 +309,8 @@ async function onApiLoaded() {
     );
   }
 
-  const audioCanPlayEventDispatcher = () => {
-    document.dispatchEvent(
-      new CustomEvent('peard:audio-can-play', {
-        detail: {
-          audioContext,
-          audioSource,
-        },
-      }),
-    );
-  };
+  const audioCanPlayEventDispatcher = () =>
+    notifyAudioReady({ audioContext, audioSource });
 
   const loadstartListener = () => {
     // Emit "audioCanPlay" for each video
