@@ -11,6 +11,10 @@ body[hide-cover][hide-cover-song] .background-image.ytmusic-player-page {
   visibility: hidden;
 }
 
+body[hide-cover][hide-cover-song] ytmusic-player-page .background-gradient {
+  background: none !important;
+}
+
 /* On other pages the site shows the player as a small floating box, which is
    nothing but the cover */
 body[hide-cover][hide-cover-song] ytmusic-player[player-ui-state='MINIPLAYER'] {

@@ -14,10 +14,3 @@ ytmusic-player #song-image {
 .rien-animated-cover.ready {
   opacity: 1;
 }
-/* Hide Cover hides the still cover; the moving one is asked for. Its Hidden
-   mode leaves no space for either. */
-body[hide-cover='black'][hide-cover-song]
-  #song-image.ytmusic-player
-  > .rien-animated-cover {
-  visibility: visible;
-}

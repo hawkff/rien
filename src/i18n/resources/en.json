@@ -826,7 +826,7 @@
       "name": "Exponential Volume"
     },
     "hide-cover": {
-      "description": "Hides the cover on the player page in Song mode, along with the glow drawn from it. Black keeps its space dark; Hidden gives the space to the side panel.",
+      "description": "Hides still and animated covers and their glow on the player page in Song mode. Black keeps the space dark. Hidden gives it to the side panel.",
       "menu": {
         "black": "Black",
         "hidden": "Hidden"
@@ -1289,10 +1289,10 @@
     },
     "spinning-vinyl": {
       "name": "Spinning Vinyl",
-      "description": "Turns the cover into a record that spins while the song plays, in the player bar and on the player page",
+      "description": "Turns the player bar cover into a spinning record. You can also use vinyl for the large cover.",
       "menu": {
-        "bar": "In the player bar",
-        "page": "On the player page",
+        "bar": "Cover in the player bar",
+        "page": "Large cover on the player page",
         "spin": "Spin while the song plays",
         "grooves": "Grooves and a hole",
         "turn": "Time for a turn"

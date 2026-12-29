@@ -25,7 +25,7 @@ body[rien-bar]:not([rien-glass~='bar'])
 }
 
 /* The cover melts into its own colors, spread over the player page */
-body[rien-cover='blended'] {
+body[rien-cover='blended']:not([hide-cover-song]) {
   & ytmusic-player-page {
     isolation: isolate;
     /* Down behind the player bar, and nowhere else */

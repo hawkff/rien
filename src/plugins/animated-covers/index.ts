@@ -16,31 +16,25 @@ export type AnimatedCoversConfig = {
   spotify: boolean;
 };
 
-let running = false;
+let listening = false;
 // The cover's box holds its video in a shadow root: the page's first `video` must
 // stay the player's
 let box: HTMLElement | undefined;
 let video: HTMLVideoElement | undefined;
-let shown: string | undefined;
+let shown: { id: string } | undefined;
 let again: (() => void) | undefined;
 let observer: MutationObserver | undefined;
 
-// Plays only while it can be seen. With Reduce Motion on too: a moving cover is
-// what this was turned on for.
-const playOrPause = () => {
-  if (!video) return;
-  const visible =
-    !document.hidden &&
-    !!document
-      .querySelector('ytmusic-app-layout')
-      ?.hasAttribute('player-page-open');
-  if (visible) video.play().catch(() => {});
-  else video.pause();
-};
 const clear = () => {
+  shown = undefined;
+  video?.pause();
   box?.remove();
   box = undefined;
   video = undefined;
+};
+
+const play = () => {
+  if (video?.paused && box?.isConnected) video.play().catch(() => {});
 };
 
 export default createPlugin({
@@ -128,26 +122,51 @@ export default createPlugin({
   },
   renderer: {
     onConfigChange() {
-      shown = undefined;
+      clear();
       again?.();
     },
     onPlayerApiReady(api: MusicPlayer, { ipc }) {
+      const layout = document.querySelector('ytmusic-app-layout');
+      const visible = () =>
+        !document.hidden &&
+        !document.body.hasAttribute('hide-cover-song') &&
+        layout?.hasAttribute('player-page-open');
       const show = async () => {
+        if (again !== show) return;
         const id = api.getVideoData()?.video_id;
+        if (!id) return clear();
+        if (!visible()) {
+          if (shown?.id !== id) clear();
+          else video?.pause();
+          return;
+        }
+        if (shown?.id === id) return play();
         const { videoId, title, artist, album } = getSongInfo();
-        if (!running || !id || videoId !== id || shown === id) return;
-        shown = id;
+        if (videoId !== id) return;
+        // Keep the clip for another track on the same album, but don't show
+        // the previous cover while the lookup runs.
+        video?.pause();
+        box?.remove();
+        const request = { id };
+        shown = request;
         const file = (await ipc.invoke('animated-covers:find', {
           title,
           artist,
           album,
         } satisfies Song)) as string | undefined;
-        // The next song may have started, or the plugin stopped
-        if (shown !== id) return;
-        if (video?.src === file) return;
-        clear();
+        // A provider change can start another lookup for the same song.
+        if (shown !== request) return;
+        if (!visible() || api.getVideoData()?.video_id !== id) return clear();
         const cover = document.querySelector('ytmusic-player #song-image');
-        if (!file || !cover) return;
+        if (!file || !cover) {
+          video = undefined;
+          box = undefined;
+          return;
+        }
+        if (box && video?.src === file) {
+          cover.append(box);
+          return play();
+        }
         const next = Object.assign(document.createElement('video'), {
           src: file,
           muted: true,
@@ -166,29 +185,29 @@ export default createPlugin({
         video = next;
         box = host;
         cover.append(host);
-        playOrPause();
+        play();
       };
       again = show;
-      running = true;
-      // The song's info comes a little after the song
-      ipc.on('peard:update-song-info', () => setTimeout(show));
-      show();
-      observer = new MutationObserver(playOrPause);
-      const layout = document.querySelector('ytmusic-app-layout');
-      if (layout) {
-        observer.observe(layout, {
-          attributes: true,
-          attributeFilter: ['player-page-open'],
+      // The shared song channel outlives the plugin. Subscribe only once.
+      if (!listening) {
+        ipc.on('peard:update-song-info', () => {
+          if (again) setTimeout(again);
         });
+        listening = true;
       }
-      document.addEventListener('visibilitychange', playOrPause);
+      observer = new MutationObserver(show);
+      observer.observe(document.body, { attributeFilter: ['hide-cover-song'] });
+      if (layout) {
+        observer.observe(layout, { attributeFilter: ['player-page-open'] });
+      }
+      document.addEventListener('visibilitychange', show);
+      show();
     },
     stop() {
-      running = false;
+      if (again) document.removeEventListener('visibilitychange', again);
       again = undefined;
-      shown = undefined;
       observer?.disconnect();
-      document.removeEventListener('visibilitychange', playOrPause);
+      observer = undefined;
       clear();
     },
   },

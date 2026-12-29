@@ -10,14 +10,12 @@ body[rien-vinyl~='bar']
     ytmusic-miniplayer .ytmusicTrackInfoThumbnailWrapper,
     ytmusic-player-bar .thumbnail-image-wrapper
   ),
-body[rien-vinyl~='page']
+body[rien-vinyl~='page']:not([hide-cover-song])
   ytmusic-player:not([player-ui-state='FULLSCREEN'])
   #song-image {
   overflow: hidden;
   border-radius: 50% !important;
   background: none !important;
-  /* A layer of its own: a turn redraws nothing else, and the grooves keep to it */
-  will-change: rotate;
 }
 
 body[rien-vinyl~='bar']
@@ -34,7 +32,7 @@ body[rien-vinyl~='bar']
   }
 }
 
-body[rien-vinyl~='page']
+body[rien-vinyl~='page']:not([hide-cover-song])
   ytmusic-player:not([player-ui-state='FULLSCREEN'], [video-mode]) {
   /* As tall as its cover made it. Where the page is wide it ends up wider than
      tall, and the record is as big as its shorter side. */
@@ -68,17 +66,16 @@ body[rien-vinyl~='spin'] {
       ytmusic-miniplayer .ytmusicTrackInfoThumbnailWrapper,
       ytmusic-player-bar .thumbnail-image-wrapper
     ),
-  &[rien-vinyl~='page'] ytmusic-player #song-image {
-    animation: rien-vinyl var(--rien-vinyl-turn, 12s) linear infinite paused;
+  &[rien-vinyl~='page']:not([hide-cover-song])
+    ytmusic-player:not([player-ui-state='FULLSCREEN'])
+    #song-image {
+    will-change: rotate;
+    animation: rien-vinyl var(--rien-vinyl-turn, 12s) linear infinite
+      var(--rien-vinyl-state, paused);
   }
 
-  &[rien-playing]
-    :is(
-      ytmusic-miniplayer .ytmusicTrackInfoThumbnailWrapper,
-      ytmusic-player-bar .thumbnail-image-wrapper,
-      ytmusic-player #song-image
-    ) {
-    animation-play-state: running;
+  &[rien-playing] {
+    --rien-vinyl-state: running;
   }
 }
 
@@ -88,7 +85,7 @@ body[rien-vinyl~='grooves'] {
       ytmusic-miniplayer .ytmusicTrackInfoThumbnailWrapper,
       ytmusic-player-bar .thumbnail-image-wrapper
     )::after,
-  &[rien-vinyl~='page']
+  &[rien-vinyl~='page']:not([hide-cover-song])
     ytmusic-player:not([player-ui-state='FULLSCREEN'])
     #song-image::after {
     content: '';
@@ -118,10 +115,5 @@ body[rien-vinyl~='grooves'] {
         transparent 4.2%
       );
     pointer-events: none;
-  }
-
-  /* No record is left where Hide Cover hides the cover */
-  &[hide-cover][hide-cover-song] ytmusic-player #song-image::after {
-    visibility: hidden;
   }
 }

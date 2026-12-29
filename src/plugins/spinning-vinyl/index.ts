@@ -41,7 +41,7 @@ export default createPlugin({
   config: {
     enabled: false,
     bar: true,
-    page: true,
+    page: false,
     spin: true,
     grooves: true,
     turn: 12,
